@@ -22,7 +22,7 @@
    LAYOUT: título y semana arriba, tablero, luego resumen y carga por zonas */
 :root{color-scheme:light;
 --bg:light-dark(#fbf8f5,#1b1620);--card:light-dark(#fff,#262030);--ink:light-dark(#2a1f2d,#f1eaf2);--mute:light-dark(#76697a,#a99cae);--line:light-dark(#ebe3e6,#3a3142);
---pole:#e0476a;--telas:#a55bc2;--gym:#4c63c9;--run:#ee8a3c;--movi:#2f9e8f;--rest:#a3929a}
+--pole:#e0476a;--telas:#a55bc2;--gym:#4c63c9;--run:#ee8a3c;--movi:#2f9e8f;--otro:#3b8fd6;--rest:#a3929a}
 :root,:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
@@ -252,12 +252,13 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 <div id="ov" class="ovl" role="dialog" aria-modal="true" aria-labelledby="dt"><form class="dlg" id="form">
   <h2 id="dt">Sesión</h2>
   <label for="f-type">Actividad</label><select id="f-type"></select>
+  <div id="f-otrobox"><label for="f-sport">Deporte</label><select id="f-sport"></select><input id="f-sport2" placeholder="¿Qué deporte?" aria-label="Otro deporte" style="margin-top:8px"></div>
   <label for="f-title">Nombre</label><input id="f-title" placeholder="Ej. Clase de pole, Full body, Rodaje suave">
-  <div class="f2"><div><label for="f-date">Día</label><input id="f-date" type="date" required></div><div><label for="f-time">Hora</label><input id="f-time" type="time"></div></div>
-  <div class="f2"><div><label for="f-dur">Duración (min)</label><input id="f-dur" type="number" min="0" step="5" inputmode="numeric"></div><div><label for="f-int">Intensidad</label><select id="f-int"><option value="1">Suave</option><option value="2">Media</option><option value="3">Alta</option></select></div></div>
+  <label for="f-date">Día</label><input id="f-date" type="date" required><input id="f-time" type="hidden"><input id="f-dur" type="hidden">
+  <label for="f-int">Intensidad</label><select id="f-int"><option value="1">Suave</option><option value="2">Media</option><option value="3">Alta</option></select>
   <div id="f-gymbox"><label for="f-rut">Rutina</label><select id="f-rut"></select><div id="f-ex"></div><button type="button" id="f-addex" style="margin-top:6px">+ Añadir ejercicio</button></div>
   <div id="f-runplan"><label for="f-rplan">Tipo de salida</label><select id="f-rplan"><option value="">Libre</option><option value="larga">Salida larga (hacia 10 km)</option><option value="suave">Rodaje suave (opcional)</option></select><p class="sub" id="f-rtip" style="font-size:14px"></p></div>
-  <div id="f-runbox" class="f2"><div><label for="f-km">Distancia (km)</label><input id="f-km" type="number" min="0" step="0.1" inputmode="decimal"></div><div><label>Ritmo</label><div id="f-pace" style="min-height:44px;display:flex;align-items:center">–</div></div></div>
+  <div id="f-runbox"><div><label for="f-km">Distancia (km)</label><input id="f-km" type="number" min="0" step="0.1" inputmode="decimal"></div><div id="f-pace" hidden></div></div>
   <label>Zonas que trabaja</label><div class="focus" id="f-focus"></div>
   <label for="f-note">Notas (sensaciones, molestias)</label><textarea id="f-note"></textarea>
   <label class="chk"><input type="checkbox" id="f-done"> Hecha</label>
@@ -266,17 +267,18 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 
 <script>
 {
-const TYPES={pole:["Pole","--pole"],telas:["Telas","--telas"],gym:["Gimnasio","--gym"],run:["Running","--run"],movi:["Movilidad","--movi"],rest:["Descanso activo","--rest"]};
+const TYPES={pole:["Pole","--pole"],telas:["Telas","--telas"],gym:["Gimnasio","--gym"],run:["Running","--run"],movi:["Movilidad","--movi"],otro:["Otros deportes","--otro"],rest:["Descanso activo","--rest"]};
 const ICONS={
  pole:'<path d="M12 2v20"/><circle cx="16.5" cy="5" r="1.6"/><path d="M12 8.5c2 0 3.8-.8 4.5-2M12 12.5c2.6 0 5 1.4 6 4M12 10.5l-4 3.2 2.2 4.3"/>',
  telas:'<path d="M4 3h16"/><path d="M9 3c0 5 3 7 3 11s-3 4-3 7"/><path d="M15 3c0 5-3 7-3 11s3 4 3 7"/>',
  gym:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
  run:'<path d="M3 16.5c0-3 1-7 2-9.5l3 1c0 2 2 3 4 3 3 0 6 1 8 3 1 1 1 3 0 4H4c-.6 0-1-.4-1-1z"/><path d="M3.5 17.5h16.5M9 9.2l1.5-1M10.7 11l1.5-1"/>',
  movi:'<path d="M12 20c-4 0-7-3-7-7 3 0 5.5 1.5 7 4 1.5-2.5 4-4 7-4 0 4-3 7-7 7z"/><path d="M12 17c-1.6-2-2.2-5 0-9 2.2 4 1.6 7 0 9z"/>',
+ otro:'<path d="M2.5 19.5l6.5-10 4 5.5 3-4 5.5 8.5z"/><circle cx="17.5" cy="5.5" r="2"/>',
  rest:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M16 4h3l-3 3h3"/>'};
 const ico=(t,sz=18,cls="ic")=>`<svg class="${cls}" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]||ICONS.rest}</svg>`;
 const ZONES={sup:"Tren superior",core:"Core",pier:"Piernas y glúteos",cardio:"Cardio",flex:"Flexibilidad"};
-const DEF_Z={pole:["sup","core"],telas:["sup","core"],gym:[],run:["cardio","pier"],movi:["flex"],rest:[]};
+const DEF_Z={pole:["sup","core"],telas:["sup","core"],gym:[],run:["cardio","pier"],movi:["flex"],otro:["cardio","pier"],rest:[]};
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
 const ENERGY=["Muy baja","Baja","Normal","Buena","Genial"];
 const $=id=>document.getElementById(id);
@@ -362,7 +364,7 @@ function renderWeek(){
   $("board").innerHTML=DAYS.map((dn,i)=>{
     const k=key(add(cur,i));const e=S.energy[k];
     return `<div class="day${k==today?" today":""}" data-date="${k}"><div class="dh"><b>${dn}</b><span>${parse(k).getDate()}</span></div>
-      ${on(k).map(s=>`<button class="chip${s.done?" done":""}" draggable="true" data-id="${esc(s.id)}" style="background:${color(s.type)}">${ico(s.type,26,"ic cic")}<span class="t">${esc(s.title||TYPES[s.type]?.[0])}</span><small>${[s.time,s.km?s.km+" km":(s.dur?s.dur+" min":""),gymTxt(s),["","suave","media","alta"][s.intensity]||""].filter(Boolean).map(esc).join(" · ")}</small></button>`).join("")}
+      ${on(k).map(s=>`<button class="chip${s.done?" done":""}" draggable="true" data-id="${esc(s.id)}" style="background:${color(s.type)}">${ico(s.type,26,"ic cic")}<span class="t">${esc(s.title||(s.type=="otro"?(s.sport=="otro"?s.sport2:SPORTS[s.sport]?.[0]):"")||TYPES[s.type]?.[0])}</span><small>${[s.km?String(s.km).replace(".",",")+" km":"",gymTxt(s),["","suave","media","alta"][s.intensity]||""].filter(Boolean).map(esc).join(" · ")}</small></button>`).join("")}
       <button class="add" data-add="${k}">+ Añadir</button>
       <div class="elab" style="display:flex;justify-content:space-between;align-items:center">Energía${e!=null?": "+ENERGY[e]:""}${S.cycleOn?`<button class="reg${S.period[k]?" on":""}" data-p="${k}" aria-pressed="${!!S.period[k]}">Regla</button>`:""}</div>
       <div class="energy">${ENERGY.map((x,j)=>`<button data-e="${k}:${j}" class="${e===j?"on":""}" aria-label="Energía ${x}" title="${x}">${j+1}</button>`).join("")}</div>
@@ -385,7 +387,7 @@ function summary(){
   const ks=DAYS.map((_,i)=>key(add(cur,i)));const ws=S.sessions.filter(s=>ks.includes(s.date));
   const all=ws.filter(s=>s.type!="rest");const done=all.filter(s=>s.done);
   const mins=done.reduce((a,s)=>a+(+s.dur||0),0);const kms=Math.round(done.reduce((a,s)=>a+(+s.km||0),0)*10)/10;
-  $("sumtxt").innerHTML=`<span class="big">${done.length}</span> de ${all.length} sesiones planificadas${mins?` · ${mins} min hechos`:""}${kms?` · ${kms} km corridos`:""}`;
+  $("sumtxt").innerHTML=`<span class="big">${done.length}</span> de ${all.length} sesiones planificadas${kms?` · ${kms} km corridos`:""}`;
   $("types").innerHTML=Object.entries(TYPES).filter(([t])=>t!="rest").map(([t,[n,c]])=>{const p=all.filter(s=>s.type==t).length,d=done.filter(s=>s.type==t).length;
     return `<div class="row"><span style="display:flex;gap:6px;align-items:center"><span style="color:var(${c});display:flex">${ico(t,18)}</span>${n}</span><div class="bar"><i style="width:${p?d/p*100:0}%;background:var(${c})"></i></div><span class="n">${d}/${p}</span></div>`}).join("");
   const load={};for(const z in ZONES)load[z]=0;
@@ -436,14 +438,16 @@ function nextLong(){const L=S.sessions.filter(s=>s.type=="run"&&s.plan=="larga"&
   if(n%3==0)return{km:Math.max(5,Math.round((last.km-1)*2)/2),why:"Cada tercera salida bajamos un poco para que el cuerpo asimile."};
   return{km:Math.min(10,Math.round((last.km+0.5)*2)/2),why:"Medio kilómetro más que la última salida larga."}}
 function runTip(){const p=$("f-rplan").value;let t=RUN[p]?.tip||"";if(p=="larga"){const n=nextLong();t="Sugerencia: "+String(n.km).replace(".",",")+" km. "+n.why+" "+t}$("f-rtip").textContent=t}
-function typeBoxes(){const t=$("f-type").value;$("f-runplan").style.display=t=="run"?"":"none";runTip();$("f-gymbox").style.display=t=="gym"||t=="movi"?"":"none";$("f-runbox").style.display=t=="run"?"":"none";$("f-pace").textContent=pace(+$("f-km").value,+$("f-dur").value)||"–"}
+const SPORTS={senderismo:["Senderismo / montaña",["pier","cardio"]],esqui:["Esquí",["pier","core"]],surf:["Surf",["sup","core","cardio"]],natacion:["Natación",["sup","cardio"]],bici:["Bici",["pier","cardio"]],escalada:["Escalada",["sup","core"]],yoga:["Yoga",["flex","core"]],baile:["Baile",["cardio","flex"]],padel:["Pádel / tenis",["cardio","pier"]],patinaje:["Patinaje",["pier","core"]],otro:["Otro",[]]};
+function typeBoxes(){const t=$("f-type").value;$("f-otrobox").style.display=t=="otro"?"":"none";$("f-sport2").style.display=$("f-sport").value=="otro"?"":"none";$("f-runplan").style.display=t=="run"?"":"none";runTip();$("f-gymbox").style.display=t=="gym"||t=="movi"?"":"none";$("f-runbox").style.display=t=="run"||t=="otro"?"":"none";$("f-pace").textContent=pace(+$("f-km").value,+$("f-dur").value)||"–"}
 function setFocus(arr){$("f-focus").innerHTML=Object.entries(ZONES).map(([z,n])=>`<label><input type="checkbox" value="${z}"${arr.includes(z)?" checked":""}>${n}</label>`).join("")}
 function openForm(s,date){
   editing=s?s.id:null;
   $("dt").textContent=RO?"Sesión":s?"Editar sesión":"Nueva sesión";
   $("f-type").value=s?.type||"pole";$("f-title").value=s?.title||"";$("f-date").value=s?s.date:date;
   $("f-time").value=s?.time||"";$("f-dur").value=s?.dur||"";$("f-int").value=s?.intensity||2;
-  $("f-note").value=s?.note||"";$("f-done").checked=!!s?.done;$("f-km").value=s?.km||"";$("f-rplan").value=s?.plan||"";
+  $("f-note").value=s?.note||"";$("f-done").checked=!!s?.done;$("f-sport").value=s?.sport||"senderismo";$("f-sport2").value=s?.sport2||"";
+  $("f-km").value=s?.km||"";$("f-rplan").value=s?.plan||"";
   rutOptions(s?.rut||"");$("f-ex").innerHTML=(s?.ex||[]).map(exBlock).join("");
   setFocus(s?s.focus||[]:DEF_Z[$("f-type").value]);typeBoxes();
   $("f-del").hidden=$("f-dup").hidden=!s;
@@ -452,13 +456,15 @@ function openForm(s,date){
 }
 function close(){$("ov").classList.remove("on");editing=null}
 function readForm(){const t=$("f-type").value;return{type:t,title:$("f-title").value.trim(),date:$("f-date").value,time:$("f-time").value,dur:+$("f-dur").value||0,intensity:+$("f-int").value,
-  focus:[...$("f-focus").querySelectorAll("input:checked")].map(x=>x.value),km:t=="run"?+$("f-km").value||0:0,plan:t=="run"?$("f-rplan").value:"",
+  focus:[...$("f-focus").querySelectorAll("input:checked")].map(x=>x.value),km:t=="run"||t=="otro"?+$("f-km").value||0:0,plan:t=="run"?$("f-rplan").value:"",sport:t=="otro"?$("f-sport").value:"",sport2:t=="otro"&&$("f-sport").value=="otro"?$("f-sport2").value.trim():"",
   ex:t=="gym"||t=="movi"?readEx():[],rut:t=="gym"||t=="movi"?$("f-rut").value:"",
   note:$("f-note").value,done:$("f-done").checked}}
 function goTo(k){const d=parse(k);cur=view=="week"?monday(d):d}
 
 $("f-type").innerHTML=Object.entries(TYPES).map(([t,[n]])=>`<option value="${t}">${n}</option>`).join("");
-$("f-type").addEventListener("change",()=>{const t=$("f-type").value;if(!editing){setFocus(DEF_Z[t]);if(t=="movi"||t=="rest")$("f-int").value=1}rutOptions($("f-rut").value);typeBoxes()});
+$("f-type").addEventListener("change",()=>{const t=$("f-type").value;if(!editing){setFocus(t=="otro"?SPORTS[$("f-sport").value][1]:DEF_Z[t]);if(t=="movi"||t=="rest")$("f-int").value=1}rutOptions($("f-rut").value);typeBoxes()});
+$("f-sport").innerHTML=Object.entries(SPORTS).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join("");
+$("f-sport").addEventListener("change",()=>{const k=$("f-sport").value;if(!editing)setFocus(SPORTS[k][1]);typeBoxes()});
 $("f-km").addEventListener("input",typeBoxes);
 $("f-rplan").addEventListener("change",()=>{const p=$("f-rplan").value;if(RUN[p]&&!$("f-title").value)$("f-title").value=RUN[p].title;if(p=="larga"&&!$("f-km").value)$("f-km").value=nextLong().km;if(p&&!editing)$("f-int").value=p=="larga"?2:1;runTip()});$("f-dur").addEventListener("input",typeBoxes);
 $("f-addex").onclick=()=>{$("f-ex").insertAdjacentHTML("beforeend",exBlock({}));$("f-ex").lastElementChild.querySelector("input").focus()};
