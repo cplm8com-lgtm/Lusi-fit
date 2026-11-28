@@ -366,7 +366,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 52</p>
+    <p class="status" id="updst">Versión 53</p>
   </div>
 </div></section>
 
@@ -716,6 +716,43 @@ function lastOf(name,beforeDate,exceptId){
   const prev=S.sessions.filter(s=>s.id!=exceptId&&s.type=="gym"&&s.date<=beforeDate&&(s.ex||[]).some(e=>(e.n||"").toLowerCase()==n&&(e.sets||[]).some(x=>x.kg||x.reps))).sort((a,b)=>b.date.localeCompare(a.date))[0];
   if(!prev)return null;const e=prev.ex.find(e=>(e.n||"").toLowerCase()==n);return{date:prev.date,sets:e.sets.filter(x=>x.kg||x.reps)};
 }
+const GLOSS=[
+ [/high bar/i,"Sentadilla con la barra alta, apoyada en la parte alta de la espalda (los trapecios)."],
+ [/hip thrust/i,"Empujar la cadera hacia arriba con la espalda apoyada en un banco y peso sobre la cadera."],
+ [/peso muerto/i,"Levantar peso desde el suelo empujando con la cadera y manteniendo la espalda recta."],
+ [/búlgara/i,"Zancada con el pie de atrás apoyado en un banco."],
+ [/dead bug/i,"Tumbada boca arriba, mueves el brazo y la pierna contrarios sin despegar la zona lumbar del suelo."],
+ [/hollow/i,"Tumbada boca arriba, despegas hombros y piernas del suelo formando una curva suave, con la zona lumbar pegada."],
+ [/pallof/i,"De pie y de lado a una polea, empujas la cuerda hacia delante resistiendo el giro del tronco."],
+ [/v-ups/i,"Tumbada, subes tronco y piernas a la vez formando una V."],
+ [/pancake|straddle/i,"Sentada con las piernas abiertas, bajas el pecho hacia el suelo para estirar la parte interior de los muslos."],
+ [/split/i,"Abrir las piernas en el suelo, una delante y otra atrás, hasta donde llegues sin forzar."],
+ [/gato-vaca/i,"A cuatro patas, alternas la espalda redondeada y la espalda hundida."],
+ [/step-up/i,"Subir a un banco con un pie y bajar despacio."],
+ [/goblet/i,"Sujetar una mancuerna pegada al pecho mientras haces sentadillas."],
+ [/curl femoral/i,"Tumbada boca abajo, doblas la rodilla llevando el talón hacia el glúteo."],
+ [/remo invertido/i,"Colgada bajo una barra o TRX, tiras del pecho hacia la barra con el cuerpo recto."],
+ [/dominada/i,"Subir el cuerpo colgada de una barra hasta que la barbilla pase la barra."],
+ [/colgada/i,"Estar colgada de una barra con los brazos estirados."],
+ [/gemelo/i,"De puntillas, subir y bajar los talones."],
+ [/abductor/i,"Abrir las piernas contra la resistencia de la máquina."],
+ [/flexiones/i,"Flexiones con las manos apoyadas en una superficie alta, como una mesa."],
+ [/plancha/i,"Apoyada en antebrazos y pies, con el cuerpo recto como una tabla."],
+ [/zancada atrás/i,"Dar un paso hacia atrás y bajar la rodilla de atrás sin tocar el suelo."],
+ [/puente/i,"Tumbada con las rodillas dobladas, subes la cadera apretando el glúteo."],
+ [/patada lateral/i,"De lado con una goma en las rodillas, abres la pierna de arriba."],
+ [/movilidad de tobillo/i,"Estiramiento suave para ganar movilidad en el tobillo."],
+ [/preparación/i,"Ejercicio suave para preparar las piernas abiertas."],
+ [/apertura de hombros/i,"Estirar los hombros apoyando las manos en una pared."],
+ [/pie corto/i,"Ejercicio para fortalecer la planta del pie."],
+ [/flexor de cadera/i,"Estirar la parte delantera de la cadera."],
+ [/press de hombro/i,"Empujar las mancuernas hacia arriba desde la altura de los hombros."],
+ [/peso muerto rumano/i,"Bajar el tronco con las piernas casi estiradas para sentir la parte de atrás del muslo."],
+ [/sentadilla/i,"Bajar el cuerpo doblando rodillas y caderas, y volver a subir."],
+ [/zancada/i,"Dar un paso largo y bajar el cuerpo doblando las dos rodillas."],
+ [/rodillas/i,"Subir las rodillas hacia el pecho."]
+];
+function glossFor(n){const m=GLOSS.find(([re])=>re.test(String(n||"")));return m?m[1]:""}
 function exBlock(e={}){
   const sets=e.sets&&e.sets.length?e.sets:Array.from({length:+e.series||3},()=>({}));
   const L=lastOf(e.n||"",$("f-date").value||"9999",editing);
@@ -726,7 +763,7 @@ function exBlock(e={}){
     ${L?`<div class="last">Última vez (${esc(fmt(parse(L.date)))}): ${L.sets.map(x=>esc((x.kg?x.kg+" kg":"")+(x.reps?" × "+x.reps:""))).join(", ")}</div>`:""}
     <div class="sets">${sets.map((x,i)=>setRow(x,i,lastKg)).join("")}</div>
     <button type="button" class="addset">+ Serie</button>
-    ${e.tip?`<details><summary>Técnica</summary><p>${esc(e.tip)}</p></details>`:""}
+    ${(e.tip||glossFor(e.n))?`<details><summary>Técnica</summary>${e.tip?`<p>${esc(e.tip)}</p>`:""}${glossFor(e.n)?`<p><b>Qué es:</b> ${esc(glossFor(e.n))}</p>`:""}</details>`:""}
   </div>`}
 function setRow(x={},i=0,ph=""){return `<div class="set"><label class="sl"><input type="checkbox"${x.done?" checked":""}> Serie ${i+1}</label><input class="kg" inputmode="decimal" placeholder="${ph?esc(ph)+" kg":"kg"}" aria-label="Peso en kg serie ${i+1}" value="${esc(x.kg)}"><input class="rp" inputmode="numeric" placeholder="reps" aria-label="Repeticiones serie ${i+1}" value="${esc(x.reps)}"></div>`}
 function readEx(){return[...$("f-ex").querySelectorAll(".exb")].map(b=>({n:b.querySelector(".exn").value.trim(),target:b.dataset.target||"",rest:b.dataset.rest||"",tip:b.dataset.tip||"",
@@ -1051,7 +1088,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="52";
+const APP_V="53";
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
     if(v&&v!==APP_V){st.textContent="Hay una versión nueva ("+v+"). Actualizando…";if(swReg)swReg.update().catch(()=>{});setTimeout(()=>location.replace("./?v="+v+"&t="+Date.now()),300)}
