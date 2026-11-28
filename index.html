@@ -175,6 +175,8 @@ ul.rlist li.rfold{padding:0 18px;border-top:1px solid var(--line)}
 #splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:#263F72;transition:opacity .5s ease,visibility .5s}
 #splash{pointer-events:none}
 #splash.out{opacity:0;visibility:hidden}
+@keyframes spgone{to{opacity:0;visibility:hidden}}
+#splash{animation:spgone .5s 3.5s forwards}
 .splogo{width:min(170px,38vw);height:auto;image-rendering:auto}
 .spname{font-family:"Josefin Sans",sans-serif;font-weight:300;font-size:48px;letter-spacing:.05em;color:#263F72;line-height:1.1}
 .sptag{font-size:17px;background:#263F72;-webkit-background-clip:text;background-clip:text;color:transparent}
