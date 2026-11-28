@@ -61,6 +61,15 @@ body.ro #weekinfo .grid2{grid-template-columns:minmax(0,1fr)}
 .robanner{display:none}body.ro .robanner{display:block;background:#f4eef0;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15px}
 .impbtn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center}
 header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
+.planrow{display:flex;justify-content:flex-end;margin-top:12px}
+@media(max-width:600px){#pform .acts{flex-direction:column-reverse;gap:8px}#pform .acts>span{width:100%;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}#pform .acts span:has(#p-again[hidden]){grid-template-columns:minmax(0,1fr)}#p-cancel{width:100%}#pform .acts button{font-size:16px;padding:0 10px}.planrow button{width:100%}}
+body.ro .planrow{display:none}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) 44px 2.2em 44px;gap:8px;align-items:center;margin:8px 0}
+.pc .pn{display:flex;gap:8px;align-items:center}.pc b{text-align:center;font-size:18px}.pc button{padding:0}
+.pv{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.pv li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);list-style:none}
+.pv ul{margin:0;padding:0}.pv .pd2{color:var(--mute)}.pv .pi{display:flex;flex-wrap:wrap;gap:6px}
+.pv .pi span{display:inline-flex;gap:4px;align-items:center;color:#fff;border-radius:8px;padding:2px 8px;font-size:14px}
 .strip{display:none}.tabbar{display:none}@media(max-width:600px){.mhide{display:none!important}}
 @media(max-width:600px){
  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -193,6 +202,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 <main class="band" data-tab="semana mes" style="padding-top:0"><div class="wrap">
   <p class="robanner">Estás viendo el plan de entreno de Lusi. Solo ella puede editarlo.</p>
   <div class="legend" id="legend"></div>
+  <div class="planrow" id="planrow"><button class="pri" id="plan-open">Planificar mi semana</button></div>
   <div class="strip" id="strip" role="tablist" aria-label="Días de la semana"></div>
   <div class="board" id="board"></div>
   <div class="mgrid" id="month" hidden></div>
@@ -219,7 +229,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 4</p>
+    <p class="status" id="updst">Versión 5</p>
   </div>
 </div></section>
 
@@ -243,6 +253,16 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 </div></div></section>
 
 <nav class="tabbar" id="tabbar" aria-label="Secciones"><button data-t="semana"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M10 15h4"/></svg><span>Semana</span></button><button data-t="mes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span>Mes</span></button><button data-t="progreso"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg><span>Progreso</span></button><button data-t="rutinas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span>Rutinas</span></button><button data-t="figuras"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7c2 2 6 2 8 0M9 21l3-5 3 5"/></svg><span>Figuras</span></button></nav>
+<div id="ov3" class="ovl" role="dialog" aria-modal="true" aria-labelledby="pt"><form class="dlg" id="pform">
+  <h2 id="pt">Planificar mi semana</h2>
+  <p class="sub" style="font-size:15px">Elige cuántas sesiones quieres de cada cosa en total (cuenta lo que ya tengas apuntado). La app reparte los días para no cargar la misma zona seguida y dejarte descanso. Lo que ya tengas apuntado esta semana se respeta.</p>
+  <div id="p-counts"></div>
+  <label>Días que no puedo entrenar</label><div class="focus" id="p-off"></div>
+  <label for="p-rest">Días de descanso mínimos</label><select id="p-rest"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select>
+  <div id="p-prev"></div>
+  <div class="acts"><button type="button" id="p-cancel">Cancelar</button><span style="display:flex;gap:8px"><button type="button" id="p-again" hidden>Otra opción</button><button class="pri" type="submit" id="p-go">Proponer</button></span></div>
+</form></div>
+
 <div id="ov2" class="ovl" role="dialog" aria-modal="true" aria-labelledby="rt"><form class="dlg" id="rform">
   <h2 id="rt">Rutina</h2>
   <label for="r-name">Nombre</label><input id="r-name" placeholder="Ej. Full body A">
@@ -380,7 +400,7 @@ function applyTab(){document.querySelectorAll("[data-tab]").forEach(el=>{el.clas
 function render(){
   $("legend").innerHTML=Object.entries(TYPES).map(([t,[n,c]])=>`<span class="lg" style="color:var(${c})">${ico(t,18)}<em>${n}</em></span>`).join("");
   $("v-week").classList.toggle("on",view=="week");$("v-month").classList.toggle("on",view=="month");
-  $("board").hidden=view!="week";$("weekinfo").hidden=view!="week";$("month").hidden=view!="month";
+  $("board").hidden=view!="week";$("planrow").hidden=view!="week";$("weekinfo").hidden=view!="week";$("month").hidden=view!="month";
   if(tab=="semana"||tab=="mes")tab=view=="week"?"semana":"mes";applyTab();
   view=="week"?renderWeek():renderMonth();renderRoutines();renderFigs();renderProg();
 }
@@ -502,6 +522,63 @@ $("f-rut").addEventListener("change",()=>{const r=S.routines.find(x=>x.id==$("f-
   if(!$("f-dur").value){const m=(r.desc||"").match(/(\d+)(?:–\d+)? min/);if(m)$("f-dur").value=m[1]}
   $("f-ex").innerHTML=r.ex.map(e=>exBlock({n:e.n,series:e.series,target:e.reps,rest:e.rest,tip:e.tip})).join("")});
 $("f-date").addEventListener("change",()=>{if($("f-type").value=="gym"||$("f-type").value=="movi"){const ex=readEx();$("f-ex").innerHTML=ex.map(exBlock).join("")}});
+// planificador
+const PLAN_T=["pole","telas","gym","run","movi","otro"];
+const PZ={pole:[["sup","core"],2],telas:[["sup","core"],2],gym:[["pier"],2],run:[["cardio","pier"],2],movi:[["flex"],1],otro:[["cardio","pier"],2]};
+let pc={pole:1,telas:1,gym:2,run:1,movi:1,otro:0},poff=new Set(),proposal=null;
+function pRender(){
+  $("p-counts").innerHTML=PLAN_T.map(t=>`<div class="pc"><span class="pn" style="color:var(${TYPES[t][1]})">${ico(t,20)}<span style="color:var(--ink)">${TYPES[t][0]}</span></span><button type="button" data-pm="${t}" aria-label="Menos ${TYPES[t][0]}">−</button><b>${pc[t]}</b><button type="button" data-pp="${t}" aria-label="Más ${TYPES[t][0]}">+</button></div>`).join("");
+  $("p-off").innerHTML=DAYS.map((d,i)=>`<label><input type="checkbox" value="${i}"${poff.has(i)?" checked":""}>${d}</label>`).join("");
+  if(!proposal){$("p-prev").innerHTML="";return}
+  $("p-prev").innerHTML=`<div class="pv"><b>Propuesta</b>${proposal.note?`<p class="sub" style="font-size:14px">${esc(proposal.note)}</p>`:""}<ul>${DAYS.map((d,i)=>{const it=proposal.days[i];
+    return `<li><span class="pd2">${d}</span><span class="pi">${it.length?it.map(x=>`<span style="background:var(${TYPES[x.type][1]});opacity:${x.existing?.55:1}">${ico(x.type,14)}${esc(x.label)}</span>`).join(""):`<em class="pd2">Descanso</em>`}</span></li>`}).join("")}</ul></div>`;
+}
+function zonesOf(x){return x.focus&&x.focus.length?x.focus:(PZ[x.type]?.[0]||[])}
+function score(days){let sc=0;
+  for(let i=0;i<7;i++){const a=days[i];if(a.length>1)sc+=3*(a.length-1);
+    const ty=a.map(x=>x.type);if(new Set(ty).size<ty.length)sc+=25;
+    const hardN=a.filter(x=>(x.intensity||2)>=2).length;if(hardN>1)sc+=8*(hardN-1);
+    if(i<6){const b=days[i+1];const za=new Set(a.filter(x=>(x.intensity||2)>=2).flatMap(zonesOf));for(const z of b.filter(x=>(x.intensity||2)>=2).flatMap(zonesOf))if(za.has(z)&&z!="flex")sc+=4}
+    const hard=a.filter(x=>x.type!="movi"&&x.type!="rest").length;if(hard&&i<6&&days[i+1].some(x=>x.type!="movi")&&i<5&&days[i+2].some(x=>x.type!="movi"))sc+=1}
+  const runIdx=days.map((d,i)=>d.some(x=>x.type=="run")?i:-1).filter(i=>i>=0);
+  for(const r of runIdx)if(r>0&&days[r-1].some(x=>x.type=="gym"))sc+=3;
+  return sc}
+function propose(){
+  const k=DAYS.map((_,i)=>key(add(cur,i)));
+  const days=k.map(d=>on(d).map(s=>({type:s.type,label:s.title||TYPES[s.type][0],focus:s.focus,intensity:s.intensity,existing:true})));
+  const gymR=["fbA","fbB","fbC"].filter(id=>S.routines.some(r=>r.id==id));let gi=0;
+  const have=t=>days.flat().filter(x=>x.type==t).length;
+  const items=[];for(const t of PLAN_T)for(let n=have(t);n<pc[t];n++){
+    let it={type:t,label:TYPES[t][0],intensity:PZ[t][1]};
+    if(t=="gym"){const r=S.routines.find(r=>r.id==gymR[gi%Math.max(1,gymR.length)]);gi++;if(r){it.rut=r.id;it.label=r.name.split("·")[0].trim();it.focus=["pier","core"];if(r.id=="fbC")it.intensity=1}}
+    if(t=="run"){const runs=pc.run;it.plan=n==0?"larga":(n==1?"suave":"ritmo");it.label=RUN[it.plan].title;it.intensity=it.plan=="suave"?1:2}
+    items.push(it)}
+  const free=[0,1,2,3,4,5,6].filter(i=>!poff.has(i));
+  const restMin=+$("p-rest").value;let best=null,bs=1e9;
+  for(let t=0;t<1500;t++){const d=days.map(x=>x.slice());
+    const order=items.slice().sort(()=>Math.random()-.5);
+    for(const it of order){if(!free.length)break;const pick=Math.random()<.7?(free.filter(i=>!d[i].length).sort(()=>Math.random()-.5)[0]??free[Math.floor(Math.random()*free.length)]):free[Math.floor(Math.random()*free.length)];d[pick].push(it)}
+    let sc=score(d);const rest=d.filter(x=>!x.some(y=>y.type!="movi")).length;if(rest<restMin)sc+=8*(restMin-rest);
+    if(sc<bs){bs=sc;best=d}}
+  const rest=best.filter(x=>!x.some(y=>y.type!="movi")).length;
+  let note="";if(rest<restMin)note="Con tantas sesiones no caben todos los días de descanso que pediste. Quizá puedes quitar alguna.";
+  else if(bs>=4)note="Hay algún día con la misma zona seguida; si notas fatiga, baja la intensidad de uno.";
+  proposal={days:best,note};
+}
+function openPlan(){proposal=null;$("p-again").hidden=true;$("p-go").textContent="Proponer";pRender();$("ov3").classList.add("on")}
+$("plan-open").onclick=openPlan;
+$("p-cancel").onclick=()=>$("ov3").classList.remove("on");
+$("ov3").addEventListener("click",e=>{if(e.target.id=="ov3")$("ov3").classList.remove("on")});
+$("p-counts").addEventListener("click",e=>{const m=e.target.closest("[data-pm]"),pl=e.target.closest("[data-pp]");if(m)pc[m.dataset.pm]=Math.max(0,pc[m.dataset.pm]-1);if(pl)pc[pl.dataset.pp]=Math.min(7,pc[pl.dataset.pp]+1);if(m||pl){proposal=null;$("p-again").hidden=true;$("p-go").textContent="Proponer";pRender()}});
+$("p-off").addEventListener("change",e=>{const v=+e.target.value;e.target.checked?poff.add(v):poff.delete(v);proposal=null;$("p-again").hidden=true;$("p-go").textContent="Proponer"});
+$("p-again").onclick=()=>{propose();pRender()};
+$("pform").addEventListener("submit",e=>{e.preventDefault();
+  if(!proposal){propose();$("p-again").hidden=false;$("p-go").textContent="Añadir al calendario";pRender();$("p-prev").scrollIntoView({block:"nearest"});return}
+  proposal.days.forEach((d,i)=>d.filter(x=>!x.existing).forEach(x=>{
+    const r=x.rut?S.routines.find(r=>r.id==x.rut):null;
+    S.sessions.push({id:uid(),date:key(add(cur,i)),type:x.type,title:r?r.name:x.label,intensity:x.intensity,focus:x.focus||PZ[x.type][0],done:false,note:"",plan:x.plan||"",rut:x.rut||"",
+      ex:r?r.ex.map(e=>({n:e.n,target:e.reps,rest:e.rest,tip:e.tip,sets:Array.from({length:+e.series||3},()=>({done:false,kg:"",reps:""}))})):[],km:x.plan=="larga"?nextLong().km:0})}));
+  $("ov3").classList.remove("on");save();render()});
 // gráficas
 const num=v=>parseFloat(String(v||"").replace(",","."))||0;
 function lineChart(box,pts,{unit,color,target}){
@@ -568,7 +645,7 @@ $("rform").addEventListener("submit",e=>{e.preventDefault();
   $("ov2").classList.remove("on");save();render()});
 $("f-cancel").onclick=close;
 $("ov").addEventListener("click",e=>{if(e.target.id=="ov")close()});
-document.addEventListener("keydown",e=>{if(e.key=="Escape"){close();$("ov2").classList.remove("on")}});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){close();$("ov2").classList.remove("on");$("ov3").classList.remove("on")}});
 $("form").addEventListener("submit",e=>{
   e.preventDefault();const v=readForm();if(!v.date)return;
   const s=S.sessions.find(x=>x.id==editing);if(s)Object.assign(s,v);else S.sessions.push({id:uid(),...v});
@@ -621,8 +698,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
-    if(v&&v!=="4"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
-    else st.textContent="Ya tienes la última versión (versión 4)."}
+    if(v&&v!=="5"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
+    else st.textContent="Ya tienes la última versión (versión 5)."}
   catch(e){st.textContent="Sin conexión. Inténtalo cuando tengas internet."}};
 try{navigator.storage?.persist?.()}catch(e){}
 render();
