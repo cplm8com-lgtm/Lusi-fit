@@ -91,7 +91,7 @@ header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 .bub b{display:block;font-weight:400;font-size:16px;line-height:1.35}
 .rt{display:block;font-size:14px;opacity:.85;margin:6px 0 8px}
 .rtb{padding:6px 12px;font-size:13px}
-#surp{margin-left:8px}
+#planrow{flex-direction:column;gap:8px;margin-top:0}#planrow button{width:100%;min-height:44px}
 .cat[data-mood=sleep] .eo,.cat:not([data-mood=sleep]) .ec,.cat:not([data-mood=sleep]) .cz,.cat:not([data-mood=happy]) .cs{display:none}
 .cs{animation:ctw 1.6s ease-in-out infinite}
 @keyframes cbob{50%{transform:translateY(-3px)}}
@@ -283,7 +283,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 10</p>
+    <p class="status" id="updst">Versión 11</p>
   </div>
 </div></section>
 
@@ -822,8 +822,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
-    if(v&&v!=="10"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
-    else st.textContent="Ya tienes la última versión (versión 10)."}
+    if(v&&v!=="11"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
+    else st.textContent="Ya tienes la última versión (versión 11)."}
   catch(e){st.textContent="Sin conexión. Inténtalo cuando tengas internet."}};
 try{navigator.storage?.persist?.()}catch(e){}
 render();
