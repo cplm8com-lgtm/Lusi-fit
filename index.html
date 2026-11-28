@@ -311,6 +311,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 <div class="stretch" id="dayp" hidden role="dialog" aria-label="Sesiones del día"><div class="sbox"><b id="dp-t"></b><div id="dp-l" class="dplist"></div><div class="sacts"><button type="button" id="dp-x">Cerrar</button><button class="pri" type="button" id="dp-add">+ Añadir sesión</button></div></div></div>
 <div class="stretch" id="stretch" hidden role="dialog" aria-label="Estiramientos guiados"><div class="sbox"><b id="s-t"></b><p id="s-d"></p><div class="sbar"><i id="s-bar"></i></div><div class="sacts"><button type="button" id="s-x">Cerrar</button><button class="pri" type="button" id="s-n">Siguiente</button></div></div></div>
 <div class="sugg" id="sugg" hidden></div>
+<div class="stretch" id="surp-d" hidden role="dialog" aria-label="Sorpresa"><div class="sbox"><b id="sp-t"></b><p id="sp-d"></p><div class="sacts"><button type="button" id="sp-x">Cerrar</button><span style="display:flex;gap:8px"><button type="button" id="sp-o">Otra</button><button class="pri" type="button" id="sp-a">Añadir a hoy</button></span></div></div></div>
 <div class="planrow" id="planrow"><button class="pri" id="plan-open">Planificar mi semana</button><button id="surp">Sorpréndeme ✨</button></div>
   <div class="legend" id="legend"></div>
   <div class="strip" id="strip" role="tablist" aria-label="Días de la semana"></div>
@@ -340,7 +341,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 31</p>
+    <p class="status" id="updst">Versión 32</p>
   </div>
 </div></section>
 
@@ -753,7 +754,29 @@ function renderCat(){if(!$("cat"))return;
  $("ph").textContent=p[0];$("rt").textContent="Reto de hoy: "+p[1];
  $("rt-b").hidden=RO;$("rt-b").disabled=hecho;$("rt-b").textContent=hecho?"¡Hecho!":"Lo he hecho";$("surp").hidden=RO;renderSugg()}
 $("rt-b").onclick=()=>{if(RO)return;S.reto={date:key(new Date()),done:true};save();renderCat();celebrate("¡Reto cumplido!")};
-$("surp").onclick=()=>{openPlan();$("p-go").click()};
+
+// sorpresa: una sesión al azar con su propio aviso
+const SURP=[
+ {type:"pole",title:"Pole · práctica libre",d:"30 min de transiciones y una figura que quieras repetir. Sin prisa.",intensity:2},
+ {type:"telas",title:"Telas · suelo y figuras",d:"30 min de telas, con calentamiento de hombros y agarre.",intensity:2},
+ {type:"run",title:"Rodaje suave",d:"25–30 min muy cómodos. Si te cuesta hablar, baja el ritmo.",intensity:1,plan:"suave"},
+ {type:"movi",title:"Movilidad y flexibilidad",d:"15–20 min de estiramientos y movilidad suave.",intensity:1,rut:"movi"},
+ {type:"gym",title:"Full body A · pierna delantera",d:"60 min de fuerza. Sentadilla, hip thrust y core.",intensity:2,rut:"fbA"},
+ {type:"gym",title:"En casa · fuerza",d:"30 min sin material. Ideal si no puedes ir al gimnasio.",intensity:2,rut:"casa"},
+ {type:"otro",title:"Otro deporte",d:"Pásatelo bien con lo que te apetezca hoy: natación, bici, baile o senderismo.",intensity:2,sport:"senderismo"},
+ {type:"gym",title:"Core y flexibilidad aérea",d:"30 min de abdomen para invertidos y estiramientos de split.",intensity:1,rut:"coreflex"}
+];
+let surpIdx=-1;
+function surpPick(){let i;do{i=Math.floor(Math.random()*SURP.length)}while(i===surpIdx&&SURP.length>1);surpIdx=i;const x=SURP[i];
+  $("sp-t").textContent="Hoy te propongo: "+x.title;$("sp-d").textContent=x.d;$("surp-d").hidden=false}
+$("surp").onclick=()=>{if(RO)return;surpPick()};
+$("sp-o").onclick=surpPick;
+$("sp-x").onclick=()=>{$("surp-d").hidden=true};
+$("sp-a").onclick=()=>{const x=SURP[surpIdx];if(!x)return;const k=key(new Date());
+  const r=x.rut?S.routines.find(r=>r.id==x.rut):null;
+  const ex=r?r.ex.map(e=>({n:e.n,target:e.reps,rest:e.rest,tip:e.tip,sets:Array.from({length:+e.series||3},()=>({done:false,kg:"",reps:""}))})):[];
+  S.sessions.push({id:uid(),date:k,type:x.type,title:x.title,intensity:x.intensity,focus:PZ[x.type]?.[0]||[],done:false,note:"",plan:x.plan||"",rut:x.rut||"",sport:x.sport||"",sport2:"",ex,km:0,dur:0});
+  $("surp-d").hidden=true;save();cur=monday(new Date());selDay=(new Date().getDay()+6)%7;render();celebrate("Sesión añadida a hoy")};
 function openPlan(){proposal=null;$("p-again").hidden=true;$("p-go").textContent="Proponer";pRender();$("ov3").classList.add("on")}
 $("plan-open").onclick=openPlan;
 $("p-cancel").onclick=()=>$("ov3").classList.remove("on");
