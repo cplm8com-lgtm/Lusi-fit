@@ -59,6 +59,7 @@ button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 body.ro .add,body.ro .energy,body.ro .elab,body.ro #weekinfo .panel:last-child,body.ro #r-new,body.ro [data-r],body.ro #fig-add,body.ro .fa,body.ro .fnote,body.ro #f-del,body.ro #f-dup,body.ro #form button[type=submit],body.ro #f-addex,body.ro .addset,body.ro .rmex{display:none!important}
 body.ro #weekinfo .grid2{grid-template-columns:minmax(0,1fr)}
 .robanner{display:none}body.ro .robanner{display:block;background:#F8F7F4;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15px}
+body.ro .rtb,body.ro .catrest,body.ro .set input,body.ro .set label,body.ro .exb summary{pointer-events:none;opacity:.55}
 .impbtn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center}
 header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 .msum{margin-top:18px}.msum h2{margin-bottom:4px}
@@ -366,7 +367,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 53</p>
+    <p class="status" id="updst">Versión 54</p>
   </div>
 </div></section>
 
@@ -1088,7 +1089,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="53";
+const APP_V="54";
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
     if(v&&v!==APP_V){st.textContent="Hay una versión nueva ("+v+"). Actualizando…";if(swReg)swReg.update().catch(()=>{});setTimeout(()=>location.replace("./?v="+v+"&t="+Date.now()),300)}
