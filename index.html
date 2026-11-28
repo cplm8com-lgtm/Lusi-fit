@@ -367,7 +367,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 57</p>
+    <p class="status" id="updst">Versión 58</p>
   </div>
 </div></section>
 
@@ -1089,7 +1089,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="57";
+const APP_V="58";
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html?t="+Date.now(),{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
     if(v&&v!==APP_V){st.textContent="Hay una versión nueva ("+v+"). Actualizando…";if(swReg)swReg.update().catch(()=>{});setTimeout(()=>location.replace("./?v="+v+"&t="+Date.now()),300)}
@@ -1099,7 +1099,7 @@ try{navigator.storage?.persist?.()}catch(e){}
 render();
 setTimeout(()=>{const sp=$("splash");if(sp){sp.classList.add("out");setTimeout(()=>sp.remove(),600)}},matchMedia("(prefers-reduced-motion: reduce)").matches?500:1400);
 setTimeout(()=>{const sp=$("splash");if(sp)sp.remove()},4000);
-(()=>{const h=new Date().getHours();const g=h>=6&&h<13?"Buenos días":h>=13&&h<21?"Buenas tardes":"Buenas noches";const m=$("spmsg");if(m)m.textContent=g+". Sin prisa.";})();
+(()=>{const h=new Date().getHours();const g=h>=6&&h<13?"Buenos días":h>=13&&h<21?"Buenas tardes":"Buenas noches";const m=$("spmsg");if(m)m.textContent=g+".";})();
 (async()=>{
   try{
     const db=await window.claude?.use?.("db");if(!db){$("status").textContent="Guardado en tu móvil.";return}
