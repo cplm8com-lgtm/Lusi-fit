@@ -135,6 +135,10 @@ ul.rlist li.rfold{padding:0;border-top:1px solid var(--line)}
 .rfold summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 0;font-size:18px}
 .rfold summary::-webkit-details-marker{display:none}
 .rfold summary i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.gic{width:36px;height:36px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,#fff);flex:none}
+.gic.sm{width:28px;height:28px;border-radius:9px}
+.rch{display:flex;align-items:center;gap:8px}.rch b{font-weight:400}
+.rfold summary{gap:12px}
 .rfold summary small{opacity:.6;font-size:14px}
 .rfold summary::after{content:"+";margin-left:auto;opacity:.6;font-size:20px}
 .rfold[open] summary::after{content:"−"}
@@ -342,7 +346,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 33</p>
+    <p class="status" id="updst">Versión 34</p>
   </div>
 </div></section>
 
@@ -413,6 +417,17 @@ const ICONS={
  movi:'<path d="M12 20c-4 0-7-3-7-7 3 0 5.5 1.5 7 4 1.5-2.5 4-4 7-4 0 4-3 7-7 7z"/><path d="M12 17c-1.6-2-2.2-5 0-9 2.2 4 1.6 7 0 9z"/>',
  otro:'<path d="M2.5 19.5l6.5-10 4 5.5 3-4 5.5 8.5z"/><circle cx="17.5" cy="5.5" r="2"/>',
  rest:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M16 4h3l-3 3h3"/>'};
+const RICON={
+ "Running":'<path d="M3 16.5c0-3 1-7 2-9.5l3 1c0 2 2 3 4 3 3 0 6 1 8 3 1 1 1 3 0 4H4c-.6 0-1-.4-1-1z"/><path d="M3.5 17.5h16.5"/>',
+ "Glúteos":'<path d="M4 18c0-7 3.5-12 8-12s8 5 8 12"/><path d="M8 18c0-4 1.5-6.5 4-6.5S16 14 16 18"/>',
+ "Piernas":'<path d="M8 3v8l-2 10M16 3v8l2 10M7 13h10"/>',
+ "Tren superior":'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+ "Core":'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',
+ "Movilidad y flexibilidad":'<path d="M12 20c-4 0-7-3-7-7 3 0 5.5 1.5 7 4 1.5-2.5 4-4 7-4 0 4-3 7-7 7z"/><path d="M12 17c-1.6-2-2.2-5 0-9 2.2 4 1.6 7 0 9z"/>',
+ "Aéreo y telas":'<path d="M4 3h16"/><path d="M9 3c0 5 3 7 3 11s-3 4-3 7"/><path d="M15 3c0 5-3 7-3 11s3 4 3 7"/>',
+ "Oficina y pausas":'<path d="M8 4v9h8v7"/><path d="M8 13l-2 8"/>',
+ "Otras":'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
+const rIco=(n,sz=20)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RICON[n]||RICON.Otras}</svg>`;
 const ico=(t,sz=18,cls="ic")=>`<svg class="${cls}" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]||ICONS.rest}</svg>`;
 const ZONES={sup:"Tren superior",core:"Core",pier:"Piernas y glúteos",cardio:"Cardio",flex:"Flexibilidad"};
 const DEF_Z={pole:["sup","core"],telas:["sup","core"],gym:[],run:["cardio","pier"],movi:["flex"],otro:["cardio","pier"],rest:[]};
@@ -862,7 +877,7 @@ function renderRoutines(){$("prog-txt").textContent=PROG;
  if(!S.routines.length){$("rlist").innerHTML=`<li class="empty">Aún no hay rutinas.</li>`;return}
  const B={};S.routines.forEach(r=>{const [n,c]=rGroup(r);(B[n]=B[n]||{c,list:[]}).list.push(r)});
  const order=[...RGRP.map(x=>x[0]),"Otras"].filter(n=>B[n]);
- $("rlist").innerHTML=order.map(n=>`<li class="rfold"><details><summary style="--c:${B[n].c}"><i></i>${esc(n)} <small>${B[n].list.length}</small></summary><div class="rgrid">${B[n].list.map(r=>`<div class="rcard" style="--c:${B[n].c}"><b>${esc(r.name)}</b>${r.desc?`<p>${esc(r.desc)}</p>`:""}<div class="rex">${(r.ex||[]).slice(0,4).map(e=>`<span>${esc(e.n)}</span>`).join("")}${(r.ex||[]).length>4?`<span>+${r.ex.length-4}</span>`:""}</div><button data-r="${esc(r.id)}">Editar</button></div>`).join("")}</div></details></li>`).join("")}
+ $("rlist").innerHTML=order.map(n=>`<li class="rfold"><details><summary style="--c:${B[n].c}"><span class="gic">${rIco(n,22)}</span>${esc(n)} <small>${B[n].list.length}</small></summary><div class="rgrid">${B[n].list.map(r=>`<div class="rcard" style="--c:${B[n].c}"><div class="rch"><span class="gic sm">${rIco(n,16)}</span><b>${esc(r.name)}</b></div>${r.desc?`<p>${esc(r.desc)}</p>`:""}<div class="rex">${(r.ex||[]).slice(0,4).map(e=>`<span>${esc(e.n)}</span>`).join("")}${(r.ex||[]).length>4?`<span>+${r.ex.length-4}</span>`:""}</div><button data-r="${esc(r.id)}">Editar</button></div>`).join("")}</div></details></li>`).join("")}
 function openRoutine(r){redit=r?r.id:null;$("rt").textContent=r?"Editar rutina":"Nueva rutina";$("r-name").value=r?.name||"";$("r-desc").value=r?.desc||"";
   $("r-ex").innerHTML=(r?.ex||[{}]).map(rRow).join("");$("r-del").hidden=!r;$("ov2").classList.add("on");$("r-name").focus()}
 $("r-new").onclick=()=>openRoutine(null);
