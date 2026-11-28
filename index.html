@@ -54,8 +54,8 @@ button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .energy button.on{background:var(--ink);color:var(--bg)}
 .reg{min-height:28px;padding:0 8px;font-size:12px;border-radius:999px}.reg.on{background:var(--pole);color:#fff;border-color:var(--pole)}
 .pd{display:block;height:4px;border-radius:2px;background:var(--pole);margin-top:auto}
-.brand{display:flex;align-items:center;gap:12px;width:100%}.logo{width:64px;height:64px;flex:none}.brand h1{font-family:"Josefin Sans",sans-serif;font-weight:300;font-size:clamp(38px,5vw,52px);letter-spacing:.04em;line-height:1}.tag{margin:2px 0 0;color:var(--pole);font-weight:500;font-size:15px}
-@media(max-width:600px){.logo{width:52px;height:52px}}
+.brand{display:flex;align-items:center;gap:12px;width:100%}.logo{width:min(300px,62vw);height:auto;flex:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.brand h1{font-family:"Josefin Sans",sans-serif;font-weight:300;font-size:clamp(38px,5vw,52px);letter-spacing:.04em;line-height:1}.tag{margin:2px 0 0;color:var(--pole);font-weight:500;font-size:15px}
+@media(max-width:600px){.logo{width:min(230px,60vw)}}
 body.ro .add,body.ro .energy,body.ro .elab,body.ro #weekinfo .panel:last-child,body.ro #r-new,body.ro [data-r],body.ro #fig-add,body.ro .fa,body.ro .fnote,body.ro #f-del,body.ro #f-dup,body.ro #form button[type=submit],body.ro #f-addex,body.ro .addset,body.ro .rmex{display:none!important}
 body.ro #weekinfo .grid2{grid-template-columns:minmax(0,1fr)}
 .robanner{display:none}body.ro .robanner{display:block;background:#F8F7F4;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15px}
@@ -304,8 +304,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 <body>
 <div id="splash" aria-hidden="true"><svg viewBox="0 0 64 64" class="splogo" aria-hidden="true" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"><path d="M14 52L40 22" stroke="#263F72"/><g stroke="#263F72"><path transform="translate(43.5 18) scale(1.1)" d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/></g><path d="M47 13c4-4 9-4 11-1M50 21c4 0 7 2 7 5" stroke="#829BCB"/><g fill="#829BCB"><path transform="translate(54 34) scale(0.5)" d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/><path transform="translate(30 12) scale(0.4)" d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/><circle cx="58" cy="44" r=".8"/><circle cx="22" cy="20" r=".7"/><circle cx="48" cy="42" r=".6"/></g></svg><div class="spname">Lusi Fit</div><div class="sptag">Mi semana de entreno</div></div>
 <header class="band" data-tab="semana mes"><div class="wrap">
-  <div class="brand"><svg viewBox="0 0 64 64" class="logo" aria-hidden="true" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"><path d="M14 52L40 22" stroke="#263F72"/><g stroke="#263F72"><path transform="translate(43.5 18) scale(1.1)" d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/></g><path d="M47 13c4-4 9-4 11-1M50 21c4 0 7 2 7 5" stroke="#829BCB"/><g fill="#829BCB"><path transform="translate(54 34) scale(0.5)" d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/><path transform="translate(30 12) scale(0.4)" d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/><circle cx="58" cy="44" r=".8"/><circle cx="22" cy="20" r=".7"/><circle cx="48" cy="42" r=".6"/></g></svg>
-<div><h1>Lusi Fit</h1><p class="tag">Mi semana de entreno</p></div></div><div><p class="sub">Toca un día para planificar, arrastra una sesión para moverla y tócala para marcarla o editarla. Descansar también cuenta.</p></div>
+  <div class="brand"><img class="logo" src="logo-lusifit.png" alt="Lusi Fit" width="1206" height="345"><div><h1 class="sr">Lusi Fit</h1><p class="tag">Mi semana de entreno</p></div></div><div><p class="sub">Toca un día para planificar, arrastra una sesión para moverla y tócala para marcarla o editarla. Descansar también cuenta.</p></div>
   <div class="nav">
     <div class="views" role="group" aria-label="Vista"><button id="v-week" class="on">Semana</button><button id="v-month">Mes</button></div>
     <button id="prev" aria-label="Anterior">‹</button><span class="wk" id="wk"></span><button id="next" aria-label="Siguiente">›</button><button id="hoy">Hoy</button>
@@ -347,7 +346,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 39</p>
+    <p class="status" id="updst">Versión 40</p>
   </div>
 </div></section>
 
