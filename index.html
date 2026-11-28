@@ -82,6 +82,21 @@ header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 .medal b{font-weight:400;font-size:14px;line-height:1.2}.medal small{font-size:12px;opacity:.7;line-height:1.3}.medal.off b{opacity:.55}
 .mbadge{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:var(--c);background:radial-gradient(circle at 30% 30%,#fff,#fff0e4);border:2px solid var(--c);box-shadow:0 0 0 3px rgba(245,185,66,.35);flex:none}
 .mbadge.off{filter:grayscale(1);opacity:.35;box-shadow:none}
+.cat{display:flex;gap:14px;align-items:center;margin:0 0 14px;padding:12px 14px;border-radius:20px;background:linear-gradient(135deg,rgba(224,71,90,.08),rgba(242,140,91,.14));border:1px solid var(--line)}
+.catl{flex:none;display:flex;flex-direction:column;align-items:center;width:92px}
+.catb{padding:0;border:0;background:none;cursor:pointer;width:88px;height:88px}
+.catb svg{width:88px;height:88px;display:block;animation:cbob 3.2s ease-in-out infinite}
+.catt{font-size:11px;line-height:1.25;opacity:.75;text-align:center;margin-top:2px}
+.bub{flex:1;min-width:0;background:rgba(255,255,255,.92);border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px rgba(224,71,90,.12)}
+.bub b{display:block;font-weight:400;font-size:16px;line-height:1.35}
+.rt{display:block;font-size:14px;opacity:.85;margin:6px 0 8px}
+.rtb{padding:6px 12px;font-size:13px}
+#surp{margin-left:8px}
+.cat[data-mood=sleep] .eo,.cat:not([data-mood=sleep]) .ec,.cat:not([data-mood=sleep]) .cz,.cat:not([data-mood=happy]) .cs{display:none}
+.cs{animation:ctw 1.6s ease-in-out infinite}
+@keyframes cbob{50%{transform:translateY(-3px)}}
+@keyframes ctw{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.catb svg,.cs{animation:none}}
 .mstat{background:linear-gradient(135deg,rgba(224,71,90,.08),rgba(242,140,91,.12));border-radius:14px;padding:12px}
 .mstat b{display:block;font-size:30px;line-height:1.1;background:linear-gradient(135deg,#e0475a,#f28c5b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mstat span{font-size:14px;color:var(--mute)}
@@ -239,7 +254,8 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 <main class="band" data-tab="semana mes" style="padding-top:0"><div class="wrap">
   <p class="robanner">Estás viendo el plan de entreno de Lusi. Solo ella puede editarlo.</p>
   <div class="legend" id="legend"></div>
-  <div class="planrow" id="planrow"><button class="pri" id="plan-open">Planificar mi semana</button></div>
+  <div class="cat" id="cat" data-mood="sleep"><div class="catl"><button class="catb" id="cat-b" aria-label="Ver otra frase"><svg viewBox="0 0 64 64" fill="none" stroke="#2a1f2d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 58c-5-11-1-24 12-24s17 13 12 24"/><path d="M44 56c9 1 13-4 11-11" stroke="#e0475a"/><path d="M22 31V17l7 6q3-2 6 0l7-6v14q0 11-13 11t-13-11z"/><g class="eo" fill="#2a1f2d" stroke="none"><circle cx="28" cy="31" r="1.4"/><circle cx="36" cy="31" r="1.4"/></g><g class="ec"><path d="M26 31q2 2 4 0M34 31q2 2 4 0"/></g><path d="M31.2 34.2h1.6l-.8 1z" fill="#e0475a" stroke="#e0475a" stroke-width=".8"/><path d="M22 35l-7-1M22 38l-7 2M42 35l7-1M42 38l7 2" stroke-width="1.1"/><path d="M26 42q6 4 12 0" stroke="#e0475a"/><g class="cz" fill="#2a1f2d" stroke="none" font-size="8" font-family="Josefin Sans,sans-serif"><text x="44" y="18">z</text><text x="50" y="11" font-size="6">z</text></g><path class="cs" d="M52 14l1.4 2.8 2.8 1.4-2.8 1.4L52 22.4l-1.4-2.8-2.8-1.4 2.8-1.4z" fill="#f5b942" stroke="#f5b942" stroke-width=".6"/></svg></button><small class="catt" id="catt"></small></div><div class="bub"><b id="ph"></b><span class="rt" id="rt"></span><button class="pri rtb" id="rt-b">Lo he hecho</button></div></div>
+<div class="planrow" id="planrow"><button class="pri" id="plan-open">Planificar mi semana</button><button id="surp">Sorpréndeme ✨</button></div>
   <div class="strip" id="strip" role="tablist" aria-label="Días de la semana"></div>
   <div class="board" id="board"></div>
   <div class="mgrid" id="month" hidden></div>
@@ -267,7 +283,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 8</p>
+    <p class="status" id="updst">Versión 9</p>
   </div>
 </div></section>
 
@@ -472,7 +488,7 @@ function render(){
   $("v-week").classList.toggle("on",view=="week");$("v-month").classList.toggle("on",view=="month");
   $("board").hidden=view!="week";$("planrow").hidden=view!="week";$("weekinfo").hidden=view!="week";$("month").hidden=view!="month";$("msum").hidden=view!="month";
   if(tab=="semana"||tab=="mes")tab=view=="week"?"semana":"mes";applyTab();
-  view=="week"?renderWeek():renderMonth();renderRoutines();renderFigs();renderProg();renderMedals();
+  view=="week"?renderWeek():renderMonth();renderRoutines();renderFigs();renderProg();renderMedals();renderCat();
 }
 function renderWeek(){
   $("wk").textContent=fmt(cur)+" – "+fmt(add(cur,6));
@@ -660,6 +676,18 @@ function propose(){
   else if(bs>=4)note="Hay algún día con la misma zona seguida; si notas fatiga, baja la intensidad de uno.";
   proposal={days:best,note};
 }
+const PHR2=[["Hoy no hace falta ser perfecta, basta con empezar.","estira los hombros 30 segundos"],["Cada salida cuenta, también la corta.","camina 5 minutos sin mirar el móvil"],["El descanso también es entrenamiento.","apaga pantallas 20 minutos antes de dormir"],["Tu cuerpo aprende cuando repites con calma.","repite despacio tu figura favorita una vez"],["Pequeños pasos, grandes figuras.","bebe un vaso de agua ahora mismo"],["Hoy toca disfrutar, no demostrar nada.","pon una canción que te haga mover"],["Mira hasta dónde has llegado este mes.","abre el resumen del mes y sonríe un poco"]];
+let phOff=0;const dayN=()=>{const [y,m,d]=key(new Date()).split("-").map(Number);return Math.floor(Date.UTC(y,m-1,d)/864e5)};
+function renderCat(){if(!$("cat"))return;
+ const n=[0,1,2,3,4,5,6].reduce((a,i)=>a+on(key(add(cur,i))).filter(s=>s.done&&s.type!="rest").length,0);
+ const mood=n==0?"sleep":n<3?"ok":"happy";$("cat").dataset.mood=mood;
+ $("catt").textContent=mood=="sleep"?"Esta semana aún duermo. Sin prisa.":mood=="ok"?"Vamos bien, cada paso cuenta.":"¡Qué semanazo!";
+ const p=PHR2[(dayN()+phOff)%PHR2.length],hecho=!!S.reto&&S.reto.date==key(new Date());
+ $("ph").textContent=p[0];$("rt").textContent="Reto de hoy: "+p[1];
+ $("rt-b").hidden=RO;$("rt-b").disabled=hecho;$("rt-b").textContent=hecho?"¡Hecho!":"Lo he hecho";$("surp").hidden=RO}
+$("cat-b").onclick=()=>{phOff++;renderCat()};
+$("rt-b").onclick=()=>{if(RO)return;S.reto={date:key(new Date()),done:true};save();renderCat();celebrate("¡Reto cumplido!")};
+$("surp").onclick=()=>{openPlan();$("p-go").click()};
 function openPlan(){proposal=null;$("p-again").hidden=true;$("p-go").textContent="Proponer";pRender();$("ov3").classList.add("on")}
 $("plan-open").onclick=openPlan;
 $("p-cancel").onclick=()=>$("ov3").classList.remove("on");
@@ -794,8 +822,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
-    if(v&&v!=="8"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
-    else st.textContent="Ya tienes la última versión (versión 8)."}
+    if(v&&v!=="9"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
+    else st.textContent="Ya tienes la última versión (versión 9)."}
   catch(e){st.textContent="Sin conexión. Inténtalo cuando tengas internet."}};
 try{navigator.storage?.persist?.()}catch(e){}
 render();
