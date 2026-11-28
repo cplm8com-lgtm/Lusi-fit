@@ -300,7 +300,20 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 @media(max-width:600px){.mc{min-height:64px;padding:4px}.mi{font-size:0;height:8px;padding:0}}
 
 /* Amanecer */
-body{background:#F8F7F4 fixed}
+body{background:var(--bg) fixed}
+.themebtn{margin-top:8px;min-height:34px;padding:0 12px;font-size:14px}
+body.dark{--bg:#161E33;--card:#1F2A47;--ink:#F8F7F4;--mute:#AEB8D0;--line:#34446B;--pole:#9DB3DB;--telas:#B9A6D6;--gym:#E9D9C7;--run:#9DB3DB;--movi:#B9A6D6;--otro:#8E97AB;--rest:#6E6A63;color-scheme:dark}
+body.dark .day,body.dark .panel{background:rgba(31,42,71,.94)}
+body.dark #weekinfo .panel:first-child,body.dark .postal,body.dark .medal,body.dark .mstat,body.dark .exb,body.dark .set{background:#1F2A47}
+body.dark button{background:#1F2A47;color:#F8F7F4;border-color:#34446B}
+body.dark button.pri,body.dark .pri{background:#E9D9C7;color:#161E33;border-color:#E9D9C7}
+body.dark input,body.dark select,body.dark textarea{background:#1F2A47;color:#F8F7F4;border-color:#34446B}
+body.dark .sugg .sgi,body.dark .rcard,body.dark ul.rlist li.rcard,body.dark .rfold,body.dark .dpi,body.dark .sbox,body.dark .mbadge,body.dark .rdot{background:#1F2A47;color:#F8F7F4}
+body.dark .postal .mmsg,body.dark .rex span,body.dark .rcard .rex span{background:#161E33;color:#F8F7F4}
+body.dark .tabbar{background:rgba(22,30,51,.96)}
+body.dark .logo{filter:brightness(0) invert(.96)}
+body.dark .tag{color:var(--mute)}
+body.dark #weekinfo .grid2>.panel:first-child{background:#1F2A47}
 .day,.panel{background:rgba(255,255,255,.78);backdrop-filter:blur(6px)}
 .strip button.sel,.views button.on,button.pri,.energy button.on{background:#263F72!important;border-color:transparent!important;color:#fff!important}
 .strip button.sel b,.strip button.sel{color:#fff!important}
@@ -325,7 +338,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 <body>
 <div id="splash" aria-hidden="true"><img class="splogo" src="logo-lusifit-cream.png" alt="" width="1206" height="345"><p class="spmsg" id="spmsg"></p></div>
 <header class="band" data-tab="semana mes"><div class="wrap">
-  <div class="brand"><img class="logo" src="logo-lusifit.png" alt="Lusi Fit" width="1206" height="345"><div><h1 class="sr">Lusi Fit</h1><p class="tag">Mi semana de entreno</p></div></div><div><p class="sub">Toca un día para planificar, arrastra una sesión para moverla y tócala para marcarla o editarla. Descansar también cuenta.</p></div>
+  <div class="brand"><img class="logo" src="logo-lusifit.png" alt="Lusi Fit" width="1206" height="345"><div><h1 class="sr">Lusi Fit</h1><p class="tag">Mi semana de entreno</p><button type="button" id="theme" class="themebtn" aria-pressed="false">Tema oscuro</button></div></div><div><p class="sub">Toca un día para planificar, arrastra una sesión para moverla y tócala para marcarla o editarla. Descansar también cuenta.</p></div>
   <div class="nav">
     <div class="views" role="group" aria-label="Vista"><button id="v-week" class="on">Semana</button><button id="v-month">Mes</button></div>
     <button id="prev" aria-label="Anterior">‹</button><span class="wk" id="wk"></span><button id="next" aria-label="Siguiente">›</button><button id="hoy">Hoy</button>
@@ -367,7 +380,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 58</p>
+    <p class="status" id="updst">Versión 59</p>
   </div>
 </div></section>
 
@@ -1089,7 +1102,10 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="58";
+const APP_V="59";
+function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
+applyTheme(localStorage.getItem("lusi-theme")==="dark");
+$("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html?t="+Date.now(),{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
     if(v&&v!==APP_V){st.textContent="Hay una versión nueva ("+v+"). Actualizando…";if(swReg)swReg.update().catch(()=>{});setTimeout(()=>location.replace("./?v="+v+"&t="+Date.now()),300)}
