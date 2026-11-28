@@ -366,7 +366,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 51</p>
+    <p class="status" id="updst">Versión 52</p>
   </div>
 </div></section>
 
@@ -621,24 +621,39 @@ const CANVAS_FALLBACK={"--pole":"#829BCB","--telas":"#D7C6E8","--gym":"#263F72",
 const RR=(c,a,b,w,h,r)=>{c.beginPath();c.moveTo(a+r,b);c.arcTo(a+w,b,a+w,b+h,r);c.arcTo(a+w,b+h,a,b+h,r);c.arcTo(a,b+h,a,b,r);c.arcTo(a,b,a+w,b,r);c.closePath()};
 let lastMS=null;
 const cssColor=v=>{const c=getComputedStyle(document.documentElement).getPropertyValue(v).trim();return c||CANVAS_FALLBACK[v]||"#263F72"};
-async function shareMonth(){if(!lastMS)return;const M=lastMS,W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+function statsFor(a,b){const ins=d=>d>=a&&d<=b;const done=S.sessions.filter(s=>s.done&&s.type!="rest"&&ins(s.date));const plan=S.sessions.filter(s=>s.type!="rest"&&ins(s.date));
+ const days=new Set(done.map(s=>s.date)).size;const kms=Math.round(done.reduce((t,s)=>t+(+s.km||0),0)*10)/10;
+ const figs=(S.figs||[]).filter(f=>f.st=="ok"&&f.when&&ins(f.when)).length;
+ const en=Object.entries(S.energy||{}).filter(([d])=>ins(d)).map(([,v])=>v);const avgE=en.length?en.reduce((p,q)=>p+q,0)/en.length:null;
+ const byType=Object.keys(TYPES).filter(t=>t!="rest").map(t=>[TYPES[t][0],done.filter(s=>s.type==t).length,TYPES[t][1]]).filter(x=>x[1]);
+ return {done:done.length,plan:plan.length,days,kms:String(kms).replace(".",","),figs,avgE:avgE!=null?ENERGY[Math.round(avgE)]:"–",byType}}
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function wrapText(x,text,px,py,maxW,lh){const words=text.split(" ");let line="",y=py;for(const w of words){const t=line?line+" "+w:w;if(x.measureText(t).width>maxW&&line){x.fillText(line,px,y);line=w;y+=lh}else line=t}if(line)x.fillText(line,px,y)}
+async function shareStory(kind){
+ const now=new Date();let title,sub,a,b;
+ if(kind=="mes"){const f=new Date(now.getFullYear(),now.getMonth(),1);const l=new Date(now.getFullYear(),now.getMonth()+1,0);a=key(f);b=key(l);title="Tu "+f.toLocaleDateString("es-ES",{month:"long"});sub="Resumen del mes";}
+ else{const m=monday(now);a=key(m);b=key(dAdd(m,6));title="Tu semana";sub=fmt(m)+" – "+fmt(dAdd(m,6));}
+ const st=statsFor(a,b);
+ const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
  const navy="#263F72",cream="#F8F7F4",mute="#5C6B8A",line="#E9D9C7";
  x.fillStyle=cream;x.fillRect(0,0,W,H);
- x.fillStyle="#FFFFFF";RR(x,60,60,W-120,H-120,48);x.fill();x.strokeStyle=line;x.lineWidth=4;x.stroke();
- x.fillStyle=navy;x.textAlign="left";x.font="500 46px sans-serif";x.fillText("Lusi Fit",120,160);
- x.font="400 72px sans-serif";x.fillText("Tu "+M.mes+" en cifras",120,260);
- x.fillStyle=mute;x.font="400 36px sans-serif";x.fillText(M.done+" de "+M.plan+" sesiones planificadas hechas",120,320);
- const stats=[[M.days,"días entrenando"],[M.kms,"km recorridos"],[M.figs,"figuras conseguidas"],[M.avgE,"energía media"]];
- stats.forEach((st,i)=>{const cx=120+(i%2)*420,cy=390+Math.floor(i/2)*200;x.fillStyle=navy;x.font="500 96px sans-serif";x.fillText(String(st[0]),cx,cy);x.fillStyle=mute;x.font="400 32px sans-serif";x.fillText(st[1],cx,cy+50)});
- let y=830;if(M.byType.length){x.fillStyle=navy;x.font="500 40px sans-serif";x.fillText("Por actividad",120,y);y+=30;const mx=Math.max(...M.byType.map(b=>b[1]));
-  M.byType.slice(0,5).forEach(([n,c,v])=>{y+=70;x.fillStyle=mute;x.font="400 32px sans-serif";x.fillText(n,120,y);const bx=400,bw=W-120-bx-90;x.fillStyle=line;RR(x,bx,y-26,bw,28,14);x.fill();x.fillStyle=cssColor(v);RR(x,bx,y-26,Math.max(28,bw*c/mx),28,14);x.fill();x.fillStyle=navy;x.textAlign="right";x.fillText(String(c),W-120,y);x.textAlign="left"})}
- x.fillStyle=mute;x.font="italic 36px sans-serif";x.fillText(M.msg.length>90?M.msg.slice(0,88)+"…":M.msg,120,H-150);
+ const logo=await loadImg("logo-lusifit.png");if(logo){const lw=280,lh=lw*logo.height/logo.width;x.drawImage(logo,(W-lw)/2,120,lw,lh)}
+ x.textAlign="center";x.fillStyle=navy;x.font="500 88px 'Josefin Sans',sans-serif";x.fillText(title,W/2,400);
+ x.fillStyle=mute;x.font="400 40px 'Josefin Sans',sans-serif";x.fillText(sub,W/2,460);
+ RR(x,80,540,W-160,1020,56);x.fillStyle="#FFFFFF";x.fill();x.strokeStyle=line;x.lineWidth=4;x.stroke();
+ const cells=[[st.done+"/"+st.plan,"sesiones hechas"],[st.days,"días entrenando"],[st.kms,"km recorridos"],[st.figs,"figuras conseguidas"]];
+ cells.forEach((c,i)=>{const cx=(i%2==0?W*0.3:W*0.7),cy=680+Math.floor(i/2)*260;x.fillStyle=navy;x.font="500 110px 'Josefin Sans',sans-serif";x.fillText(String(c[0]),cx,cy);x.fillStyle=mute;x.font="400 34px 'Josefin Sans',sans-serif";x.fillText(c[1],cx,cy+56)});
+ x.textAlign="left";let y=1230;
+ if(st.byType.length){const mx=Math.max(...st.byType.map(t=>t[1]));st.byType.slice(0,4).forEach(([n,c,v])=>{x.fillStyle=mute;x.font="400 34px 'Josefin Sans',sans-serif";x.fillText(n,160,y);const bx=460,bw=W-160-bx-120;x.fillStyle=line;RR(x,bx,y-30,bw,34,17);x.fill();x.fillStyle=cssColor(v);RR(x,bx,y-30,Math.max(34,bw*c/mx),34,17);x.fill();x.textAlign="right";x.fillStyle=navy;x.fillText(String(c),W-160,y);x.textAlign="left";y+=80})}
+ x.fillStyle=mute;x.font="italic 36px 'Josefin Sans',sans-serif";x.textAlign="center";
+ wrapText(x,st.done?(st.days+" "+(st.days==1?"día":"días")+" de entreno. Sin prisa, paso a paso."):"Cada paso cuenta. Sin prisa.",W/2,1640,W-260,50);
+ x.fillStyle=navy;x.font="500 40px 'Josefin Sans',sans-serif";x.fillText("Lusi Fit",W/2,1800);
  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob)return;
- const file=new File([blob],"resumen-"+M.mes+".png",{type:"image/png"});
- try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Mi "+M.mes+" en Lusi Fit"});return}}catch(e){if(e&&e.name=="AbortError")return}
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ const file=new File([blob],(kind=="mes"?"resumen-mes":"resumen-semana")+".png",{type:"image/png"});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title});return}}catch(e){if(e&&e.name=="AbortError")return}
+ const dl=document.createElement("a");dl.href=URL.createObjectURL(blob);dl.download=file.name;document.body.appendChild(dl);dl.click();dl.remove();setTimeout(()=>URL.revokeObjectURL(dl.href),4000);
 }
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#msum-share");if(b)shareMonth()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-share]");if(b)shareStory(b.dataset.share)});
 function renderMSum(first){
   const m=first.getMonth(),y=first.getFullYear();const inM=d=>{const x=parse(d);return x.getMonth()==m&&x.getFullYear()==y};
   const prevF=new Date(y,m-1,1);const inP=d=>{const x=parse(d);return x.getMonth()==prevF.getMonth()&&x.getFullYear()==prevF.getFullYear()};
@@ -663,7 +678,7 @@ function renderMSum(first){
    ${byType.length?`<h3 style="font-size:17px">Por actividad</h3><div>${byType.map(([t,n])=>`<div class="row"><span style="display:flex;gap:6px;align-items:center"><span style="color:var(${TYPES[t][1]});display:flex">${ico(t,18)}</span>${TYPES[t][0]}</span><div class="bar"><i style="width:${n/Math.max(...byType.map(x=>x[1]))*100}%;background:var(${TYPES[t][1]})"></i></div><span class="n">${n}</span></div>`).join("")}</div>`:""}
    ${ups.length?`<h3 style="font-size:17px;margin-top:16px">Cargas que han subido</h3><ul class="mlist">${ups.map(([n,a,b])=>`<li><span>${esc(n)}</span><span>${String(a).replace(".",",")} → ${String(b).replace(".",",")} kg</span></li>`).join("")}</ul>`:""}
    ${figs.length?`<h3 style="font-size:17px;margin-top:16px">Figuras conseguidas</h3><ul class="mlist">${figs.map(f=>`<li><span>${esc(f.n)}</span><span>${TYPES[f.d][0]}</span></li>`).join("")}</ul>`:""}
-   <p class="mmsg">${esc(msg)}</p><button class="pri" id="msum-share" type="button" style="margin-top:12px;width:100%">Compartir resumen</button></div>`;
+   <p class="mmsg">${esc(msg)}</p><div class="sharebtns" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="pri" type="button" data-share="mes" style="flex:1">Descargar mes</button><button type="button" data-share="semana" style="flex:1">Descargar semana</button></div></div>`;
 }
 function renderMonth(){$("strip").hidden=true;
   const first=new Date(cur.getFullYear(),cur.getMonth(),1);
@@ -1036,7 +1051,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="51";
+const APP_V="52";
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
     if(v&&v!==APP_V){st.textContent="Hay una versión nueva ("+v+"). Actualizando…";if(swReg)swReg.update().catch(()=>{});setTimeout(()=>location.replace("./?v="+v+"&t="+Date.now()),300)}
