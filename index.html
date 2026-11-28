@@ -162,13 +162,13 @@ ul.rlist li.rfold{padding:0 18px;border-top:1px solid var(--line)}
 .mlist li span:last-child{color:var(--mute);white-space:nowrap}
 .mmsg{margin-top:14px;padding:12px 14px;border-radius:12px;background:#F8F7F4}
 @media(max-width:600px){.mstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#F8F7F4;transition:opacity .5s ease,visibility .5s}
+#splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:#263F72;transition:opacity .5s ease,visibility .5s}
 #splash{pointer-events:none}
 #splash.out{opacity:0;visibility:hidden}
-.splogo{width:120px;height:120px}
+.splogo{width:min(520px,80vw);height:auto}
 .spname{font-family:"Josefin Sans",sans-serif;font-weight:300;font-size:48px;letter-spacing:.05em;color:#263F72;line-height:1.1}
 .sptag{font-size:17px;background:#263F72;-webkit-background-clip:text;background-clip:text;color:transparent}
-@media(prefers-reduced-motion:no-preference){.splogo{animation:wand 1.1s ease-out both}.spname,.sptag{animation:rise .8s .25s ease-out both}
+@media(prefers-reduced-motion:no-preference){.splogo{animation:rise .9s ease-out both}
  @keyframes wand{0%{transform:rotate(-18deg) scale(.85);opacity:0}60%{transform:rotate(6deg) scale(1.03);opacity:1}100%{transform:none}}
  @keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}}
 .planrow{display:flex;justify-content:flex-end;margin:0 0 12px}
@@ -302,7 +302,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><svg viewBox="0 0 64 64" class="splogo" aria-hidden="true" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"><path d="M14 52L40 22" stroke="#263F72"/><g stroke="#263F72"><path transform="translate(43.5 18) scale(1.1)" d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/></g><path d="M47 13c4-4 9-4 11-1M50 21c4 0 7 2 7 5" stroke="#829BCB"/><g fill="#829BCB"><path transform="translate(54 34) scale(0.5)" d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/><path transform="translate(30 12) scale(0.4)" d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/><circle cx="58" cy="44" r=".8"/><circle cx="22" cy="20" r=".7"/><circle cx="48" cy="42" r=".6"/></g></svg><div class="spname">Lusi Fit</div><div class="sptag">Mi semana de entreno</div></div>
+<div id="splash" aria-hidden="true"><img class="splogo" src="logo-lusifit-cream.png" alt="" width="1206" height="345"></div>
 <header class="band" data-tab="semana mes"><div class="wrap">
   <div class="brand"><img class="logo" src="logo-lusifit.png" alt="Lusi Fit" width="1206" height="345"><div><h1 class="sr">Lusi Fit</h1><p class="tag">Mi semana de entreno</p></div></div><div><p class="sub">Toca un día para planificar, arrastra una sesión para moverla y tócala para marcarla o editarla. Descansar también cuenta.</p></div>
   <div class="nav">
@@ -346,7 +346,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 40</p>
+    <p class="status" id="updst">Versión 42</p>
   </div>
 </div></section>
 
