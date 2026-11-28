@@ -80,6 +80,12 @@ header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 .medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:12px}
 .medal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.55)}
 .medal b{font-weight:400;font-size:14px;line-height:1.2}.medal small{font-size:12px;opacity:.7;line-height:1.3}.medal.off b{opacity:.55}
+.rtimer{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:8px;background:#263F72;color:#F8F7F4;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(38,63,114,.25)}
+.rtimer[hidden]{display:none}.rtimer .rt-l{font-size:13px;opacity:.85}
+.rtimer b{font-weight:400;font-size:24px;margin-right:auto;font-variant-numeric:tabular-nums}
+.rtimer button{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(248,247,244,.5);background:transparent;color:#F8F7F4;font-size:14px}
+.rtimer #rtimer-x{padding:0 10px}
+.rtimer.done{background:#829BCB}
 .medal:not(.off) .mbadge{animation:mglint 3.6s ease-in-out infinite}
 @keyframes mglint{0%,70%,100%{box-shadow:0 0 0 3px rgba(169,154,214,.35)}85%{box-shadow:0 0 0 6px rgba(130,155,203,.45),0 0 16px 3px rgba(215,198,232,.95)}}
 .cmed .mbadge{animation:mpop .7s cubic-bezier(.2,1.6,.4,1) both}
@@ -360,7 +366,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 50</p>
+    <p class="status" id="updst">Versión 51</p>
   </div>
 </div></section>
 
@@ -389,6 +395,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
   <div class="figcols" id="figs"></div>
 </div></div></section>
 
+<div id="rtimer" class="rtimer" hidden role="timer" aria-live="off"><span class="rt-l">Descanso</span><b id="rtimer-t">1:30</b><button type="button" id="rtimer-p">Pausar</button><button type="button" id="rtimer-m">+30 s</button><button type="button" id="rtimer-x" aria-label="Cerrar temporizador">✕</button></div>
 <nav class="tabbar" id="tabbar" aria-label="Secciones"><button data-t="semana"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M10 15h4"/></svg><span>Semana</span></button><button data-t="mes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span>Mes</span></button><button data-t="progreso"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg><span>Progreso</span></button><button data-t="rutinas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span>Rutinas</span></button><button data-t="figuras"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7c2 2 6 2 8 0M9 21l3-5 3 5"/></svg><span>Figuras</span></button></nav>
 <div id="ov3" class="ovl" role="dialog" aria-modal="true" aria-labelledby="pt"><form class="dlg" id="pform">
   <h2 id="pt">Planificar mi semana</h2>
@@ -600,6 +607,38 @@ function renderWeek(){
   summary();
   $("wnote").value=S.notes[key(cur)]||"";$("cyc").checked=!!S.cycleOn;
 }
+let restEnd=0,restLeft=0,restPaused=false,restTimer=null;
+function restTick(){if(restPaused)return;restLeft=Math.max(0,Math.round((restEnd-Date.now())/1000));const m=Math.floor(restLeft/60),s=restLeft%60;$("rtimer-t").textContent=m+":"+String(s).padStart(2,"0");
+ if(restLeft<=0){clearInterval(restTimer);restTimer=null;$("rtimer-t").textContent="¡Listo!";$("rtimer").classList.add("done");try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}}
+function restStart(sec=90){restEnd=Date.now()+sec*1000;restPaused=false;restLeft=sec;$("rtimer-p").textContent="Pausar";$("rtimer").classList.remove("done");$("rtimer").hidden=false;clearInterval(restTimer);restTimer=setInterval(restTick,500);restTick()}
+function restClose(){clearInterval(restTimer);restTimer=null;$("rtimer").hidden=true}
+$("rtimer-p").onclick=()=>{if(restPaused){restEnd=Date.now()+restLeft*1000;restPaused=false;$("rtimer-p").textContent="Pausar";restTimer=setInterval(restTick,500)}else{restPaused=true;$("rtimer-p").textContent="Seguir";clearInterval(restTimer);restTimer=null;restLeft=Math.max(0,Math.round((restEnd-Date.now())/1000))}restTick()};
+$("rtimer-m").onclick=()=>{if(restPaused)restLeft+=30;else restEnd+=30000;restTick()};
+$("rtimer-x").onclick=restClose;
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.matches&&t.matches('.set input[type=checkbox]')&&t.checked)restStart(90)});
+
+const CANVAS_FALLBACK={"--pole":"#829BCB","--telas":"#D7C6E8","--gym":"#263F72","--run":"#829BCB","--movi":"#D7C6E8","--otro":"#7C8699","--rest":"#B9B1A6"};
+const RR=(c,a,b,w,h,r)=>{c.beginPath();c.moveTo(a+r,b);c.arcTo(a+w,b,a+w,b+h,r);c.arcTo(a+w,b+h,a,b+h,r);c.arcTo(a,b+h,a,b,r);c.arcTo(a,b,a+w,b,r);c.closePath()};
+let lastMS=null;
+const cssColor=v=>{const c=getComputedStyle(document.documentElement).getPropertyValue(v).trim();return c||CANVAS_FALLBACK[v]||"#263F72"};
+async function shareMonth(){if(!lastMS)return;const M=lastMS,W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+ const navy="#263F72",cream="#F8F7F4",mute="#5C6B8A",line="#E9D9C7";
+ x.fillStyle=cream;x.fillRect(0,0,W,H);
+ x.fillStyle="#FFFFFF";RR(x,60,60,W-120,H-120,48);x.fill();x.strokeStyle=line;x.lineWidth=4;x.stroke();
+ x.fillStyle=navy;x.textAlign="left";x.font="500 46px sans-serif";x.fillText("Lusi Fit",120,160);
+ x.font="400 72px sans-serif";x.fillText("Tu "+M.mes+" en cifras",120,260);
+ x.fillStyle=mute;x.font="400 36px sans-serif";x.fillText(M.done+" de "+M.plan+" sesiones planificadas hechas",120,320);
+ const stats=[[M.days,"días entrenando"],[M.kms,"km recorridos"],[M.figs,"figuras conseguidas"],[M.avgE,"energía media"]];
+ stats.forEach((st,i)=>{const cx=120+(i%2)*420,cy=390+Math.floor(i/2)*200;x.fillStyle=navy;x.font="500 96px sans-serif";x.fillText(String(st[0]),cx,cy);x.fillStyle=mute;x.font="400 32px sans-serif";x.fillText(st[1],cx,cy+50)});
+ let y=830;if(M.byType.length){x.fillStyle=navy;x.font="500 40px sans-serif";x.fillText("Por actividad",120,y);y+=30;const mx=Math.max(...M.byType.map(b=>b[1]));
+  M.byType.slice(0,5).forEach(([n,c,v])=>{y+=70;x.fillStyle=mute;x.font="400 32px sans-serif";x.fillText(n,120,y);const bx=400,bw=W-120-bx-90;x.fillStyle=line;RR(x,bx,y-26,bw,28,14);x.fill();x.fillStyle=cssColor(v);RR(x,bx,y-26,Math.max(28,bw*c/mx),28,14);x.fill();x.fillStyle=navy;x.textAlign="right";x.fillText(String(c),W-120,y);x.textAlign="left"})}
+ x.fillStyle=mute;x.font="italic 36px sans-serif";x.fillText(M.msg.length>90?M.msg.slice(0,88)+"…":M.msg,120,H-150);
+ const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob)return;
+ const file=new File([blob],"resumen-"+M.mes+".png",{type:"image/png"});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Mi "+M.mes+" en Lusi Fit"});return}}catch(e){if(e&&e.name=="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#msum-share");if(b)shareMonth()});
 function renderMSum(first){
   const m=first.getMonth(),y=first.getFullYear();const inM=d=>{const x=parse(d);return x.getMonth()==m&&x.getFullYear()==y};
   const prevF=new Date(y,m-1,1);const inP=d=>{const x=parse(d);return x.getMonth()==prevF.getMonth()&&x.getFullYear()==prevF.getFullYear()};
@@ -618,12 +657,13 @@ function renderMSum(first){
   else if(!done.length)msg="Todavía no has marcado sesiones como hechas este mes. Lo que hagas, por poco que sea, suma.";
   else{const bits=[];if(figs.length)bits.push(figs.length==1?"has conseguido una figura nueva":`has conseguido ${figs.length} figuras nuevas`);if(ups.length)bits.push("has subido carga en "+(ups.length==1?"un ejercicio":ups.length+" ejercicios"));if(longest)bits.push(`tu salida más larga fue de ${String(longest).replace(".",",")} km`);
     msg=`Has entrenado ${days} ${days==1?"día":"días"} en ${mes}`+(bits.length?". Además, "+(bits.length>1?bits.slice(0,-1).join(", ")+" y "+bits[bits.length-1]:bits[0])+".":".")+(avgE!=null&&avgE<1.6?" Tu energía ha estado bajita: descansar también es avanzar.":" ¡Bien hecho!")}
+  lastMS={mes,done:done.length,plan:plan.length,days,kms:String(kms).replace(".",","),figs:figs.length,avgE:avgE!=null?ENERGY[Math.round(avgE)]:"–",byType:byType.map(([t,n])=>[TYPES[t][0],n,TYPES[t][1]]),msg:msg};
   $("msum").innerHTML=`<div class="postal"><h2>Tu ${esc(mes)} en cifras</h2><p class="sub">${done.length} de ${plan.length} sesiones planificadas hechas</p>
    <div class="mstats"><div class="mstat"><b>${days}</b><span>días entrenando</span></div><div class="mstat"><b>${String(kms).replace(".",",")}</b><span>km recorridos</span></div><div class="mstat"><b>${figs.length}</b><span>figuras conseguidas</span></div><div class="mstat"><b>${avgE!=null?esc(ENERGY[Math.round(avgE)]):"–"}</b><span>energía media</span></div></div>
    ${byType.length?`<h3 style="font-size:17px">Por actividad</h3><div>${byType.map(([t,n])=>`<div class="row"><span style="display:flex;gap:6px;align-items:center"><span style="color:var(${TYPES[t][1]});display:flex">${ico(t,18)}</span>${TYPES[t][0]}</span><div class="bar"><i style="width:${n/Math.max(...byType.map(x=>x[1]))*100}%;background:var(${TYPES[t][1]})"></i></div><span class="n">${n}</span></div>`).join("")}</div>`:""}
    ${ups.length?`<h3 style="font-size:17px;margin-top:16px">Cargas que han subido</h3><ul class="mlist">${ups.map(([n,a,b])=>`<li><span>${esc(n)}</span><span>${String(a).replace(".",",")} → ${String(b).replace(".",",")} kg</span></li>`).join("")}</ul>`:""}
    ${figs.length?`<h3 style="font-size:17px;margin-top:16px">Figuras conseguidas</h3><ul class="mlist">${figs.map(f=>`<li><span>${esc(f.n)}</span><span>${TYPES[f.d][0]}</span></li>`).join("")}</ul>`:""}
-   <p class="mmsg">${esc(msg)}</p></div>`;
+   <p class="mmsg">${esc(msg)}</p><button class="pri" id="msum-share" type="button" style="margin-top:12px;width:100%">Compartir resumen</button></div>`;
 }
 function renderMonth(){$("strip").hidden=true;
   const first=new Date(cur.getFullYear(),cur.getMonth(),1);
@@ -996,7 +1036,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="50";
+const APP_V="51";
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
     if(v&&v!==APP_V){st.textContent="Hay una versión nueva ("+v+"). Actualizando…";if(swReg)swReg.update().catch(()=>{});setTimeout(()=>location.replace("./?v="+v+"&t="+Date.now()),300)}
