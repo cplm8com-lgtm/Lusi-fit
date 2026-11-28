@@ -360,7 +360,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 49</p>
+    <p class="status" id="updst">Versión 50</p>
   </div>
 </div></section>
 
@@ -848,7 +848,7 @@ function lineChart(box,pts,{unit,color,target}){
   svg.onpointermove=show;svg.onpointerdown=show;svg.onpointerleave=()=>tt.hidden=true;
 }
 const dAdd=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
-function retoInfo(){const R=S.reto;if(!R)return null;const st=parse(R.start),td=parse(key(new Date()));const days=new Set();
+function retoInfo(){const R=S.reto;if(!R||!R.start)return null;const st=parse(R.start),td=parse(key(new Date()));const days=new Set();
  S.sessions.filter(s=>s.done&&s.type!="rest"&&s.date>=R.start).forEach(s=>{const df=Math.round((parse(s.date)-st)/864e5);if(df>=0&&df<14)days.add(s.date)});
  const diff=Math.round((td-st)/864e5);return {n:Math.min(7,days.size),done:days.size>=7,over:diff>13,left:Math.max(0,14-diff),start:R.start}}
 function retoActive(){const r=retoInfo();return !!r&&!r.done&&!r.over}
@@ -882,7 +882,9 @@ function renderProg(){
   const best=runs.length?Math.max(...runs.map(r=>r.y)):0;
   $("km-txt").textContent=runs.length?`Tu salida más larga: ${String(best).replace(".",",")} km. Te faltan ${String(Math.max(0,Math.round((10-best)*10)/10)).replace(".",",")} km para los 10.`:"Kilómetros de cada salida hecha.";
   lineChart($("pg-km"),runs,{unit:"km",color:"var(--run)",target:10});
-  renderWeeks();renderReto();renderYear();
+  try{renderYear()}catch(e){console.error(e)}
+  try{renderWeeks()}catch(e){console.error(e)}
+  try{renderReto()}catch(e){console.error(e)}
 }
 $("pg-ex").addEventListener("change",renderProg);
 const ro=new ResizeObserver(()=>renderProg());ro.observe($("pg-kg"));
@@ -994,7 +996,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="49";
+const APP_V="50";
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
     if(v&&v!==APP_V){st.textContent="Hay una versión nueva ("+v+"). Actualizando…";if(swReg)swReg.update().catch(()=>{});setTimeout(()=>location.replace("./?v="+v+"&t="+Date.now()),300)}
