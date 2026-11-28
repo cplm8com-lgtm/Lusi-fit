@@ -219,7 +219,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 3</p>
+    <p class="status" id="updst">Versión 4</p>
   </div>
 </div></section>
 
@@ -260,7 +260,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
   <label for="f-date">Día</label><input id="f-date" type="date" required><input id="f-time" type="hidden"><input id="f-dur" type="hidden">
   <label for="f-int">Intensidad</label><select id="f-int"><option value="1">Suave</option><option value="2">Media</option><option value="3">Alta</option></select>
   <div id="f-gymbox"><label for="f-rut">Rutina</label><select id="f-rut"></select><div id="f-ex"></div><button type="button" id="f-addex" style="margin-top:6px">+ Añadir ejercicio</button></div>
-  <div id="f-runplan"><label for="f-rplan">Tipo de salida</label><select id="f-rplan"><option value="">Libre</option><option value="larga">Salida larga (hacia 10 km)</option><option value="suave">Rodaje suave (opcional)</option></select><p class="sub" id="f-rtip" style="font-size:14px"></p></div>
+  <div id="f-runplan"><label for="f-rplan">Tipo de salida</label><select id="f-rplan"><option value="">Libre</option><option value="larga">Salida larga (hacia 10 km)</option><option value="suave">Rodaje suave (opcional)</option><option value="ritmo">Cambios de ritmo suaves</option></select><p class="sub" id="f-rtip" style="font-size:14px"></p></div>
   <div id="f-runbox"><div><label for="f-km">Distancia (km)</label><input id="f-km" type="number" min="0" step="0.1" inputmode="decimal"></div><div id="f-pace" hidden></div></div>
   <label>Zonas que trabaja</label><div class="focus" id="f-focus"></div>
   <label for="f-note">Notas (sensaciones, molestias)</label><textarea id="f-note"></textarea>
@@ -322,6 +322,28 @@ const SEED=[
   {n:"Pancake o straddle sentada",series:"2",reps:"40 s",rest:"",tip:"Piernas abiertas, espalda larga, inclínate desde la cadera."},
   {n:"Preparación de split",series:"2",reps:"30 s por lado",rest:"",tip:"Medio split con apoyo de bloques o cojines. Nunca fuerces."},
   {n:"Movilidad de tobillo y pie",series:"2",reps:"10 por lado",rest:"",tip:"Rodilla hacia delante sobre el pie sin levantar el talón y masaje suave del arco con una pelota. Bueno para correr."}]},
+ {id:"aereo",name:"Fuerza aérea · espalda, hombros y agarre",desc:"45 min. Para colgarte, subir e invertir mejor en pole y telas. Hazla lejos de un día de clase intensa.",ex:[
+  {n:"Colgada activa en barra (escápulas)",series:"3",reps:"8",rest:"60 s",tip:"Colgada con brazos estirados, baja y sube los hombros sin doblar codos. Es la base de todo en aéreos."},
+  {n:"Dominada asistida (goma o máquina)",series:"4",reps:"5–6",rest:"2 min",tip:"Empieza activando escápulas, sube llevando el pecho a la barra y baja lento en 3 segundos."},
+  {n:"Remo invertido en barra o TRX",series:"3",reps:"8–10",rest:"90 s",tip:"Cuerpo recto como una tabla. Cuanto más horizontal, más difícil."},
+  {n:"Press de hombro con mancuernas",series:"3",reps:"8–10",rest:"90 s",tip:"Sentada, abdomen activo, sin arquear la espalda al subir."},
+  {n:"Colgada con toalla o agarre",series:"3",reps:"15–25 s",rest:"60 s",tip:"Agarra dos toallas colgadas de la barra. Imita el agarre de telas."},
+  {n:"Elevación de rodillas colgada",series:"3",reps:"8",rest:"60 s",tip:"Sin balanceo: sube las rodillas al pecho redondeando la zona lumbar."}]},
+ {id:"coreflex",name:"Core y flexibilidad aérea",desc:"30 min. Abdomen para invertidos y estiramientos de split y espalda. Puede ir el mismo día que running suave.",ex:[
+  {n:"Hollow hold",series:"3",reps:"20–30 s",rest:"45 s",tip:"Zona lumbar pegada al suelo. Si se despega, dobla las rodillas."},
+  {n:"V-ups recogidos",series:"3",reps:"10",rest:"45 s",tip:"Rodillas y pecho se juntan a la vez, baja controlando."},
+  {n:"Elevación de piernas tumbada",series:"3",reps:"10",rest:"45 s",tip:"Manos bajo los glúteos, baja las piernas solo hasta donde la espalda no se arquee."},
+  {n:"Plancha lateral con elevación de cadera",series:"2",reps:"8 por lado",rest:"45 s",tip:"Baja y sube la cadera despacio, cuerpo en línea."},
+  {n:"Puente o apertura de espalda",series:"3",reps:"20 s",rest:"45 s",tip:"Desde tumbada, empuja el suelo y abre el pecho. Si no llegas, haz puente de hombros."},
+  {n:"Split con apoyo",series:"2",reps:"40 s por lado",rest:"",tip:"Con bloques o cojines bajo la cadera. Tensión agradable, nunca dolor."},
+  {n:"Pancake",series:"2",reps:"40 s",rest:"",tip:"Piernas abiertas, inclínate desde la cadera con la espalda larga."}]},
+ {id:"corredora",name:"Fuerza para corredoras",desc:"40 min. Piernas, cadera y pie para llegar a 10 km con menos molestias. No la pongas el día antes de la salida larga.",ex:[
+  {n:"Step-up al banco",series:"3",reps:"10 por pierna",rest:"90 s",tip:"Sube empujando con la pierna de arriba, sin impulsarte con la de abajo."},
+  {n:"Peso muerto rumano con mancuernas",series:"3",reps:"10",rest:"90 s",tip:"Rodillas algo flexionadas, cadera atrás, espalda recta hasta notar el femoral."},
+  {n:"Hip thrust a una pierna",series:"3",reps:"10 por pierna",rest:"60 s",tip:"Pelvis recta, sin que caiga hacia un lado."},
+  {n:"Elevación de gemelo a una pierna",series:"3",reps:"12 por pierna",rest:"60 s",tip:"Sube en 1 segundo y baja en 3, apoyándote en la pared."},
+  {n:"Pie corto y toalla con los dedos",series:"2",reps:"10",rest:"30 s",tip:"Acorta el pie levantando el arco sin encoger los dedos; luego arrastra una toalla con los dedos. Fortalece el arco. Si duele, para y consúltalo con un profesional."},
+  {n:"Plancha con toque de hombro",series:"3",reps:"10 por lado",rest:"45 s",tip:"Cadera quieta, pies algo separados."}]},
  {id:"fbC",name:"Opcional C · corta y suave",desc:"30–40 min. Solo para semanas con energía. Si estás cansada, sáltala sin problema.",ex:[
   {n:"Sentadilla goblet",series:"3",reps:"10",rest:"90 s",tip:"Mancuerna pegada al pecho, baja con el tronco erguido."},
   {n:"Hip thrust",series:"3",reps:"12",rest:"90 s",tip:"Carga ligera, céntrate en apretar arriba."},
@@ -331,7 +353,8 @@ const SEED=[
 let S={sessions:[],energy:{},notes:{},routines:[],updated:0};
 let cur=monday(new Date());let selDay=(new Date().getDay()+6)%7;let view="week";let editing=null;let docRef=null;let pubRef=null;let RO=false;const SHARE="parcial";let timer=null;let dragId=null;
 try{const l=JSON.parse(localStorage.getItem("entreno-v2")||"null");if(l&&l.sessions)S=l}catch(e){}
-const fix=()=>{if((S.seeded||0)<2){S.routines=S.routines||[];for(const r of SEED)if(!S.routines.some(x=>x.id==r.id))S.routines.push(JSON.parse(JSON.stringify(r)));S.seeded=2}S.routines=S.routines||[];S.figs=S.figs||[];S.period=S.period||{};if(S.cycleOn==null)S.cycleOn=true;S.energy=S.energy||{};S.notes=S.notes||{}};fix();
+const fix=()=>{if((S.seeded||0)<2){S.routines=S.routines||[];for(const r of SEED)if(!S.routines.some(x=>x.id==r.id))S.routines.push(JSON.parse(JSON.stringify(r)));S.seeded=3}
+if(S.seeded<3){S.routines=S.routines||[];for(const r of SEED.filter(r=>["aereo","coreflex","corredora"].includes(r.id)))if(!S.routines.some(x=>x.id==r.id))S.routines.push(JSON.parse(JSON.stringify(r)));S.seeded=3}S.routines=S.routines||[];S.figs=S.figs||[];S.period=S.period||{};if(S.cycleOn==null)S.cycleOn=true;S.energy=S.energy||{};S.notes=S.notes||{}};fix();
 
 const on=k=>S.sessions.filter(s=>s.date==k).sort((a,b)=>(a.time||"99").localeCompare(b.time||"99"));
 const gymTxt=s=>{const st=(s.ex||[]).flatMap(e=>e.sets||[]);return (s.type=="gym"||s.type=="movi")&&st.length?st.filter(x=>x.done).length+"/"+st.length+" series":""};
@@ -433,6 +456,7 @@ function rutOptions(sel){$("f-rut").innerHTML=`<option value="">Sin rutina (libr
 function exRow(e={}){return `<div class="ex"><input placeholder="Ejercicio" aria-label="Ejercicio" value="${esc(e.n)}"><input placeholder="Series" aria-label="Series" inputmode="numeric" value="${esc(e.s)}"><input placeholder="Reps" aria-label="Repeticiones" value="${esc(e.r)}"><input placeholder="kg" aria-label="Peso en kg" inputmode="decimal" value="${esc(e.k)}"><button type="button" class="rmex" aria-label="Quitar ejercicio">×</button></div>`}
 function pace(km,min){if(!km||!min)return"";const p=min/km;let m=Math.floor(p),sec=Math.round((p-m)*60);if(sec==60){m++;sec=0}return m+":"+String(sec).padStart(2,"0")+" min/km"}
 const RUN={larga:{title:"Salida larga",tip:"Ritmo cómodo, tienes que poder hablar. Si te da flato, baja el ritmo y respira más profundo y lento. Si el arco del pie molesta, para ahí: no corras con dolor."},
+ ritmo:{title:"Cambios de ritmo",tip:"10 min muy suave, luego 6 veces 1 min algo más rápido y 2 min suave, y 5 min suave para acabar. Solo si no tienes molestias en el pie y la semana va bien de energía."},
  suave:{title:"Rodaje suave",tip:"25–30 min muy cómodos, y al final 4 progresivos de 15 segundos con 1 minuto andando entre ellos. Solo en semanas con energía."}};
 function nextLong(){const L=S.sessions.filter(s=>s.type=="run"&&s.plan=="larga"&&s.done&&s.km&&s.id!=editing).sort((a,b)=>b.date.localeCompare(a.date));
   if(!L.length)return{km:5,why:"Para empezar, 5 km, la distancia que ya dominas."};
@@ -469,7 +493,7 @@ $("f-type").addEventListener("change",()=>{const t=$("f-type").value;if(!editing
 $("f-sport").innerHTML=Object.entries(SPORTS).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join("");
 $("f-sport").addEventListener("change",()=>{const k=$("f-sport").value;if(!editing)setFocus(SPORTS[k][1]);typeBoxes()});
 $("f-km").addEventListener("input",typeBoxes);
-$("f-rplan").addEventListener("change",()=>{const p=$("f-rplan").value;if(RUN[p]&&!$("f-title").value)$("f-title").value=RUN[p].title;if(p=="larga"&&!$("f-km").value)$("f-km").value=nextLong().km;if(p&&!editing)$("f-int").value=p=="larga"?2:1;runTip()});$("f-dur").addEventListener("input",typeBoxes);
+$("f-rplan").addEventListener("change",()=>{const p=$("f-rplan").value;if(RUN[p]&&!$("f-title").value)$("f-title").value=RUN[p].title;if(p=="larga"&&!$("f-km").value)$("f-km").value=nextLong().km;if(p&&!editing)$("f-int").value=p=="suave"?1:2;runTip()});$("f-dur").addEventListener("input",typeBoxes);
 $("f-addex").onclick=()=>{$("f-ex").insertAdjacentHTML("beforeend",exBlock({}));$("f-ex").lastElementChild.querySelector("input").focus()};
 $("f-ex").addEventListener("click",e=>{if(e.target.closest(".rmex"))e.target.closest(".exb").remove();
   const a=e.target.closest(".addset");if(a){const box=a.previousElementSibling;box.insertAdjacentHTML("beforeend",setRow({},box.children.length))}});
@@ -597,8 +621,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
-    if(v&&v!=="3"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
-    else st.textContent="Ya tienes la última versión (versión 3)."}
+    if(v&&v!=="4"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
+    else st.textContent="Ya tienes la última versión (versión 4)."}
   catch(e){st.textContent="Sin conexión. Inténtalo cuando tengas internet."}};
 try{navigator.storage?.persist?.()}catch(e){}
 render();
