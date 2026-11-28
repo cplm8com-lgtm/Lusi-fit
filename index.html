@@ -91,11 +91,13 @@ header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 .bub{flex:1;min-width:0;background:transparent;color:#F8F7F4;border-radius:16px;padding:12px 14px}
 .bub b{display:block;font-weight:400;font-size:16px;line-height:1.35}
 .rt{display:block;font-size:14px;opacity:.85;margin:6px 0 8px}
-.rtb{padding:6px 12px;font-size:13px;background:#F8F7F4!important;color:#263F72!important;border-color:#F8F7F4!important}
+.rtb{padding:6px 12px;font-size:13px}
+.cat #rt-b.pri{background:#F8F7F4!important;color:#263F72!important;border-color:#F8F7F4!important}
 #planrow{flex-direction:column;gap:8px;margin-top:0}#planrow button{width:100%;min-height:44px}
 .cat[data-mood=sleep] .eo,.cat:not([data-mood=sleep]) .ec,.cat:not([data-mood=sleep]) .cz,.cat:not([data-mood=happy]) .cs{display:none}
 .cs{animation:ctw 1.6s ease-in-out infinite}
-.catrest{margin-top:6px;font-size:11px;background:none;border:1px dashed rgba(248,247,244,.6);border-radius:10px;padding:3px 6px;cursor:pointer;color:#F8F7F4}
+.catrest{margin-top:6px;font-size:11px;background:none;border:1px dashed var(--line);border-radius:10px;padding:3px 6px;cursor:pointer;color:inherit}
+.cat .catrest{border-color:rgba(248,247,244,.6);color:#F8F7F4}
 .cat[data-mood=rest] .catb .fairy{transform:rotate(-8deg);opacity:.85;animation:none;filter:saturate(.6)}
 .cat[data-mood=busy] .catb .fairy{animation:cwob 1.2s ease-in-out infinite}
 .cat[data-mood=happy] .catb .fairy{filter:drop-shadow(0 0 6px rgba(169,154,214,.6))}
