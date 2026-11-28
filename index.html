@@ -92,6 +92,8 @@ header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 .bub b{display:block;font-weight:400;font-size:16px;line-height:1.35}
 .rt{display:block;font-size:14px;opacity:.85;margin:6px 0 8px}
 .rtb{padding:6px 12px;font-size:13px}
+.cbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.cbtns .catrest{margin-top:0}
 .cat #rt-b.pri{background:#F8F7F4!important;color:#263F72!important;border-color:#F8F7F4!important}
 #planrow{flex-direction:column;gap:8px;margin-top:0}#planrow button{width:100%;min-height:44px}
 .cat[data-mood=sleep] .eo,.cat:not([data-mood=sleep]) .ec,.cat:not([data-mood=sleep]) .cz,.cat:not([data-mood=happy]) .cs{display:none}
@@ -273,11 +275,11 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 /* Amanecer */
 body{background:linear-gradient(180deg,#F8F7F4 0%,#E9D9C7 55%,#F8F7F4 100%) fixed}
 .day,.panel{background:rgba(255,255,255,.78);backdrop-filter:blur(6px)}
-.strip button.sel,.views button.on,button.pri,.energy button.on{background:linear-gradient(135deg,#829BCB,#263F72)!important;border-color:transparent!important;color:#fff!important}
+.strip button.sel,.views button.on,button.pri,.energy button.on{background:#263F72!important;border-color:transparent!important;color:#fff!important}
 .strip button.sel b,.strip button.sel{color:#fff!important}
 .day.today,.mc.today{border-color:#263F72!important;box-shadow:0 0 0 1px #263F72!important}
 .strip button.td:not(.sel){border-color:#263F72!important}
-.big{background:linear-gradient(135deg,#829BCB,#263F72)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.big{background:#263F72!important;-webkit-background-clip:text!important;background-clip:text!important}
 .chip{background-image:linear-gradient(135deg,255,255,255.2),255,255,2550) 60%,0,0,0.08))}
 .tag{background:linear-gradient(90deg,#829BCB,#263F72);-webkit-background-clip:text;background-clip:text;color:transparent}
 .big{background:linear-gradient(135deg,#263F72,#829BCB);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -305,7 +307,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 </div></header>
 <main class="band" data-tab="semana mes" style="padding-top:0"><div class="wrap">
   <p class="robanner">Estás viendo el plan de entreno de Lusi. Solo ella puede editarlo.</p>
-  <div class="cat" id="cat" data-mood="sleep"><div class="bub"><b id="ph"></b><span class="rt" id="rt"></span><button class="pri rtb" id="rt-b">Lo he hecho</button><p class="remind" id="remind" hidden></p><button class="catrest" id="str-b" type="button">Estiramientos (1 min)</button></div></div>
+  <div class="cat" id="cat" data-mood="sleep"><div class="bub"><b id="ph"></b><span class="rt" id="rt"></span><div class="cbtns"><button class="pri rtb" id="rt-b">Lo he hecho</button><button class="catrest" id="str-b" type="button">Estiramientos (1 min)</button></div><p class="remind" id="remind" hidden></p></div></div>
 <div class="stretch" id="dayp" hidden role="dialog" aria-label="Sesiones del día"><div class="sbox"><b id="dp-t"></b><div id="dp-l" class="dplist"></div><div class="sacts"><button type="button" id="dp-x">Cerrar</button><button class="pri" type="button" id="dp-add">+ Añadir sesión</button></div></div></div>
 <div class="stretch" id="stretch" hidden role="dialog" aria-label="Estiramientos guiados"><div class="sbox"><b id="s-t"></b><p id="s-d"></p><div class="sbar"><i id="s-bar"></i></div><div class="sacts"><button type="button" id="s-x">Cerrar</button><button class="pri" type="button" id="s-n">Siguiente</button></div></div></div>
 <div class="sugg" id="sugg" hidden></div>
@@ -338,7 +340,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 30</p>
+    <p class="status" id="updst">Versión 31</p>
   </div>
 </div></section>
 
