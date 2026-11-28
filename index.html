@@ -995,12 +995,13 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
 const APP_V="49";
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
-    if(v&&v!==APP_V){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
+    if(v&&v!==APP_V){st.textContent="Hay una versión nueva ("+v+"). Actualizando…";if(swReg)swReg.update().catch(()=>{});setTimeout(()=>location.replace("./?v="+v+"&t="+Date.now()),300)}
     else st.textContent="Ya tienes la última versión (versión "+APP_V+")."}
   catch(e){st.textContent="Sin conexión. Inténtalo cuando tengas internet."}};
 try{navigator.storage?.persist?.()}catch(e){}
 render();
-setTimeout(()=>{const sp=$("splash");sp.classList.add("out");setTimeout(()=>sp.remove(),600)},matchMedia("(prefers-reduced-motion: reduce)").matches?500:1400);
+setTimeout(()=>{const sp=$("splash");if(sp){sp.classList.add("out");setTimeout(()=>sp.remove(),600)}},matchMedia("(prefers-reduced-motion: reduce)").matches?500:1400);
+setTimeout(()=>{const sp=$("splash");if(sp)sp.remove()},4000);
 (async()=>{
   try{
     const db=await window.claude?.use?.("db");if(!db){$("status").textContent="Guardado en tu móvil.";return}
