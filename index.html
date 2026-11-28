@@ -80,6 +80,16 @@ header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 .medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:12px}
 .medal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.55)}
 .medal b{font-weight:400;font-size:14px;line-height:1.2}.medal small{font-size:12px;opacity:.7;line-height:1.3}.medal.off b{opacity:.55}
+.medal:not(.off) .mbadge{animation:mglint 3.6s ease-in-out infinite}
+@keyframes mglint{0%,70%,100%{box-shadow:0 0 0 3px rgba(169,154,214,.35)}85%{box-shadow:0 0 0 6px rgba(130,155,203,.45),0 0 16px 3px rgba(215,198,232,.95)}}
+.cmed .mbadge{animation:mpop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes mpop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.medal:not(.off) .mbadge,.cmed .mbadge{animation:none}}
+.rbar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.rbar span{display:block;height:100%;background:var(--pole);border-radius:99px;transition:width .6s}
+.rdot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--pole);margin-right:6px;background:#FFFFFF}.rdot.on{background:var(--gym)}
+.yrmap{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:3px;margin-top:12px;overflow-x:auto}
+.yrmap i{display:block;aspect-ratio:1;border-radius:3px;background:var(--line)}.yrmap i.l1{background:var(--telas)}.yrmap i.l2{background:var(--pole)}.yrmap i.l3{background:var(--gym)}.yrmap i.f{background:transparent}
+.yrleg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-top:10px}.yrleg i{display:inline-block;width:12px;height:12px;border-radius:3px}
 .mbadge{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:var(--c);background:#FFFFFF;border:2px solid var(--c);box-shadow:0 0 0 3px rgba(169,154,214,.35);flex:none}
 .mbadge.off{filter:grayscale(1);opacity:.35;box-shadow:none}
 .cat{display:flex;gap:14px;align-items:center;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:#263F72;color:#F8F7F4;border:1px solid #263F72}
@@ -251,7 +261,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .rr textarea{grid-column:1/-1;min-height:44px}
 .grid2.eq{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.ch select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);font-size:16px;max-width:100%}
-.fig#pg-kg,.fig#pg-km{position:relative;min-height:240px;margin-top:10px;border:0;padding:0}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig#pg-kg,.fig#pg-km,.fig#pg-wk{position:relative;min-height:240px;margin-top:10px;border:0;padding:0}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .tt{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-130%)}
 .figempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px;text-align:center;padding:20px}
 @media(max-width:980px){.grid2.eq{grid-template-columns:minmax(0,1fr)}}
@@ -348,7 +358,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 47</p>
+    <p class="status" id="updst">Versión 48</p>
   </div>
 </div></section>
 
@@ -364,6 +374,11 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="sub" id="pg-txt"></p><div class="fig" id="pg-kg"><svg role="img" aria-label="Peso máximo por sesión"></svg></div></div>
   <div class="panel"><h2>Hacia los 10 km</h2><p class="sub" id="km-txt"></p><div class="fig" id="pg-km"><svg role="img" aria-label="Kilómetros por salida"></svg></div></div>
 </div></section>
+<section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap grid2 eq">
+  <div class="panel"><h2>Tu reto</h2><p class="sub" id="reto-txt"></p><div id="reto-box"></div></div>
+  <div class="panel"><h2>Sesiones por semana</h2><p class="sub" id="wk-txt"></p><div class="fig" id="pg-wk"><svg role="img" aria-label="Sesiones por semana"></svg></div></div>
+</div></section>
+<section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap"><div class="panel"><h2>Mapa de tu año</h2><p class="sub" id="yr-txt"></p><div class="yrmap" id="yrmap"></div></div></div></section>
 <section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap"><div class="panel"><h2>Medallas</h2><p class="sub" id="med-txt"></p><div class="medals" id="medals"></div></div></div></section>
 <section class="band" data-tab="figuras" style="padding-top:0"><div class="wrap"><div class="panel">
   <h2>Mis figuras de pole y telas</h2>
@@ -533,7 +548,7 @@ const STAR='<path d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/>';
 const MEDALS=[["primer","Primer paso","Tu primer entreno hecho","star"],["s10","10 entrenos","Diez sesiones hechas","star"],["s25","25 entrenos","Veinticinco sesiones hechas","star"],["s50","50 entrenos","Cincuenta sesiones hechas","star"],["s100","100 entrenos","Cien sesiones hechas","star"],
  ["k5","5 km","Una salida de 5 km","run"],["k6","6 km","Una salida de 6 km","run"],["k7","7 km","Una salida de 7 km","run"],["k8","8 km","Una salida de 8 km","run"],["k9","9 km","Una salida de 9 km","run"],["k10","¡10 km!","Tu gran objetivo conseguido","run"],
  ["f1","Primera figura","Tu primera figura conseguida","pole"],["f5","5 figuras","Cinco figuras conseguidas","telas"],["f10","10 figuras","Diez figuras conseguidas","pole"],
- ["rec","Récord de carga","Subiste el peso en un ejercicio","gym"],["arco","Semana arcoíris","Cuatro disciplinas en una semana","movi"],["aventura","Aventura","Probaste otro deporte","otro"]];
+ ["rec","Récord de carga","Subiste el peso en un ejercicio","gym"],["arco","Semana arcoíris","Cuatro disciplinas en una semana","movi"],["aventura","Aventura","Probaste otro deporte","otro"],["reto7","Reto cumplido","Siete días de entreno en un reto","star"]];
 const PHR=["¡Hecho! Bien por ti","¡Un entreno más!","Magia hecha ✨","¡Qué bien lo has hecho!","Cuerpo feliz, mente feliz","Paso a paso, con calma","¡Otro más en la semana!"];
 function earned(){const d=S.sessions.filter(s=>s.done&&s.type!="rest"),r=new Set(),n=d.length;
  if(n)r.add("primer");[10,25,50,100].forEach(x=>n>=x&&r.add("s"+x));
@@ -541,7 +556,7 @@ function earned(){const d=S.sessions.filter(s=>s.done&&s.type!="rest"),r=new Set
  const nf=(S.figs||[]).filter(f=>f.st=="ok").length;[1,5,10].forEach(x=>nf>=x&&r.add("f"+x));
  const best={};d.filter(s=>s.type=="gym").sort((a,b)=>a.date.localeCompare(b.date)).forEach(s=>(s.ex||[]).forEach(e=>{const k=Math.max(0,...(e.sets||[]).map(x=>num(x.kg)));if(!k)return;if(best[e.n]&&k>best[e.n])r.add("rec");best[e.n]=Math.max(best[e.n]||0,k)}));
  const wk={};d.forEach(s=>{const m=key(monday(parse(s.date)));(wk[m]=wk[m]||new Set()).add(s.type)});if(Object.values(wk).some(x=>x.size>=4))r.add("arco");
- if(d.some(s=>s.type=="otro"))r.add("aventura");return r}
+ if(d.some(s=>s.type=="otro"))r.add("aventura");if(retoInfo()?.done)r.add("reto7");return r}
 function ensureMedals(){if(RO||S.medals)return;S.medals={};const t=key(new Date());earned().forEach(id=>S.medals[id]=t)}
 function checkMedals(){if(RO)return[];ensureMedals();const t=key(new Date()),nw=[...earned()].filter(id=>!S.medals[id]);nw.forEach(id=>S.medals[id]=t);return nw}
 function records(s){if(s.type!="gym")return[];const out=[];(s.ex||[]).forEach(e=>{const k=Math.max(0,...(e.sets||[]).map(x=>num(x.kg)));if(!k)return;
@@ -557,7 +572,7 @@ function celebrate(msg,recs=[],nw=[]){if(RO)return;const o=document.createElemen
  if(!rm)for(let i=0;i<28;i++){const a=Math.random()*Math.PI*2,d=80+Math.random()*130,sz=7+Math.random()*15;sp+=`<svg class="spk" style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--d:${(.15+Math.random()*.35).toFixed(2)}s;width:${sz.toFixed(0)}px;height:${sz.toFixed(0)}px" viewBox="-6 -6 12 12" fill="${C[i%5]}">${STAR}</svg>`}
  const med=nw.map(id=>MEDALS.find(m=>m[0]==id)).filter(Boolean);
  o.innerHTML=`<div class="cwrap"><div class="spks">${sp}</div></div><div class="ctxt">${msg?`<b>${esc(msg)}</b>`:""}${recs.map(r=>`<p>${esc(r)}</p>`).join("")}${med.map(m=>`<div class="cmed">${medalBadge(m,true,44)}<span><small>Nueva medalla</small>${esc(m[1])}</span></div>`).join("")}</div>`;
- const w=document.querySelector(".brand svg").cloneNode(true);w.setAttribute("class","cwand");o.querySelector(".cwrap").prepend(w);
+ const src=document.querySelector(".brand svg,.brand img");if(src){const w=src.cloneNode(true);w.setAttribute("class","cwand");o.querySelector(".cwrap").prepend(w)}
  document.body.appendChild(o);let gone=0;const end=()=>{if(gone)return;gone=1;clearTimeout(t);o.classList.add("out");setTimeout(()=>o.remove(),400)};const t=setTimeout(end,med.length||recs.length?3400:2000);o.onclick=end;
  try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}}
 function render(){
@@ -782,15 +797,16 @@ const SURP=[
  {type:"gym",title:"Full body A · pierna delantera",d:"60 min de fuerza. Sentadilla, hip thrust y core.",intensity:2,rut:"fbA"},
  {type:"gym",title:"En casa · fuerza",d:"30 min sin material. Ideal si no puedes ir al gimnasio.",intensity:2,rut:"casa"},
  {type:"otro",title:"Otro deporte",d:"Pásatelo bien con lo que te apetezca hoy: natación, bici, baile o senderismo.",intensity:2,sport:"senderismo"},
- {type:"gym",title:"Core y flexibilidad aérea",d:"30 min de abdomen para invertidos y estiramientos de split.",intensity:1,rut:"coreflex"}
+ {type:"gym",title:"Core y flexibilidad aérea",d:"30 min de abdomen para invertidos y estiramientos de split.",intensity:1,rut:"coreflex"},
+ {type:"movi",title:"Reto de 7 días",d:"Entrena 7 días en las próximas 2 semanas. Cualquier sesión cuenta. Al cumplirlo, ganas una medalla.",intensity:1,reto:true}
 ];
 let surpIdx=-1;
 function surpPick(){let i;do{i=Math.floor(Math.random()*SURP.length)}while(i===surpIdx&&SURP.length>1);surpIdx=i;const x=SURP[i];
-  $("sp-t").textContent="Hoy te propongo: "+x.title;$("sp-d").textContent=x.d;$("surp-d").hidden=false}
+  $("sp-t").textContent="Hoy te propongo: "+x.title;$("sp-d").textContent=x.reto&&retoActive()?(()=>{const r=retoInfo();return `Ya tienes un reto en marcha: vas por ${r.n} de 7 días. Esta sesión también cuenta.`})():x.d;$("surp-d").hidden=false}
 $("surp").onclick=()=>{if(RO)return;surpPick()};
 $("sp-o").onclick=surpPick;
 $("sp-x").onclick=()=>{$("surp-d").hidden=true};
-$("sp-a").onclick=()=>{const x=SURP[surpIdx];if(!x)return;const k=key(new Date());
+$("sp-a").onclick=()=>{const x=SURP[surpIdx];if(!x)return;const k=key(new Date());if(x.reto&&!retoActive())S.reto={start:k};
   const r=x.rut?S.routines.find(r=>r.id==x.rut):null;
   const ex=r?r.ex.map(e=>({n:e.n,target:e.reps,rest:e.rest,tip:e.tip,sets:Array.from({length:+e.series||3},()=>({done:false,kg:"",reps:""}))})):[];
   S.sessions.push({id:uid(),date:k,type:x.type,title:x.title,intensity:x.intensity,focus:PZ[x.type]?.[0]||[],done:false,note:"",plan:x.plan||"",rut:x.rut||"",sport:x.sport||"",sport2:"",ex,km:0,dur:0});
@@ -814,7 +830,7 @@ const num=v=>parseFloat(String(v||"").replace(",","."))||0;
 function lineChart(box,pts,{unit,color,target}){
   const svg=box.querySelector("svg");box.querySelectorAll(".tt,.figempty").forEach(x=>x.remove());
   if(pts.length<1){svg.innerHTML="";box.insertAdjacentHTML("beforeend",`<div class="figempty">Aún no hay datos. Aparecerán al marcar sesiones hechas.</div>`);return}
-  const W=box.clientWidth,H=box.clientHeight,l=36,r=12,t=14,b=26,small=W<420;
+  const W=box.clientWidth,H=box.clientHeight,l=36,r=12,t=14,b=26,small=W<420;if(!W||!H)return;
   const ys=pts.map(p=>p.y).concat(target?[target]:[]);let lo=Math.min(...ys),hi=Math.max(...ys);if(hi==lo){lo=Math.max(0,lo-5);hi=hi+5}const pad=(hi-lo)*.12;lo=Math.max(0,lo-pad);hi+=pad;
   const X=i=>pts.length==1?(l+W-r)/2:l+i*(W-l-r)/(pts.length-1),Y=v=>t+(hi-v)*(H-t-b)/(hi-lo);
   const ticks=[0,1,2,3].map(i=>lo+(hi-lo)*i/3);
@@ -830,6 +846,29 @@ function lineChart(box,pts,{unit,color,target}){
   const show=e=>{const rc=e.target.closest("rect[data-i]");if(!rc){tt.hidden=true;return}const i=+rc.dataset.i,p=pts[i];tt.textContent=fmt(parse(p.d))+": "+String(p.y).replace(".",",")+" "+unit+(p.extra?" · "+p.extra:"");tt.style.left=X(i)+"px";tt.style.top=Y(p.y)+"px";tt.hidden=false};
   svg.onpointermove=show;svg.onpointerdown=show;svg.onpointerleave=()=>tt.hidden=true;
 }
+const dAdd=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function retoInfo(){const R=S.reto;if(!R)return null;const st=parse(R.start),td=parse(key(new Date()));const days=new Set();
+ S.sessions.filter(s=>s.done&&s.type!="rest"&&s.date>=R.start).forEach(s=>{const df=Math.round((parse(s.date)-st)/864e5);if(df>=0&&df<14)days.add(s.date)});
+ const diff=Math.round((td-st)/864e5);return {n:Math.min(7,days.size),done:days.size>=7,over:diff>13,left:Math.max(0,14-diff),start:R.start}}
+function retoActive(){const r=retoInfo();return !!r&&!r.done&&!r.over}
+function renderReto(){const el=$("reto-box");if(!el)return;const r=retoInfo();
+ if(!r){$("reto-txt").textContent="Aún no tienes ningún reto. Sácate uno con «Sorpréndeme» y, al cumplirlo, ganas una medalla.";el.innerHTML="";return}
+ $("reto-txt").textContent=r.done?"¡Reto cumplido! Medalla ganada.":r.over?"El reto ha terminado sin llegar a 7 días. Prueba otro cuando quieras.":`Entrena 7 días en 14 días. Llevas ${r.n} de 7 y te quedan ${r.left} días.`;
+ el.innerHTML=`<div class="rbar"><span style="width:${Math.round(r.n/7*100)}%"></span></div><p class="sub" style="margin-top:10px">${Array.from({length:7},(_,i)=>`<span class="rdot${i<r.n?" on":""}"></span>`).join("")}</p>`}
+function renderWeeks(){if(!$("pg-wk"))return;const base=monday(new Date());const pts=[];
+ for(let i=11;i>=0;i--){const m=new Date(base.getFullYear(),base.getMonth(),base.getDate()-7*i);const a=key(m),b=key(dAdd(m,6));
+  pts.push({d:a,y:S.sessions.filter(s=>s.done&&s.type!="rest"&&s.date>=a&&s.date<=b).length})}
+ const tot=pts.reduce((a,p)=>a+p.y,0);$("wk-txt").textContent=`Sesiones hechas en las últimas 12 semanas: ${tot}.`;
+ lineChart($("pg-wk"),pts,{unit:"sesiones",color:"var(--gym)"})}
+function renderYear(){const el=$("yrmap");if(!el)return;const y=new Date().getFullYear(),today=key(new Date());
+ const cnt={};S.sessions.forEach(s=>{if(s.done&&s.type!="rest")cnt[s.date]=(cnt[s.date]||0)+1});
+ const start=monday(new Date(y,0,1)),weeks=Math.ceil((new Date(y,11,31)-start)/864e5/7)+1;
+ let cells="",days=0;
+ for(let w=0;w<weeks;w++)for(let d=0;d<7;d++){const dt=dAdd(start,w*7+d);const k=key(dt);
+  if(dt.getFullYear()!=y||k>today){cells+='<i class="f"></i>';continue}
+  const c=cnt[k]||0;if(c)days++;cells+=`<i class="${c>=3?"l3":c==2?"l2":c==1?"l1":""}" title="${esc(fmt(dt))}"></i>`}
+ el.style.gridTemplateColumns=`repeat(${weeks},minmax(0,1fr))`;el.innerHTML=cells;
+ $("yr-txt").textContent=`Has entrenado ${days} días en ${y}. Cada cuadradito es un día: cuanto más oscuro, más sesiones.`}
 function renderProg(){
   const gym=S.sessions.filter(s=>s.type=="gym"&&s.done).sort((a,b)=>a.date.localeCompare(b.date));
   const names=[...new Set(gym.flatMap(s=>(s.ex||[]).filter(e=>(e.sets||[]).some(x=>num(x.kg))).map(e=>e.n)))];
@@ -842,6 +881,7 @@ function renderProg(){
   const best=runs.length?Math.max(...runs.map(r=>r.y)):0;
   $("km-txt").textContent=runs.length?`Tu salida más larga: ${String(best).replace(".",",")} km. Te faltan ${String(Math.max(0,Math.round((10-best)*10)/10)).replace(".",",")} km para los 10.`:"Kilómetros de cada salida hecha.";
   lineChart($("pg-km"),runs,{unit:"km",color:"var(--run)",target:10});
+  renderWeeks();renderReto();renderYear();
 }
 $("pg-ex").addEventListener("change",renderProg);
 const ro=new ResizeObserver(()=>renderProg());ro.observe($("pg-kg"));
