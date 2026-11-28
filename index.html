@@ -115,6 +115,14 @@ header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 .postal h2{padding-right:96px;position:relative;z-index:1}.postal .sub{position:relative;z-index:1;padding-right:96px}
 .postal .mstats{position:relative;z-index:1;margin-top:16px}
 .postal .mmsg{position:relative;z-index:1;background:rgba(255,255,255,.88);border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:0 6px 18px rgba(224,71,90,.10)}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}
+ul.rlist li.rgh{grid-column:1/-1;border:0;padding:12px 0 0;display:flex;align-items:center;gap:8px;font-size:18px}
+ul.rlist li.rgh i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+ul.rlist li.rcard{border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,#fff),#fff);box-shadow:0 6px 16px rgba(42,31,45,.05)}
+ul.rlist li.rcard b{font-size:17px;line-height:1.25}
+ul.rlist li.rcard p{margin:6px 0 0;font-size:13px;line-height:1.35}
+.rex{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.rex span{font-size:12px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--line)}
+ul.rlist li.rcard button{margin-top:8px}
 .mstat{background:linear-gradient(135deg,rgba(224,71,90,.08),rgba(242,140,91,.12));border-radius:14px;padding:12px}
 .mstat b{display:block;font-size:30px;line-height:1.1;background:linear-gradient(135deg,#e0475a,#f28c5b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mstat span{font-size:14px;color:var(--mute)}
@@ -302,7 +310,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 17</p>
+    <p class="status" id="updst">Versión 18</p>
   </div>
 </div></section>
 
@@ -783,7 +791,13 @@ $("figs").addEventListener("change",e=>{const c=e.target.closest("[data-f]");if(
 // rutinas
 let redit=null;
 function rRow(e={}){return `<div class="rr"><input placeholder="Ejercicio" aria-label="Ejercicio" value="${esc(e.n)}"><input placeholder="Series" aria-label="Series" inputmode="numeric" value="${esc(e.series)}"><input placeholder="Reps" aria-label="Repeticiones" value="${esc(e.reps)}"><input placeholder="Descanso" aria-label="Descanso" value="${esc(e.rest)}"><button type="button" class="rmr" aria-label="Quitar">×</button><textarea placeholder="Técnica o notas (opcional)" aria-label="Técnica">${esc(e.tip)}</textarea></div>`}
-function renderRoutines(){$("prog-txt").textContent=PROG;$("rlist").innerHTML=S.routines.length?S.routines.map(r=>`<li><b>${esc(r.name)}</b>${r.desc?`<p>${esc(r.desc)}</p>`:""}<p>${r.ex.map(e=>esc(e.n+" "+(e.series||"")+"×"+(e.reps||""))).join(" · ")}</p><button data-r="${esc(r.id)}">Editar</button></li>`).join(""):`<li class="empty">Aún no hay rutinas.</li>`}
+const RGRP=[["Running","--run",/corr|running|carrera|trote|rodaje|ritmo|salida/],["Piernas y glúteos","--gym",/sentadill|hip thrust|zancad|peso muerto|puente|gemelo|cuádriceps|cuadriceps|glúteo|gluteo|pierna|prensa|femoral|isquio|búlgara|bulgara|abducc|aductor|sentada/],["Espalda","--movi",/remo|dominad|jalón|jalon|espalda|lumbar|superman|face pull/],["Core","--pole",/plancha|core|abdomin|crunch|dead bug|oblicu|coreflex|hollow/],["Brazos y hombros","--otro",/press|curl|tríceps|triceps|bíceps|biceps|hombro|elevaci|fondos|flexiones|flexión/],["Movilidad y aéreo","--telas",/movilidad|estirami|yoga|aéreo|aereo|telas|pole|cadera|respira|flexib/]];
+function rGroup(r){if(/aére|aereo|telas|pole|colgad/.test(r.name.toLowerCase()))return["Movilidad y aéreo","--telas"];const t=(r.name+" "+(r.desc||"")+" "+(r.ex||[]).map(e=>e.n).join(" ")).toLowerCase();let best=null,bs=0;RGRP.forEach(([n,c,re])=>{const k=(t.match(new RegExp(re.source,"g"))||[]).length;if(k>bs){bs=k;best=[n,c]}});return best||["Otras","--rest"]}
+function renderRoutines(){$("prog-txt").textContent=PROG;
+ if(!S.routines.length){$("rlist").innerHTML=`<li class="empty">Aún no hay rutinas.</li>`;return}
+ const B={};S.routines.forEach(r=>{const [n,c]=rGroup(r);(B[n]=B[n]||{c,list:[]}).list.push(r)});
+ const order=[...RGRP.map(x=>x[0]),"Otras"].filter(n=>B[n]);
+ $("rlist").innerHTML=order.map(n=>`<li class="rgh" style="--c:var(${B[n].c})"><i></i>${esc(n)} <small style="opacity:.6;font-size:14px">${B[n].list.length}</small></li>`+B[n].list.map(r=>`<li class="rcard" style="--c:var(${B[n].c})"><b>${esc(r.name)}</b>${r.desc?`<p>${esc(r.desc)}</p>`:""}<div class="rex">${(r.ex||[]).slice(0,4).map(e=>`<span>${esc(e.n)}</span>`).join("")}${(r.ex||[]).length>4?`<span>+${r.ex.length-4}</span>`:""}</div><button data-r="${esc(r.id)}">Editar</button></li>`).join("")).join("")}
 function openRoutine(r){redit=r?r.id:null;$("rt").textContent=r?"Editar rutina":"Nueva rutina";$("r-name").value=r?.name||"";$("r-desc").value=r?.desc||"";
   $("r-ex").innerHTML=(r?.ex||[{}]).map(rRow).join("");$("r-del").hidden=!r;$("ov2").classList.add("on");$("r-name").focus()}
 $("r-new").onclick=()=>openRoutine(null);
@@ -853,8 +867,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
-    if(v&&v!=="17"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
-    else st.textContent="Ya tienes la última versión (versión 17)."}
+    if(v&&v!=="18"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
+    else st.textContent="Ya tienes la última versión (versión 18)."}
   catch(e){st.textContent="Sin conexión. Inténtalo cuando tengas internet."}};
 try{navigator.storage?.persist?.()}catch(e){}
 render();
