@@ -266,6 +266,8 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .set input{padding:0 8px}
 .exb details{font-size:14px;margin-top:6px}.exb summary{cursor:pointer;color:var(--mute)}
 .addset{min-height:36px;margin-top:6px;font-size:14px}
+.restbtn{min-height:36px;margin-top:6px;font-size:14px}
+.warm{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:10px 0}.warm summary{cursor:pointer;font-size:15px}.warm[hidden]{display:none}
 .rr{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) 44px;gap:6px;margin:6px 0}.rr input{padding:0 8px}.rr button{padding:0}
 .rr textarea{grid-column:1/-1;min-height:44px}
 .grid2.eq{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -384,7 +386,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 60</p>
+    <p class="status" id="updst">Versión 61</p>
   </div>
 </div></section>
 
@@ -441,6 +443,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
   <label for="f-title">Nombre</label><input id="f-title" placeholder="Ej. Clase de pole, Full body, Rodaje suave">
   <label for="f-date">Día</label><input id="f-date" type="date" required><input id="f-time" type="hidden"><input id="f-dur" type="hidden">
   <label for="f-int">Intensidad</label><select id="f-int"><option value="1">Suave</option><option value="2">Media</option><option value="3">Alta</option></select>
+  <details id="f-warm" class="warm" hidden><summary>Calentamiento</summary><ul class="tips" id="f-warm-list"></ul></details>
   <div id="f-gymbox"><label for="f-rut">Rutina</label><select id="f-rut"></select><div id="f-ex"></div><button type="button" id="f-addex" style="margin-top:6px">+ Añadir ejercicio</button></div>
   <div id="f-runplan"><label for="f-rplan">Tipo de salida</label><select id="f-rplan"><option value="">Libre</option><option value="larga">Salida larga (hacia 10 km)</option><option value="suave">Rodaje suave (opcional)</option><option value="ritmo">Cambios de ritmo suaves</option></select><p class="sub" id="f-rtip" style="font-size:14px"></p></div>
   <div id="f-runbox"><div><label for="f-km">Distancia (km)</label><input id="f-km" type="number" min="0" step="0.1" inputmode="decimal"></div><div id="f-pace" hidden></div></div>
@@ -633,7 +636,8 @@ function restClose(){clearInterval(restTimer);restTimer=null;$("rtimer").hidden=
 $("rtimer-p").onclick=()=>{if(restPaused){restEnd=Date.now()+restLeft*1000;restPaused=false;$("rtimer-p").textContent="Pausar";restTimer=setInterval(restTick,500)}else{restPaused=true;$("rtimer-p").textContent="Seguir";clearInterval(restTimer);restTimer=null;restLeft=Math.max(0,Math.round((restEnd-Date.now())/1000))}restTick()};
 $("rtimer-m").onclick=()=>{if(restPaused)restLeft+=30;else restEnd+=30000;restTick()};
 $("rtimer-x").onclick=restClose;
-document.addEventListener("change",e=>{const t=e.target;if(t&&t.matches&&t.matches('.set input[type=checkbox]')&&t.checked)restStart(90)});
+function parseRest(str){const m=String(str||"").match(/(\d+)(?:\D+(\d+))?\s*(min|s)/);if(!m)return 90;const n=+(m[2]||m[1]);return m[3]=="min"?n*60:n}
+document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest(".restbtn");if(r){const ex=r.closest(".exb");restStart(parseRest(ex?ex.dataset.rest:""))}});
 
 const CANVAS_FALLBACK={"--pole":"#829BCB","--telas":"#D7C6E8","--gym":"#263F72","--run":"#829BCB","--movi":"#D7C6E8","--otro":"#7C8699","--rest":"#B9B1A6"};
 const RR=(c,a,b,w,h,r)=>{c.beginPath();c.moveTo(a+r,b);c.arcTo(a+w,b,a+w,b+h,r);c.arcTo(a+w,b+h,a,b+h,r);c.arcTo(a,b+h,a,b,r);c.arcTo(a,b,a+w,b,r);c.closePath()};
@@ -727,6 +731,10 @@ function summary(){
   if(low.length)tips.push(`Energía baja el ${low.join(", ")}. Una sesión suave, movilidad o descanso es una buena elección esos días.`);
   if(S.cycleOn&&ks.some(k=>S.period[k])&&low.length)tips.push("Esta semana tienes la regla y algún día de energía baja. Es normal: ajusta la intensidad a cómo te sientas.");
   if(ws.some(s=>/dolor|molest/i.test(s.note||"")))tips.push("Has anotado molestias. No entrenes con dolor, y si se repiten o no mejoran, mejor que lo valore un profesional.");
+  {const now=new Date(),last=[...Array(7)].map((_,i)=>key(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i)));
+   const dn=S.sessions.filter(x=>x.done&&x.type!="rest"&&last.includes(x.date));const hard=dn.filter(x=>(+x.intensity||0)>=3).length;
+   const en=last.map(k=>S.energy[k]).filter(v=>v!=null);const avgE=en.length?en.reduce((a,b)=>a+b,0)/en.length:null;const low=avgE!=null&&avgE<=1;
+   if((dn.length>=5&&hard>=3)||(dn.length>=4&&low))tips.unshift("Llevas "+dn.length+" entrenos en 7 días"+(hard>=3?" y varios con intensidad alta":"")+(low?", y la energía va baja":"")+". Hoy mejor descanso o movilidad suave: el descanso también es parte del progreso.");}
   $("tips").innerHTML=tips.map(t=>`<li>${esc(t)}</li>`).join("");
 }
 function lastOf(name,beforeDate,exceptId){
@@ -780,7 +788,7 @@ function exBlock(e={}){
     ${e.target?`<div class="tgt">Objetivo: ${sets.length} × ${esc(e.target)}${e.rest?" · descanso "+esc(e.rest):""}</div>`:""}
     ${L?`<div class="last">Última vez (${esc(fmt(parse(L.date)))}): ${L.sets.map(x=>esc((x.kg?x.kg+" kg":"")+(x.reps?" × "+x.reps:""))).join(", ")}</div>`:""}
     <div class="sets">${sets.map((x,i)=>setRow(x,i,lastKg)).join("")}</div>
-    <button type="button" class="addset">+ Serie</button>
+    <button type="button" class="addset">+ Serie</button> <button type="button" class="restbtn">Descanso</button>
     ${(e.tip||glossFor(e.n))?`<details><summary>Técnica</summary>${e.tip?`<p>${esc(e.tip)}</p>`:""}${glossFor(e.n)?`<p><b>Qué es:</b> ${esc(glossFor(e.n))}</p>`:""}</details>`:""}
   </div>`}
 function setRow(x={},i=0,ph=""){return `<div class="set"><label class="sl"><input type="checkbox"${x.done?" checked":""}> Serie ${i+1}</label><input class="kg" inputmode="decimal" placeholder="${ph?esc(ph)+" kg":"kg"}" aria-label="Peso en kg serie ${i+1}" value="${esc(x.kg)}"><input class="rp" inputmode="numeric" placeholder="reps" aria-label="Repeticiones serie ${i+1}" value="${esc(x.reps)}"></div>`}
@@ -800,7 +808,8 @@ function nextLong(){const L=S.sessions.filter(s=>s.type=="run"&&s.plan=="larga"&
   return{km:Math.min(10,Math.round((last.km+0.5)*2)/2),why:"Medio kilómetro más que la última salida larga."}}
 function runTip(){const p=$("f-rplan").value;let t=RUN[p]?.tip||"";if(p=="larga"){const n=nextLong();t="Sugerencia: "+String(n.km).replace(".",",")+" km. "+n.why+" "+t}$("f-rtip").textContent=t}
 const SPORTS={senderismo:["Senderismo / montaña",["pier","cardio"]],esqui:["Esquí",["pier","core"]],surf:["Surf",["sup","core","cardio"]],natacion:["Natación",["sup","cardio"]],bici:["Bici",["pier","cardio"]],escalada:["Escalada",["sup","core"]],yoga:["Yoga",["flex","core"]],baile:["Baile",["cardio","flex"]],padel:["Pádel / tenis",["cardio","pier"]],patinaje:["Patinaje",["pier","core"]],otro:["Otro",[]]};
-function typeBoxes(){const t=$("f-type").value;$("f-otrobox").style.display=t=="otro"?"":"none";$("f-sport2").style.display=$("f-sport").value=="otro"?"":"none";$("f-runplan").style.display=t=="run"?"":"none";runTip();$("f-gymbox").style.display=t=="gym"||t=="movi"?"":"none";$("f-runbox").style.display=t=="run"||t=="otro"?"":"none";$("f-pace").textContent=pace(+$("f-km").value,+$("f-dur").value)||"–"}
+const WARM={gym:["5 minutos suaves en bici, cinta o elíptica.","Movilidad de caderas y hombros, 1 minuto por lado.","Activa glúteos antes de sentadillas: puente de glúteo, 10 repeticiones.","La primera serie de cada ejercicio, con poco peso y sin llegar al fallo."],pole:["3 minutos de círculos suaves de cuello, hombros y muñecas.","Activación de core: plancha de 20 a 30 segundos.","Sube y baja por la barra despacio, 3 veces.","Calienta el agarre con las manos antes de las figuras."],telas:["Movilidad de hombros con los brazos en cruz, 1 minuto.","Agarre de telas en el suelo: enrolla y desenrolla, 2 minutos.","Subida suave con los pies apoyados en el suelo, 3 veces.","Abdominales activos, dead bug, 8 repeticiones por lado."]};
+function typeBoxes(){const t=$("f-type").value;if($("f-warm")){$("f-warm").hidden=!WARM[t];$("f-warm-list").innerHTML=(WARM[t]||[]).map(x=>`<li>${esc(x)}</li>`).join("")}$("f-otrobox").style.display=t=="otro"?"":"none";$("f-sport2").style.display=$("f-sport").value=="otro"?"":"none";$("f-runplan").style.display=t=="run"?"":"none";runTip();$("f-gymbox").style.display=t=="gym"||t=="movi"?"":"none";$("f-runbox").style.display=t=="run"||t=="otro"?"":"none";$("f-pace").textContent=pace(+$("f-km").value,+$("f-dur").value)||"–"}
 function setFocus(arr){$("f-focus").innerHTML=Object.entries(ZONES).map(([z,n])=>`<label><input type="checkbox" value="${z}"${arr.includes(z)?" checked":""}>${n}</label>`).join("")}
 function openForm(s,date){
   editing=s?s.id:null;
@@ -1106,7 +1115,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="60";
+const APP_V="61";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
