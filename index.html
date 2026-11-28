@@ -572,7 +572,6 @@ function celebrate(msg,recs=[],nw=[]){if(RO)return;const o=document.createElemen
  if(!rm)for(let i=0;i<28;i++){const a=Math.random()*Math.PI*2,d=80+Math.random()*130,sz=7+Math.random()*15;sp+=`<svg class="spk" style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--d:${(.15+Math.random()*.35).toFixed(2)}s;width:${sz.toFixed(0)}px;height:${sz.toFixed(0)}px" viewBox="-6 -6 12 12" fill="${C[i%5]}">${STAR}</svg>`}
  const med=nw.map(id=>MEDALS.find(m=>m[0]==id)).filter(Boolean);
  o.innerHTML=`<div class="cwrap"><div class="spks">${sp}</div></div><div class="ctxt">${msg?`<b>${esc(msg)}</b>`:""}${recs.map(r=>`<p>${esc(r)}</p>`).join("")}${med.map(m=>`<div class="cmed">${medalBadge(m,true,44)}<span><small>Nueva medalla</small>${esc(m[1])}</span></div>`).join("")}</div>`;
- const src=document.querySelector(".brand svg,.brand img");if(src){const w=src.cloneNode(true);w.setAttribute("class","cwand");o.querySelector(".cwrap").prepend(w)}
  document.body.appendChild(o);let gone=0;const end=()=>{if(gone)return;gone=1;clearTimeout(t);o.classList.add("out");setTimeout(()=>o.remove(),400)};const t=setTimeout(end,med.length||recs.length?3400:2000);o.onclick=end;
  try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}}
 function render(){
