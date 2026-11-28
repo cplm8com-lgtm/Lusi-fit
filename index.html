@@ -216,7 +216,9 @@ body.ro .planrow{display:none}
 .elab{font-size:13px;color:var(--mute)}
 .grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-#weekinfo .grid2>.panel:first-child{background:#D7C6E8;border-color:#D7C6E8}
+#weekinfo .grid2>.panel:first-child{background:#FFFFFF;border-color:var(--line)}
+#weekinfo .grid2>.panel:first-child h2,#weekinfo .grid2>.panel:first-child .big{color:#829BCB;background:none;-webkit-text-fill-color:#829BCB}
+#weekinfo .grid2>.panel:first-child .row .n{color:#829BCB}
 .big{font-family:"Josefin Sans";font-size:clamp(36px,5vw,52px);line-height:1}
 .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
 .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%}
@@ -346,7 +348,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 42</p>
+    <p class="status" id="updst">Versión 43</p>
   </div>
 </div></section>
 
