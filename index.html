@@ -109,6 +109,12 @@ header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 .sbox b{display:block;font-weight:400;font-size:20px}.sbox p{font-size:16px;line-height:1.4;margin:8px 0 14px}
 .sbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.sbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e0475a,#f28c5b);transition:width .3s}
 .sacts{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.postal{position:relative;background:linear-gradient(135deg,rgba(224,71,90,.08),rgba(242,140,91,.16) 60%,rgba(245,185,66,.14));border-radius:22px;padding:18px;overflow:hidden}
+.postal::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(224,71,90,.28);border-radius:16px;pointer-events:none}
+.pfairy{position:absolute;right:12px;top:12px;width:88px;height:auto;z-index:1}
+.postal h2{padding-right:96px;position:relative;z-index:1}.postal .sub{position:relative;z-index:1;padding-right:96px}
+.postal .mstats{position:relative;z-index:1;margin-top:16px}
+.postal .mmsg{position:relative;z-index:1;background:rgba(255,255,255,.88);border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:0 6px 18px rgba(224,71,90,.10)}
 .mstat{background:linear-gradient(135deg,rgba(224,71,90,.08),rgba(242,140,91,.12));border-radius:14px;padding:12px}
 .mstat b{display:block;font-size:30px;line-height:1.1;background:linear-gradient(135deg,#e0475a,#f28c5b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mstat span{font-size:14px;color:var(--mute)}
@@ -296,7 +302,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 16</p>
+    <p class="status" id="updst">Versión 17</p>
   </div>
 </div></section>
 
@@ -538,19 +544,20 @@ function renderMSum(first){
   else if(!done.length)msg="Todavía no has marcado sesiones como hechas este mes. Lo que hagas, por poco que sea, suma.";
   else{const bits=[];if(figs.length)bits.push(figs.length==1?"has conseguido una figura nueva":`has conseguido ${figs.length} figuras nuevas`);if(ups.length)bits.push("has subido carga en "+(ups.length==1?"un ejercicio":ups.length+" ejercicios"));if(longest)bits.push(`tu salida más larga fue de ${String(longest).replace(".",",")} km`);
     msg=`Has entrenado ${days} ${days==1?"día":"días"} en ${mes}`+(bits.length?". Además, "+(bits.length>1?bits.slice(0,-1).join(", ")+" y "+bits[bits.length-1]:bits[0])+".":".")+(avgE!=null&&avgE<1.6?" Tu energía ha estado bajita: descansar también es avanzar.":" ¡Bien hecho!")}
-  $("msum").innerHTML=`<h2>Resumen de ${esc(mes)}</h2><p class="sub">${done.length} de ${plan.length} sesiones planificadas hechas</p>
+  $("msum").innerHTML=`<div class="postal"><img class="pfairy" alt="" src="${document.querySelector('.fairy')?.src||''}"><h2>Tu ${esc(mes)} en cifras</h2><p class="sub">${done.length} de ${plan.length} sesiones planificadas hechas</p>
    <div class="mstats"><div class="mstat"><b>${days}</b><span>días entrenando</span></div><div class="mstat"><b>${String(kms).replace(".",",")}</b><span>km recorridos</span></div><div class="mstat"><b>${figs.length}</b><span>figuras conseguidas</span></div><div class="mstat"><b>${avgE!=null?esc(ENERGY[Math.round(avgE)]):"–"}</b><span>energía media</span></div></div>
    ${byType.length?`<h3 style="font-size:17px">Por actividad</h3><div>${byType.map(([t,n])=>`<div class="row"><span style="display:flex;gap:6px;align-items:center"><span style="color:var(${TYPES[t][1]});display:flex">${ico(t,18)}</span>${TYPES[t][0]}</span><div class="bar"><i style="width:${n/Math.max(...byType.map(x=>x[1]))*100}%;background:var(${TYPES[t][1]})"></i></div><span class="n">${n}</span></div>`).join("")}</div>`:""}
    ${ups.length?`<h3 style="font-size:17px;margin-top:16px">Cargas que han subido</h3><ul class="mlist">${ups.map(([n,a,b])=>`<li><span>${esc(n)}</span><span>${String(a).replace(".",",")} → ${String(b).replace(".",",")} kg</span></li>`).join("")}</ul>`:""}
    ${figs.length?`<h3 style="font-size:17px;margin-top:16px">Figuras conseguidas</h3><ul class="mlist">${figs.map(f=>`<li><span>${esc(f.n)}</span><span>${TYPES[f.d][0]}</span></li>`).join("")}</ul>`:""}
-   <p class="mmsg">${esc(msg)}</p>`;
+   <p class="mmsg">${esc(msg)}</p></div>`;
 }
+function dayTint(k){const dn=on(k).filter(s=>s.done&&s.type!="rest");if(!dn.length)return"";const pct=Math.min(12+dn.length*10,34);return ` style="background:linear-gradient(160deg,color-mix(in srgb,var(${TYPES[dn[0].type][1]}) ${pct}%,#fff),#fff)"`}
 function renderMonth(){$("strip").hidden=true;
   const first=new Date(cur.getFullYear(),cur.getMonth(),1);
   $("wk").textContent=first.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
   const start=monday(first);const today=key(new Date());let h=DAYS.map(d=>`<div class="mh">${d.slice(0,3)}</div>`).join("");
   for(let i=0;i<42;i++){const d=add(start,i);if(i==35&&d.getMonth()!=first.getMonth())break;const k=key(d);
-    h+=`<div class="mc${d.getMonth()!=first.getMonth()?" out":""}${k==today?" today":""}" data-date="${k}" role="button" tabindex="0" aria-label="${esc(d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}))}"><b>${d.getDate()}</b>${on(k).map(s=>`<span class="mi" draggable="true" data-id="${esc(s.id)}" style="background:${color(s.type)};opacity:${s.done?1:.65}">${ico(s.type,13,"ic mic")}${s.done?"✓ ":""}${esc(s.title||TYPES[s.type]?.[0])}</span>`).join("")}${S.cycleOn&&S.period[k]?`<span class="pd" title="Regla"></span>`:""}</div>`}
+    h+=`<div class="mc${d.getMonth()!=first.getMonth()?" out":""}${k==today?" today":""}" data-date="${k}"${dayTint(k)} role="button" tabindex="0" aria-label="${esc(d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}))}"><b>${d.getDate()}</b>${on(k).map(s=>`<span class="mi" draggable="true" data-id="${esc(s.id)}" style="background:${color(s.type)};opacity:${s.done?1:.65}">${ico(s.type,13,"ic mic")}${s.done?"✓ ":""}${esc(s.title||TYPES[s.type]?.[0])}</span>`).join("")}${S.cycleOn&&S.period[k]?`<span class="pd" title="Regla"></span>`:""}</div>`}
   $("month").innerHTML=h;renderMSum(first);
 }
 function summary(){
@@ -846,8 +853,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
-    if(v&&v!=="16"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
-    else st.textContent="Ya tienes la última versión (versión 16)."}
+    if(v&&v!=="17"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
+    else st.textContent="Ya tienes la última versión (versión 17)."}
   catch(e){st.textContent="Sin conexión. Inténtalo cuando tengas internet."}};
 try{navigator.storage?.persist?.()}catch(e){}
 render();
