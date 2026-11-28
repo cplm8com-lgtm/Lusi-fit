@@ -63,6 +63,25 @@ body.ro #weekinfo .grid2{grid-template-columns:minmax(0,1fr)}
 header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 .msum{margin-top:18px}.msum h2{margin-bottom:4px}
 .mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.cele{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(255,243,236,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:cfade .3s ease-out both;cursor:pointer;padding:20px}
+.cele.out{opacity:0;transition:opacity .4s}
+.cwrap{position:relative;width:130px;height:130px}
+.cwand{width:130px;height:130px;animation:cwave 1s cubic-bezier(.2,.8,.3,1.2) both}
+.spks{position:absolute;left:68%;top:28%;width:0;height:0}
+.spk{position:absolute;left:0;top:0;opacity:0;animation:cspk 1.3s var(--d) ease-out both}
+.ctxt{text-align:center;background:rgba(255,255,255,.94);border-radius:20px;padding:14px 22px;box-shadow:0 10px 30px rgba(224,71,90,.18);max-width:320px;animation:crise .5s .35s ease-out both}
+.ctxt b{display:block;font-size:20px;font-weight:400}.ctxt p{margin:6px 0 0;font-size:15px}
+.cmed{display:flex;align-items:center;gap:12px;text-align:left;margin-top:12px;font-size:16px}.cmed small{display:block;font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.06em}
+@keyframes cfade{from{opacity:0}to{opacity:1}}
+@keyframes crise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cwave{0%{transform:scale(.3) rotate(-35deg);opacity:0}60%{transform:scale(1.08) rotate(8deg);opacity:1}100%{transform:none;opacity:1}}
+@keyframes cspk{0%{transform:translate(-50%,-50%) scale(.2) rotate(0);opacity:1}40%{transform:translate(calc(-50% + var(--x)*.6),calc(-50% + var(--y)*.6)) scale(1.1) rotate(90deg);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.5) rotate(180deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cele,.cwand,.ctxt{animation:none}}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:12px}
+.medal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.55)}
+.medal b{font-weight:400;font-size:14px;line-height:1.2}.medal small{font-size:12px;opacity:.7;line-height:1.3}.medal.off b{opacity:.55}
+.mbadge{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:var(--c);background:radial-gradient(circle at 30% 30%,#fff,#fff0e4);border:2px solid var(--c);box-shadow:0 0 0 3px rgba(245,185,66,.35);flex:none}
+.mbadge.off{filter:grayscale(1);opacity:.35;box-shadow:none}
 .mstat{background:linear-gradient(135deg,rgba(224,71,90,.08),rgba(242,140,91,.12));border-radius:14px;padding:12px}
 .mstat b{display:block;font-size:30px;line-height:1.1;background:linear-gradient(135deg,#e0475a,#f28c5b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mstat span{font-size:14px;color:var(--mute)}
@@ -248,7 +267,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 7</p>
+    <p class="status" id="updst">Versión 8</p>
   </div>
 </div></section>
 
@@ -264,6 +283,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="sub" id="pg-txt"></p><div class="fig" id="pg-kg"><svg role="img" aria-label="Peso máximo por sesión"></svg></div></div>
   <div class="panel"><h2>Hacia los 10 km</h2><p class="sub" id="km-txt"></p><div class="fig" id="pg-km"><svg role="img" aria-label="Kilómetros por salida"></svg></div></div>
 </div></section>
+<section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap"><div class="panel"><h2>Medallas</h2><p class="sub" id="med-txt"></p><div class="medals" id="medals"></div></div></div></section>
 <section class="band" data-tab="figuras" style="padding-top:0"><div class="wrap"><div class="panel">
   <h2>Mis figuras de pole y telas</h2>
   <p class="sub">Apunta las figuras que quieres aprender y marca cómo vas con cada una.</p>
@@ -401,7 +421,7 @@ const color=t=>`var(${TYPES[t]?.[1]||"--rest"})`;
 function publicView(){
   if(SHARE=="todo")return S;
   const sessions=SHARE=="figuras"?[]:S.sessions.map(x=>({...x,note:""}));
-  return{sessions,routines:SHARE=="figuras"?[]:S.routines,figs:S.figs,energy:{},notes:{},period:{},cycleOn:false,seeded:9,updated:S.updated};
+  return{sessions,routines:SHARE=="figuras"?[]:S.routines,figs:S.figs,medals:S.medals||{},energy:{},notes:{},period:{},cycleOn:false,seeded:9,updated:S.updated};
 }
 function save(){if(RO)return;
   S.updated=Date.now();
@@ -416,12 +436,43 @@ function save(){if(RO)return;
 let tab="semana";
 function applyTab(){document.querySelectorAll("[data-tab]").forEach(el=>{el.classList.toggle("mhide",!el.dataset.tab.split(" ").includes(tab))});
   document.querySelectorAll("#tabbar button").forEach(b=>{b.classList.toggle("on",b.dataset.t==tab);b.setAttribute("aria-current",b.dataset.t==tab?"page":"false")})}
+const STAR='<path d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/>';
+const MEDALS=[["primer","Primer paso","Tu primer entreno hecho","star"],["s10","10 entrenos","Diez sesiones hechas","star"],["s25","25 entrenos","Veinticinco sesiones hechas","star"],["s50","50 entrenos","Cincuenta sesiones hechas","star"],["s100","100 entrenos","Cien sesiones hechas","star"],
+ ["k5","5 km","Una salida de 5 km","run"],["k6","6 km","Una salida de 6 km","run"],["k7","7 km","Una salida de 7 km","run"],["k8","8 km","Una salida de 8 km","run"],["k9","9 km","Una salida de 9 km","run"],["k10","¡10 km!","Tu gran objetivo conseguido","run"],
+ ["f1","Primera figura","Tu primera figura conseguida","pole"],["f5","5 figuras","Cinco figuras conseguidas","telas"],["f10","10 figuras","Diez figuras conseguidas","pole"],
+ ["rec","Récord de carga","Subiste el peso en un ejercicio","gym"],["arco","Semana arcoíris","Cuatro disciplinas en una semana","movi"],["aventura","Aventura","Probaste otro deporte","otro"]];
+const PHR=["¡Hecho! Bien por ti","¡Un entreno más!","Magia hecha ✨","¡Qué bien lo has hecho!","Cuerpo feliz, mente feliz","Paso a paso, con calma","¡Otro más en la semana!"];
+function earned(){const d=S.sessions.filter(s=>s.done&&s.type!="rest"),r=new Set(),n=d.length;
+ if(n)r.add("primer");[10,25,50,100].forEach(x=>n>=x&&r.add("s"+x));
+ const mk=Math.max(0,...d.filter(s=>s.type=="run").map(s=>+s.km||0));for(let k=5;k<=10;k++)if(mk>=k)r.add("k"+k);
+ const nf=(S.figs||[]).filter(f=>f.st=="ok").length;[1,5,10].forEach(x=>nf>=x&&r.add("f"+x));
+ const best={};d.filter(s=>s.type=="gym").sort((a,b)=>a.date.localeCompare(b.date)).forEach(s=>(s.ex||[]).forEach(e=>{const k=Math.max(0,...(e.sets||[]).map(x=>num(x.kg)));if(!k)return;if(best[e.n]&&k>best[e.n])r.add("rec");best[e.n]=Math.max(best[e.n]||0,k)}));
+ const wk={};d.forEach(s=>{const m=key(monday(parse(s.date)));(wk[m]=wk[m]||new Set()).add(s.type)});if(Object.values(wk).some(x=>x.size>=4))r.add("arco");
+ if(d.some(s=>s.type=="otro"))r.add("aventura");return r}
+function ensureMedals(){if(RO||S.medals)return;S.medals={};const t=key(new Date());earned().forEach(id=>S.medals[id]=t)}
+function checkMedals(){if(RO)return[];ensureMedals();const t=key(new Date()),nw=[...earned()].filter(id=>!S.medals[id]);nw.forEach(id=>S.medals[id]=t);return nw}
+function records(s){if(s.type!="gym")return[];const out=[];(s.ex||[]).forEach(e=>{const k=Math.max(0,...(e.sets||[]).map(x=>num(x.kg)));if(!k)return;
+ const prev=Math.max(0,...S.sessions.filter(o=>o!==s&&o.type=="gym"&&o.done&&o.date<=s.date).flatMap(o=>(o.ex||[]).filter(x=>x.n==e.n).flatMap(x=>(x.sets||[]).map(y=>num(y.kg)))));
+ if(prev&&k>prev)out.push(`Récord en ${e.n}: ${String(k).replace(".",",")} kg`)});return out}
+function medalBadge(m,on,sz=56){const t=m[3],inner=t=="star"?`<svg viewBox="-7 -7 14 14" width="${Math.round(sz*.46)}" height="${Math.round(sz*.46)}" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round" aria-hidden="true">${STAR}</svg>`:ico(t,Math.round(sz*.5));
+ return `<span class="mbadge${on?"":" off"}" style="--c:var(${t=="star"?"--pole":TYPES[t][1]});width:${sz}px;height:${sz}px">${inner}</span>`}
+function renderMedals(){if(!$("medals"))return;ensureMedals();const M=S.medals||{},n=MEDALS.filter(m=>M[m[0]]).length;
+ $("med-txt").textContent=`${n} de ${MEDALS.length} conseguidas. Sin prisa: cada una llega a su tiempo.`;
+ $("medals").innerHTML=MEDALS.map(m=>{const on=!!M[m[0]];return `<div class="medal${on?"":" off"}">${medalBadge(m,on,48)}<b>${esc(m[1])}</b><small>${on?"Conseguida el "+esc(fmt(parse(M[m[0]]))):esc(m[2])}</small></div>`}).join("")}
+function celebrate(msg,recs=[],nw=[]){if(RO)return;const o=document.createElement("div");o.className="cele";o.setAttribute("role","status");
+ const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,C=["#f5b942","#e0475a","#f28c5b","#ffd36e","#ec6a8f"];let sp="";
+ if(!rm)for(let i=0;i<28;i++){const a=Math.random()*Math.PI*2,d=80+Math.random()*130,sz=7+Math.random()*15;sp+=`<svg class="spk" style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--d:${(.15+Math.random()*.35).toFixed(2)}s;width:${sz.toFixed(0)}px;height:${sz.toFixed(0)}px" viewBox="-6 -6 12 12" fill="${C[i%5]}">${STAR}</svg>`}
+ const med=nw.map(id=>MEDALS.find(m=>m[0]==id)).filter(Boolean);
+ o.innerHTML=`<div class="cwrap"><div class="spks">${sp}</div></div><div class="ctxt">${msg?`<b>${esc(msg)}</b>`:""}${recs.map(r=>`<p>${esc(r)}</p>`).join("")}${med.map(m=>`<div class="cmed">${medalBadge(m,true,44)}<span><small>Nueva medalla</small>${esc(m[1])}</span></div>`).join("")}</div>`;
+ const w=document.querySelector(".brand svg").cloneNode(true);w.setAttribute("class","cwand");o.querySelector(".cwrap").prepend(w);
+ document.body.appendChild(o);let gone=0;const end=()=>{if(gone)return;gone=1;clearTimeout(t);o.classList.add("out");setTimeout(()=>o.remove(),400)};const t=setTimeout(end,med.length||recs.length?3400:2000);o.onclick=end;
+ try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}}
 function render(){
   $("legend").innerHTML=Object.entries(TYPES).map(([t,[n,c]])=>`<span class="lg" style="color:var(${c})">${ico(t,18)}<em>${n}</em></span>`).join("");
   $("v-week").classList.toggle("on",view=="week");$("v-month").classList.toggle("on",view=="month");
   $("board").hidden=view!="week";$("planrow").hidden=view!="week";$("weekinfo").hidden=view!="week";$("month").hidden=view!="month";$("msum").hidden=view!="month";
   if(tab=="semana"||tab=="mes")tab=view=="week"?"semana":"mes";applyTab();
-  view=="week"?renderWeek():renderMonth();renderRoutines();renderFigs();renderProg();
+  view=="week"?renderWeek():renderMonth();renderRoutines();renderFigs();renderProg();renderMedals();
 }
 function renderWeek(){
   $("wk").textContent=fmt(cur)+" – "+fmt(add(cur,6));
@@ -667,7 +718,7 @@ function renderFigs(){$("figs").innerHTML=FST.map(([st,lab],i)=>{const l=S.figs.
     <div class="fa">${i>0?`<button data-mv="-1">← ${["Quiero aprender","En proceso"][i-1]}</button>`:""}${i<2?`<button data-mv="1">${["","En proceso","¡Conseguida!"][i+1]} →</button>`:""}<button data-rm>Quitar</button></div></div>`).join("")||`<p class="empty">Nada aún.</p>`}</div>`}).join("")}
 $("fig-add").addEventListener("submit",e=>{e.preventDefault();const n=$("fig-n").value.trim();if(!n)return;S.figs.push({id:uid(),d:$("fig-d").value,n,st:"quiero",note:""});$("fig-n").value="";save();renderFigs()});
 $("figs").addEventListener("click",e=>{const c=e.target.closest("[data-f]");if(!c)return;const f=S.figs.find(x=>x.id==c.dataset.f);const mv=e.target.closest("[data-mv]");
-  if(mv){const i=FST.findIndex(x=>x[0]==f.st)+ +mv.dataset.mv;f.st=FST[i][0];f.when=f.st=="ok"?key(new Date()):"";save();renderFigs()}
+  if(mv){const i=FST.findIndex(x=>x[0]==f.st)+ +mv.dataset.mv;f.st=FST[i][0];f.when=f.st=="ok"?key(new Date()):"";const nw=checkMedals();save();renderFigs();renderMedals();if(f.st=="ok")celebrate("¡Figura conseguida! "+f.n,[],nw)}
   else if(e.target.closest("[data-rm]")){const b=e.target.closest("[data-rm]");if(b.dataset.c!="1"){b.dataset.c="1";b.textContent="¿Seguro?";return}S.figs=S.figs.filter(x=>x!=f);save();renderFigs()}});
 $("figs").addEventListener("change",e=>{const c=e.target.closest("[data-f]");if(c&&e.target.classList.contains("fnote")){S.figs.find(x=>x.id==c.dataset.f).note=e.target.value;save()}});
 // rutinas
@@ -692,8 +743,9 @@ $("ov").addEventListener("click",e=>{if(e.target.id=="ov")close()});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"){close();$("ov2").classList.remove("on");$("ov3").classList.remove("on")}});
 $("form").addEventListener("submit",e=>{
   e.preventDefault();const v=readForm();if(!v.date)return;
-  const s=S.sessions.find(x=>x.id==editing);if(s)Object.assign(s,v);else S.sessions.push({id:uid(),...v});
-  close();save();render();
+  let s=S.sessions.find(x=>x.id==editing);const was=!!s?.done;if(s)Object.assign(s,v);else{s={id:uid(),...v};S.sessions.push(s)}
+  const now=v.done&&!was&&v.type!="rest",recs=now?records(s):[],nw=checkMedals();
+  close();save();render();if(now||nw.length)celebrate(now?PHR[Math.floor(Math.random()*PHR.length)]:"",recs,nw);
 });
 $("f-dup").onclick=()=>{const v=readForm();v.done=false;v.date=key(add(parse(v.date),1));S.sessions.push({id:uid(),...v});save();render();openForm(S.sessions[S.sessions.length-1])};
 $("f-del").onclick=()=>{S.sessions=S.sessions.filter(x=>x.id!=editing);close();save();render()};
@@ -742,8 +794,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
 $("upd").onclick=async()=>{const st=$("updst");st.textContent="Buscando…";
   try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();const v=(t.match(/Versión (\d+)/)||[])[1];
-    if(v&&v!=="7"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
-    else st.textContent="Ya tienes la última versión (versión 7)."}
+    if(v&&v!=="8"){st.textContent="Hay una versión nueva. Actualizando…";if(swReg)await swReg.update().catch(()=>{});if(window.caches){for(const k of await caches.keys())await caches.delete(k)}setTimeout(()=>location.reload(),400)}
+    else st.textContent="Ya tienes la última versión (versión 8)."}
   catch(e){st.textContent="Sin conexión. Inténtalo cuando tengas internet."}};
 try{navigator.storage?.persist?.()}catch(e){}
 render();
