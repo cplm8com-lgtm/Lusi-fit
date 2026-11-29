@@ -267,13 +267,15 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .exb details{font-size:14px;margin-top:6px}.exb summary{cursor:pointer;color:var(--mute)}
 .addset{min-height:36px;margin-top:6px;font-size:14px}
 .restbtn{min-height:36px;margin-top:6px;font-size:14px}
+.exb details{margin-top:8px}.exb details summary{font-size:14px;color:var(--mute)}.exb details p{font-size:13px;line-height:1.45;color:var(--mute);margin:6px 0 0}.exb details p b{color:var(--ink);font-weight:500}
 .hoycard{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;box-shadow:0 8px 24px rgba(38,63,114,.06)}
 .hoyhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.hoyhead b{font-weight:400;font-size:18px}.hoyhead span{color:var(--mute);font-size:14px}
-.glasses{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:12px}
-.gl{aspect-ratio:.72;min-height:0;padding:0;border-radius:4px 4px 14px 14px;border:2px solid var(--pole);background:transparent}
-.gl.on{background:var(--pole)}
+.glasses{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;margin-top:12px}
+.gl{min-height:0;padding:2px 0;border:0;background:transparent;display:flex;justify-content:center}
+.gl svg{width:26px;height:34px;fill:none;stroke:var(--pole);stroke-width:1.6;transition:fill .2s}
+.gl.on svg{fill:var(--pole)}
 .sleepRow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}.sleepRow span{color:var(--mute);font-size:15px}
-.stepper{display:flex;align-items:center;gap:10px}.stepper button{width:38px;height:38px;border-radius:50%;padding:0;font-size:18px}.stepper output{min-width:52px;text-align:center;font-size:20px}
+#sleep-sel{width:auto;min-width:130px;min-height:40px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:16px;padding:0 10px;-webkit-appearance:auto}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chipH{min-height:36px;border-radius:999px;padding:0 14px;font-size:14px}
 .chipH.on{background:var(--telas);border-color:var(--telas);color:#263F72}
 .habs{display:flex;flex-direction:column;gap:8px;margin-top:10px}.hab{display:flex;gap:10px;align-items:center;min-height:36px;font-size:16px}.hab input{width:20px;height:20px}
@@ -399,7 +401,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 66</p>
+    <p class="status" id="updst">Versión 67</p>
   </div>
 </div></section>
 
@@ -1022,8 +1024,8 @@ function habitsOf(){S.habits=S.habits||{list:[],marks:{}};S.habits.water=S.habit
 function renderHoy(){const el=$("hoycard");if(!el)return;if(RO){el.hidden=true;return}const H=habitsOf(),t=key(new Date());
  const W=H.water[t]||0,SL=H.sleep[t],M=H.marks[t]||[];const others=H.list.filter(h=>h.id!="agua"&&h.id!="sueno");
  el.innerHTML=`<div class="hoyhead"><b>Hoy, cuidarte también cuenta</b><span>${W} de 8 vasos</span></div>
-  <div class="glasses" role="group" aria-label="Vasos de agua">${Array.from({length:8},(_,i)=>`<button type="button" class="gl${i<W?" on":""}" data-w="${i+1}" aria-label="Vaso ${i+1}"></button>`).join("")}</div>
-  <div class="sleepRow"><span>Horas de sueño</span><div class="stepper"><button type="button" data-sl="-0.5" aria-label="Menos horas">−</button><output>${SL!=null?String(SL).replace(".",","):"–"}</output><button type="button" data-sl="0.5" aria-label="Más horas">+</button></div></div>
+  <div class="glasses" role="group" aria-label="Vasos de agua">${Array.from({length:8},(_,i)=>`<button type="button" class="gl${i<W?" on":""}" data-w="${i+1}" aria-label="Vaso ${i+1}"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2C12 2 4 13 4 20a8 8 0 0 0 16 0C20 13 12 2 12 2Z"/></svg></button>`).join("")}</div>
+  <div class="sleepRow"><label for="sleep-sel">Horas de sueño</label><select id="sleep-sel">${["",...Array.from({length:25},(_,i)=>String(i/2))].map(v=>`<option value="${v}"${(v===""?SL==null:+v===SL)?" selected":""}>${v===""?"Elegir":String(+v).replace(".",",")+" h"}</option>`).join("")}</select></div>
   ${others.length?`<div class="chips">${others.map(h=>`<button type="button" class="chipH${M.includes(h.id)?" on":""}" data-hab="${esc(h.id)}">${esc(h.name)}</button>`).join("")}</div>`:""}`}
 function renderHabits(){const el=$("hab-res");if(!el)return;const H=habitsOf();const days=Object.keys(S.energy||{}).filter(k=>S.energy[k]!=null);
  const avg=a=>a.reduce((p,q)=>p+q,0)/a.length;const fmt1=v=>v.toFixed(1).replace(".",",");const lines=[];
@@ -1033,11 +1035,10 @@ function renderHabits(){const el=$("hab-res");if(!el)return;const H=habitsOf();c
  H.list.filter(h=>h.id!="agua"&&h.id!="sueno").forEach(h=>cmp(h.name,k=>(H.marks[k]||[]).includes(h.id),"los días que lo cumples"));
  $("hab-txt").textContent=lines.length?"":"Anota tu sueño, tu agua y tus hábitos unos días y, con tu energía, verás cómo influyen.";
  el.innerHTML=lines.map(x=>`<p class="sub">${esc(x)}</p>`).join("")}
+document.addEventListener("change",e=>{if(RO||!e.target||e.target.id!="sleep-sel")return;const t=key(new Date());const H=habitsOf(),v=e.target.value;if(v==="")delete H.sleep[t];else H.sleep[t]=+v;save();renderHoy();renderHabits()});
 document.addEventListener("click",e=>{if(RO)return;const t=key(new Date());const g=e.target.closest&&e.target.closest(".gl");
  if(g){const H=habitsOf(),n=+g.dataset.w,cur=H.water[t]||0;H.water[t]=cur==n?n-1:n;save();renderHoy();renderHabits();return}
- const st=e.target.closest&&e.target.closest("[data-sl]");
- if(st){const H=habitsOf(),cur=H.sleep[t]||0,nv=Math.max(0,Math.min(14,cur+(+st.dataset.sl)));H.sleep[t]=nv;save();renderHoy();renderHabits();return}
- const c=e.target.closest&&e.target.closest(".chipH[data-hab]");
+  const c=e.target.closest&&e.target.closest(".chipH[data-hab]");
  if(c){const H=habitsOf(),set=new Set(H.marks[t]||[]);set.has(c.dataset.hab)?set.delete(c.dataset.hab):set.add(c.dataset.hab);H.marks[t]=[...set];save();renderHoy();renderHabits()}});
 function renderBody(){const el=$("body-map");if(!el)return;const now=new Date(),last=[...Array(7)].map((_,i)=>key(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i)));
  const load={sup:0,core:0,pier:0};S.sessions.filter(x=>x.done&&x.type!="rest"&&last.includes(x.date)).forEach(x=>(x.focus||[]).forEach(z=>{if(z in load)load[z]++}));
@@ -1172,7 +1173,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="66";
+const APP_V="67";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
