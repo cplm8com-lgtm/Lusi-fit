@@ -268,7 +268,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .addset{min-height:36px;margin-top:6px;font-size:14px}
 .restbtn{min-height:36px;margin-top:6px;font-size:14px}
 .habs{display:flex;flex-direction:column;gap:8px;margin-top:10px}.hab{display:flex;gap:10px;align-items:center;min-height:36px;font-size:16px}.hab input{width:20px;height:20px}
-.bodymap{max-width:190px;margin:12px auto 0}.bodymap svg{width:100%;height:auto;display:block}
+.zonas{display:flex;flex-direction:column;gap:12px;margin-top:12px}.zrow{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:center}.zrow .bar{height:12px}.zrow b{font-weight:400}
 #body-list li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
 .warm{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:10px 0}.warm summary{cursor:pointer;font-size:15px}.warm[hidden]{display:none}
 .rr{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) 44px;gap:6px;margin:6px 0}.rr input{padding:0 8px}.rr button{padding:0}
@@ -389,7 +389,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 63</p>
+    <p class="status" id="updst">Versión 64</p>
   </div>
 </div></section>
 
@@ -412,7 +412,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 <section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap"><div class="panel"><h2>Mapa de tu año</h2><p class="sub" id="yr-txt"></p><div class="yrmap" id="yrmap"></div></div></div></section>
 <section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap grid2 eq">
   <div class="panel"><h2>Hábitos de hoy</h2><p class="sub">Marca lo que hayas hecho hoy.</p><div id="hab-list" class="habs"></div><p class="sub" id="hab-txt"></p><div id="hab-res"></div></div>
-  <div class="panel"><h2>Zonas de esta semana</h2><p class="sub">Cuanto más oscuro, más has trabajado esa zona en los últimos 7 días.</p><div id="body-map" class="bodymap"></div><ul class="mlist" id="body-list"></ul></div>
+  <div class="panel"><h2>Zonas de esta semana</h2><p class="sub">Sesiones de los últimos 7 días que trabajaron cada zona.</p><div id="body-map" class="zonas"></div><ul class="mlist" id="body-list"></ul></div>
 </div></section>
 <section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap"><div class="panel"><h2>Medallas</h2><p class="sub" id="med-txt"></p><div class="medals" id="medals"></div></div></div></section>
 <section class="band" data-tab="figuras" style="padding-top:0"><div class="wrap"><div class="panel">
@@ -1010,11 +1010,9 @@ function renderHabits(){const el=$("hab-list");if(!el||!S.habits)return;const t=
 document.addEventListener("change",e=>{const c=e.target;if(!c||!c.matches||!c.matches("[data-hab]")||RO)return;const t=key(new Date());S.habits.marks=S.habits.marks||{};const set=new Set(S.habits.marks[t]||[]);c.checked?set.add(c.dataset.hab):set.delete(c.dataset.hab);S.habits.marks[t]=[...set];save();renderHabits()});
 function renderBody(){const el=$("body-map");if(!el)return;const now=new Date(),last=[...Array(7)].map((_,i)=>key(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i)));
  const load={sup:0,core:0,pier:0};S.sessions.filter(x=>x.done&&x.type!="rest"&&last.includes(x.date)).forEach(x=>(x.focus||[]).forEach(z=>{if(z in load)load[z]++}));
- const mx=Math.max(1,...Object.values(load));const op=z=>(0.1+0.9*load[z]/mx).toFixed(2);
- el.innerHTML=`<svg viewBox="0 0 120 210" role="img" aria-label="Zonas trabajadas esta semana"><defs><clipPath id="bclip"><path d="${BODY_D}"/></clipPath></defs>`+
- `<circle cx="60" cy="20" r="12" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/><path d="${BODY_D}" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>`+
- `<g clip-path="url(#bclip)"><rect x="20" y="34" width="80" height="42" fill="var(--pole)" opacity="${op("sup")}"/><rect x="20" y="76" width="80" height="28" fill="var(--gym)" opacity="${op("core")}"/><rect x="20" y="104" width="80" height="110" fill="var(--telas)" opacity="${op("pier")}"/></g></svg>`;
- $("body-list").innerHTML=[["sup","Hombros y brazos"],["core","Abdomen"],["pier","Glúteos y piernas"]].map(([z,n])=>`<li><span>${n}</span><b>${load[z]} ${load[z]==1?"sesión":"sesiones"}</b></li>`).join("")}
+ const Z=[["sup","Hombros y brazos","--pole"],["core","Abdomen","--gym"],["pier","Glúteos y piernas","--telas"]];const mx=Math.max(1,...Object.values(load));
+ el.innerHTML=Z.map(([z,n,c])=>`<div class="zrow"><span>${n}</span><div class="bar"><i style="width:${Math.round(load[z]/mx*100)}%;background:var(${c})"></i></div><b>${load[z]}</b></div>`).join("");
+ $("body-list").innerHTML=""}
 function renderProg(){
   const gym=S.sessions.filter(s=>s.type=="gym"&&s.done).sort((a,b)=>a.date.localeCompare(b.date));
   const names=[...new Set(gym.flatMap(s=>(s.ex||[]).filter(e=>(e.sets||[]).some(x=>num(x.kg))).map(e=>e.n)))];
@@ -1143,7 +1141,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="63";
+const APP_V="64";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
