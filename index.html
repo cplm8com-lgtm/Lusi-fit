@@ -28,7 +28,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Josefin Sans",sans-serif;font-weight:400;letter-spacing:.02em;margin:0;line-height:1.1}
 h1{font-size:clamp(30px,4vw,44px);text-wrap:balance}h2{font-size:22px}
-.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}
+.band{padding:0 max(4vw,14px) clamp(20px,3vw,40px)}
 .wrap{max-width:1240px;margin:0 auto}
 header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 .sub{color:var(--mute);margin:6px 0 0}
@@ -209,7 +209,6 @@ body.ro .planrow{display:none}
  header .sub{display:none}header .nav{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 44px auto;gap:6px}header .wk{min-width:0;font-size:15px}
  #prev,#next{padding:0}
  .legend{font-size:13px;gap:4px 10px}
- [data-tab].band{padding-top:16px}
 }
 @media(max-width:600px){
  .strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px;position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0}
@@ -268,7 +267,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .addset{min-height:36px;margin-top:6px;font-size:14px}
 .restbtn{min-height:36px;margin-top:6px;font-size:14px}
 .exb details{margin-top:8px}.exb details summary{font-size:14px;color:var(--mute)}.exb details p{font-size:13px;line-height:1.45;color:var(--mute);margin:6px 0 0}.exb details p b{color:var(--ink);font-weight:500}
-.hoycard{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;box-shadow:0 8px 24px rgba(38,63,114,.06)}
+.hoycard{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;box-shadow:0 8px 24px rgba(38,63,114,.06)}
 .hoyhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.hoyhead b{font-weight:400;font-size:18px}.hoyhead span{color:var(--mute);font-size:14px}
 .glasses{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;margin-top:12px}
 .gl{min-height:0;padding:2px 0;border:0;background:transparent;display:flex;justify-content:center}
@@ -364,7 +363,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <button id="prev" aria-label="Anterior">‹</button><span class="wk" id="wk"></span><button id="next" aria-label="Siguiente">›</button><button id="hoy">Hoy</button>
   </div>
 </div></header>
-<main class="band" data-tab="semana mes" style="padding-top:0"><div class="wrap">
+<main class="band" data-tab="semana mes"><div class="wrap">
   <p class="robanner">Estás viendo el plan de entreno de Lusi. Solo ella puede editarlo.</p>
   <div class="cat" id="cat" data-mood="sleep"><div class="bub"><b id="ph"></b><span class="rt" id="rt"></span><div class="cbtns"><button class="pri rtb" id="rt-b">Lo he hecho</button><button class="catrest" id="str-b" type="button">Estiramientos (1 min)</button></div><p class="remind" id="remind" hidden></p></div></div>
 <div class="stretch" id="dayp" hidden role="dialog" aria-label="Sesiones del día"><div class="sbox"><b id="dp-t"></b><div id="dp-l" class="dplist"></div><div class="sacts"><button type="button" id="dp-x">Cerrar</button><button class="pri" type="button" id="dp-add">+ Añadir sesión</button></div></div></div>
@@ -401,33 +400,33 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 68</p>
+    <p class="status" id="updst">Versión 69</p>
   </div>
 </div></section>
 
-<section class="band" data-tab="rutinas" style="padding-top:0"><div class="wrap"><div class="panel">
+<section class="band" data-tab="rutinas"><div class="wrap"><div class="panel">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Mis rutinas</h2><button id="r-new">+ Nueva rutina</button></div>
   <p class="sub">Al crear una sesión de gimnasio o movilidad, elige la rutina y marca cada serie con el peso que uses.</p>
   <p class="sub" id="prog-txt" style="font-size:14px"></p>
   <ul class="rlist" id="rlist"></ul>
 </div></div></section>
 
-<section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap grid2 eq">
+<section class="band" data-tab="progreso"><div class="wrap grid2 eq">
   <div class="panel"><div class="ch"><h2>Progreso de cargas</h2><select id="pg-ex" aria-label="Ejercicio"></select></div>
     <p class="sub" id="pg-txt"></p><div class="fig" id="pg-kg"><svg role="img" aria-label="Peso máximo por sesión"></svg></div></div>
   <div class="panel"><h2>Hacia los 10 km</h2><p class="sub" id="km-txt"></p><div class="fig" id="pg-km"><svg role="img" aria-label="Kilómetros por salida"></svg></div></div>
 </div></section>
-<section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap grid2 eq">
+<section class="band" data-tab="progreso"><div class="wrap grid2 eq">
   <div class="panel"><h2>Tu reto</h2><p class="sub" id="reto-txt"></p><div id="reto-box"></div></div>
   <div class="panel"><h2>Sesiones por semana</h2><p class="sub" id="wk-txt"></p><div class="fig" id="pg-wk"><svg role="img" aria-label="Sesiones por semana"></svg></div></div>
 </div></section>
-<section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap"><div class="panel"><h2>Mapa de tu año</h2><p class="sub" id="yr-txt"></p><div class="yrmap" id="yrmap"></div></div></div></section>
-<section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap grid2 eq">
+<section class="band" data-tab="progreso"><div class="wrap"><div class="panel"><h2>Mapa de tu año</h2><p class="sub" id="yr-txt"></p><div class="yrmap" id="yrmap"></div></div></div></section>
+<section class="band" data-tab="progreso"><div class="wrap grid2 eq">
   <div class="panel"><h2>Hábitos y energía</h2><p class="sub">Lo que cuidas cada día y cómo te sientes.</p><p class="sub" id="hab-txt"></p><div id="hab-res"></div></div>
   <div class="panel"><h2>Zonas de esta semana</h2><p class="sub">Sesiones de los últimos 7 días que trabajaron cada zona.</p><div id="body-map" class="zonas"></div><ul class="mlist" id="body-list"></ul></div>
 </div></section>
-<section class="band" data-tab="progreso" style="padding-top:0"><div class="wrap"><div class="panel"><h2>Medallas</h2><p class="sub" id="med-txt"></p><div class="medals" id="medals"></div></div></div></section>
-<section class="band" data-tab="figuras" style="padding-top:0"><div class="wrap"><div class="panel">
+<section class="band" data-tab="progreso"><div class="wrap"><div class="panel"><h2>Medallas</h2><p class="sub" id="med-txt"></p><div class="medals" id="medals"></div></div></div></section>
+<section class="band" data-tab="figuras"><div class="wrap"><div class="panel">
   <h2>Mis figuras de pole y telas</h2>
   <p class="sub">Apunta las figuras que quieres aprender y marca cómo vas con cada una.</p>
   <form id="fig-add" class="figadd"><select id="fig-d" aria-label="Disciplina"><option value="pole">Pole</option><option value="telas">Telas</option></select><input id="fig-n" placeholder="Nombre de la figura" aria-label="Nombre de la figura"><button class="pri" type="submit">Añadir</button></form>
@@ -1173,7 +1172,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="68";
+const APP_V="69";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
