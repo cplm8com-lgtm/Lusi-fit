@@ -372,13 +372,13 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 <div class="sugg" id="sugg" hidden></div>
 <div class="stretch" id="surp-d" hidden role="dialog" aria-label="Sorpresa"><div class="sbox"><b id="sp-t"></b><p id="sp-d"></p><div class="sacts"><button type="button" id="sp-x">Cerrar</button><span style="display:flex;gap:8px"><button type="button" id="sp-o">Otra</button><button class="pri" type="button" id="sp-a">Añadir a hoy</button></span></div></div></div>
 <div class="planrow" id="planrow"><button class="pri" id="plan-open">Planificar mi semana</button><button id="surp">Sorpréndeme ✨</button></div>
-<section class="hoycard" id="hoycard" aria-label="Hoy"></section>
   <div class="legend" id="legend"></div>
   <div class="strip" id="strip" role="tablist" aria-label="Días de la semana"></div>
   <div class="board" id="board"></div>
   <div class="mgrid" id="month" hidden></div>
   <div class="panel msum" id="msum" hidden></div>
 </div></main>
+<section class="band" data-tab="semana" id="hoywrap"><div class="wrap"><section class="hoycard" id="hoycard" aria-label="Hoy"></section></div></section>
 <section class="band" data-tab="semana" id="weekinfo"><div class="wrap grid2">
   <div class="panel">
     <h2>Resumen de la semana</h2>
@@ -401,7 +401,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 67</p>
+    <p class="status" id="updst">Versión 68</p>
   </div>
 </div></section>
 
@@ -636,7 +636,7 @@ function celebrate(msg,recs=[],nw=[]){if(RO)return;const o=document.createElemen
 function render(){
   $("legend").innerHTML=Object.entries(TYPES).map(([t,[n,c]])=>`<span class="lg" style="color:var(${c})">${ico(t,18)}<em>${n}</em></span>`).join("");
   $("v-week").classList.toggle("on",view=="week");$("v-month").classList.toggle("on",view=="month");
-  $("board").hidden=view!="week";$("planrow").hidden=view!="week";$("hoycard").hidden=view!="week";$("weekinfo").hidden=view!="week";$("month").hidden=view!="month";$("msum").hidden=view!="month";
+  $("board").hidden=view!="week";$("planrow").hidden=view!="week";$("hoycard").hidden=view!="week";$("hoywrap").hidden=view!="week";$("weekinfo").hidden=view!="week";$("month").hidden=view!="month";$("msum").hidden=view!="month";
   if(tab=="semana"||tab=="mes")tab=view=="week"?"semana":"mes";applyTab();
   view=="week"?renderWeek():renderMonth();try{renderHoy()}catch(e){console.error(e)}renderRoutines();renderFigs();renderProg();renderMedals();renderCat();renderRemind();
 }
@@ -1173,7 +1173,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="67";
+const APP_V="68";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
