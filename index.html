@@ -166,6 +166,8 @@ ul.rlist li.rfold{padding:0 18px;border-top:1px solid var(--line)}
 .rcard .rex span{font-size:12px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--line)}
 .rcard button{margin-top:8px}
 .sugg{margin:0 0 12px}
+.sharemenu summary::-webkit-details-marker{display:none}
+.sharemenu .sharebtns button{width:100%;text-align:center}
 .sugg .sgi{margin-bottom:12px!important}
 .sugg .sgh{font-size:14px;opacity:.7;margin:0 0 8px}
 .sugg .sgi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -400,7 +402,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 71</p>
+    <p class="status" id="updst">Versión 72</p>
   </div>
 </div></section>
 
@@ -731,7 +733,7 @@ function renderMSum(first){
    ${byType.length?`<h3 style="font-size:17px">Por actividad</h3><div>${byType.map(([t,n])=>`<div class="row"><span style="display:flex;gap:6px;align-items:center"><span style="color:var(${TYPES[t][1]});display:flex">${ico(t,18)}</span>${TYPES[t][0]}</span><div class="bar"><i style="width:${n/Math.max(...byType.map(x=>x[1]))*100}%;background:var(${TYPES[t][1]})"></i></div><span class="n">${n}</span></div>`).join("")}</div>`:""}
    ${ups.length?`<h3 style="font-size:17px;margin-top:16px">Cargas que han subido</h3><ul class="mlist">${ups.map(([n,a,b])=>`<li><span>${esc(n)}</span><span>${String(a).replace(".",",")} → ${String(b).replace(".",",")} kg</span></li>`).join("")}</ul>`:""}
    ${figs.length?`<h3 style="font-size:17px;margin-top:16px">Figuras conseguidas</h3><ul class="mlist">${figs.map(f=>`<li><span>${esc(f.n)}</span><span>${TYPES[f.d][0]}</span></li>`).join("")}</ul>`:""}
-   <p class="mmsg">${esc(msg)}</p><div class="sharebtns" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="pri" type="button" data-share="mes" style="flex:1">Descargar mes</button><button type="button" data-share="semana" style="flex:1">Descargar semana</button><button type="button" data-share="mes" data-mode="foto" style="flex:1">Mes sobre foto</button><button type="button" data-share="semana" data-mode="foto" style="flex:1">Semana sobre foto</button><button type="button" data-share="mes" data-mode="numeros" style="flex:1">Mes solo números</button><button type="button" data-share="semana" data-mode="numeros" style="flex:1">Semana solo números</button></div></div>`;
+   <p class="mmsg">${esc(msg)}</p><details class="sharemenu" style="margin-top:12px"><summary class="pri" style="list-style:none;cursor:pointer;text-align:center;border-radius:12px;padding:12px 16px;display:block">Descargar imagen ▾</summary><div class="sharebtns" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><button class="pri" type="button" data-share="mes" style="flex:1">Descargar mes</button><button type="button" data-share="semana" style="flex:1">Descargar semana</button><button type="button" data-share="mes" data-mode="foto" style="flex:1">Mes sobre foto</button><button type="button" data-share="semana" data-mode="foto" style="flex:1">Semana sobre foto</button><button type="button" data-share="mes" data-mode="numeros" style="flex:1">Mes solo números</button><button type="button" data-share="semana" data-mode="numeros" style="flex:1">Semana solo números</button></div></details></div>`;
 }
 function renderMonth(){$("strip").hidden=true;
   const first=new Date(cur.getFullYear(),cur.getMonth(),1);
@@ -1175,7 +1177,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="71";
+const APP_V="72";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
