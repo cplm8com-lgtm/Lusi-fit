@@ -403,7 +403,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 78</p>
+    <p class="status" id="updst">Versión 79</p>
   </div>
 </div></section>
 
@@ -1141,7 +1141,7 @@ function renderSugg(){const el=$("sugg");if(!el)return;if(RO){el.hidden=true;ret
  const R=id=>S.routines.find(r=>r.id==id)||NEWR.find(r=>r.id==id);
  if(hard>=3)pick.push(["Llevas varias sesiones intensas. Hoy te vendría bien movilidad suave.",R("mv1")]);
  else if(!done.length&&ti>=2)pick.push(["Aún no has entrenado esta semana. Un entreno corto en casa cuenta.",R("gl1")]);
- const UP=/remo|press|jal[oó]n|dominad|flexion|fondos|curl de b[ií]ceps|b[ií]ceps|tr[ií]ceps|hombro|face pull|pecho|espalda|pull|push/;const upDone=all.some(s=>["pole","telas"].includes(s.type)||(s.focus||[]).includes("sup")||(s.ex||[]).some(e=>UP.test(String(e.n||"").toLowerCase())));
+ const UP=/remo|press|jal[oó]n|dominad|flexion|fondos|curl de b[ií]ceps|b[ií]ceps|tr[ií]ceps|hombro|face pull|pecho|espalda|pull|push/;const upDone=all.some(s=>["pole","telas"].includes(s.type)||/telas|tela|a[eé]re|silk|pole|suelo/i.test(String(s.title||"")+" "+String(s.plan||""))||(s.focus||[]).includes("sup")||(s.ex||[]).some(e=>UP.test(String(e.n||"").toLowerCase())));
  if(done.some(s=>s.type=="gym")&&!upDone)pick.push(["Tus sesiones de gimnasio de esta semana no incluyen tren superior.",R("ts1")]);
  if(ti>=0&&ti<=4&&!all.some(s=>s.rut=="of1"||s.rut=="of2"))pick.push(["Si hoy vas a estar muchas horas sentada, una pausa de cinco minutos ayuda.",R("of1")]);
  if(done.length>=3&&!done.some(s=>s.type=="movi"))pick.push(["Llevas varios entrenos esta semana y no has hecho movilidad. Hoy te vendría bien un rato suave.",R("mv1")]);
@@ -1228,7 +1228,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="78";
+const APP_V="79";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
