@@ -310,6 +310,11 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .views{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.views button{border:0;border-radius:0}.views button.on{background:var(--ink);color:var(--bg)}
 .mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:12px}
 .mh{font-size:13px;color:var(--mute);text-align:center}
+.cycard .sub{margin:4px 0 0}.cycard b{font-weight:400}.cycard .cyl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:10px;font-size:15px}.cycard .cyl span:nth-child(odd){color:var(--mute)}
+.cyrut{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.cylegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:10px 0 0}.cylegend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.mc.cy-reg{background:#263F72;color:#F8F7F4}.mc.cy-reg b{color:#F8F7F4}.mc.cy-pred{border:2px dashed #263F72}.mc.cy-fert{background:rgba(130,155,203,.38)}.mc.cy-ovu{background:#D7C6E8}
+.cycfg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.cycfg label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}.cycfg input{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:16px;width:100%}
 .mc{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:96px;padding:6px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;align-items:stretch;justify-content:flex-start}
 .mc.out{opacity:.45}.mc.today{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .mc b{font-size:13px;font-weight:600}
@@ -378,10 +383,10 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
   <div class="legend" id="legend"></div>
   <div class="strip" id="strip" role="tablist" aria-label="Días de la semana"></div>
   <div class="board" id="board"></div>
-  <div class="mgrid" id="month" hidden></div>
+  <div class="cylegend" id="cylegend" hidden></div><div class="mgrid" id="month" hidden></div>
   <div class="panel msum" id="msum" hidden></div>
 </div></main>
-<section class="band" data-tab="semana" id="hoywrap"><div class="wrap"><section class="hoycard" id="hoycard" aria-label="Hoy"></section></div></section>
+<section class="band" data-tab="semana" id="hoywrap"><div class="wrap"><section class="hoycard cycard" id="cycard" aria-label="Ciclo" hidden></section><section class="hoycard" id="hoycard" aria-label="Hoy"></section></div></section>
 <section class="band" data-tab="semana" id="weekinfo"><div class="wrap grid2">
   <div class="panel">
     <h2>Resumen de la semana</h2>
@@ -395,7 +400,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <h2>Notas de la semana</h2>
     <p class="sub">Cómo te has sentido, molestias, qué quieres ajustar.</p>
     <textarea id="wnote" aria-label="Notas de la semana"></textarea>
-    <label class="chk" style="margin-top:14px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="cyc" style="width:22px;height:22px"> Mostrar seguimiento del ciclo</label>
+    <label class="chk" style="margin-top:14px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="cyc" style="width:22px;height:22px"> Mostrar seguimiento del ciclo</label><div class="cycfg"><label>Duración del ciclo (días)<input id="cyc-len" type="number" min="20" max="45" inputmode="numeric" value="28"></label><label>Días de regla<input id="cyc-plen" type="number" min="1" max="10" inputmode="numeric" value="5"></label></div><p class="sub" style="font-size:14px">Las fechas de ovulación y ventana fértil son estimaciones, no certezas.</p>
     <div class="nav" style="margin-top:14px"><button id="copyprev">Copiar plan de la semana anterior</button><button id="clearwk">Vaciar semana</button></div>
     <p class="status" id="status"></p>
     <h3 style="margin-top:18px;font-size:17px">Copia de seguridad</h3>
@@ -404,7 +409,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 83</p>
+    <p class="status" id="updst">Versión 84</p>
   </div>
 </div></section>
 
@@ -412,7 +417,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Mis rutinas</h2><button id="r-new">+ Nueva rutina</button></div>
   <p class="sub">Al crear una sesión de gimnasio o movilidad, elige la rutina y marca cada serie con el peso que uses.</p>
   <p class="sub" id="prog-txt" style="font-size:14px"></p>
-  <ul class="rlist" id="rlist"></ul>
+  <p class="sub cyrut" id="cyc-rut" hidden></p><ul class="rlist" id="rlist"></ul>
 </div></div></section>
 
 <section class="band" data-tab="progreso"><div class="wrap grid2 eq">
@@ -687,7 +692,7 @@ function render(){
   $("v-week").classList.toggle("on",view=="week");$("v-month").classList.toggle("on",view=="month");
   $("board").hidden=view!="week";$("planrow").hidden=view!="week";$("hoycard").hidden=view!="week";$("hoywrap").hidden=view!="week";$("weekinfo").hidden=view!="week";$("month").hidden=view!="month";$("msum").hidden=view!="month";
   if(tab=="semana"||tab=="mes")tab=view=="week"?"semana":"mes";applyTab();
-  view=="week"?renderWeek():renderMonth();try{renderHoy()}catch(e){console.error(e)}renderRoutines();renderFigs();renderProg();renderMedals();renderCat();renderRemind();
+  view=="week"?renderWeek():renderMonth();try{renderHoy()}catch(e){console.error(e)}try{renderCycle()}catch(e){console.error(e)}renderRoutines();renderFigs();renderProg();renderMedals();renderCat();renderRemind();
 }
 function renderWeek(){
   $("wk").textContent=fmt(cur)+" – "+fmt(add(cur,6));
@@ -704,7 +709,7 @@ function renderWeek(){
   $("strip").hidden=false;
   [...$("board").children].forEach((d,i)=>d.classList.toggle("sel",i==selDay));
   summary();
-  $("wnote").value=S.notes[key(cur)]||"";$("cyc").checked=!!S.cycleOn;
+  $("wnote").value=S.notes[key(cur)]||"";$("cyc").checked=!!S.cycleOn;$("cyc-len").value=cycCfg().len;$("cyc-plen").value=cycCfg().plen;
 }
 let restEnd=0,restLeft=0,restPaused=false,restTimer=null;
 function restTick(){if(restPaused)return;restLeft=Math.max(0,Math.round((restEnd-Date.now())/1000));const m=Math.floor(restLeft/60),s=restLeft%60;$("rtimer-t").textContent=m+":"+String(s).padStart(2,"0");
@@ -784,12 +789,62 @@ function renderMSum(first){
    ${figs.length?`<h3 style="font-size:17px;margin-top:16px">Figuras conseguidas</h3><ul class="mlist">${figs.map(f=>`<li><span>${esc(f.n)}</span><span>${TYPES[f.d][0]}</span></li>`).join("")}</ul>`:""}
    <p class="mmsg">${esc(msg)}</p><details class="sharemenu" style="margin-top:12px"><summary class="pri" style="list-style:none;cursor:pointer;text-align:center;border-radius:12px;padding:12px 16px;display:block">Descargar imagen ▾</summary><div class="sharebtns" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><button class="pri" type="button" data-share="mes" style="flex:1">Descargar mes</button><button type="button" data-share="semana" style="flex:1">Descargar semana</button><button type="button" data-share="mes" data-mode="foto" style="flex:1">Mes sobre foto</button><button type="button" data-share="semana" data-mode="foto" style="flex:1">Semana sobre foto</button><button type="button" data-share="mes" data-mode="numeros" style="flex:1">Mes solo números</button><button type="button" data-share="semana" data-mode="numeros" style="flex:1">Semana solo números</button></div></details></div>`;
 }
+const CY_LBL={menst:"Menstruación",fol:"Fase folicular",fert:"Ventana fértil (estimada)",ovu:"Ovulación (estimada)",lut:"Fase lútea"};
+function cycCfg(){return Object.assign({len:28,plen:5,lut:14},S.cycCfg||{})}
+function addDays(k,n){const d=parse(k);d.setDate(d.getDate()+n);return key(d)}
+function cycleCalc(){
+  const cfg=cycCfg();const days=Object.keys(S.period||{}).filter(k=>S.period[k]).sort();
+  const starts=[];let prev=null;for(const k of days){const d=parse(k);if(!prev||Math.round((d-prev)/864e5)>1)starts.push(k);prev=d}
+  let len=cfg.len,avg=null;
+  if(starts.length>=2){const ds=[];for(let i=1;i<starts.length;i++){const n=Math.round((parse(starts[i])-parse(starts[i-1]))/864e5);if(n>=20&&n<=45)ds.push(n)}if(ds.length){avg=Math.round(ds.reduce((a,b)=>a+b,0)/ds.length*10)/10;len=Math.round(avg)}}
+  return{starts,last:starts.length?starts[starts.length-1]:null,len,avg,cfg,n:starts.length}
+}
+function cycleInfo(dk){
+  const c=cycleCalc();if(!c.last)return null;
+  const diff=Math.round((parse(dk)-parse(c.last))/864e5);if(diff<0)return null;
+  const cd=diff%c.len,ov=c.len-c.cfg.lut-1;
+  const fert=cd>=ov-5&&cd<=ov+1;
+  const phase=cd<c.cfg.plen?"menst":cd==ov?"ovu":fert?"fert":cd<ov?"fol":"lut";
+  const cycStart=addDays(c.last,diff-cd);
+  return{dk,diff,cd,cycleDay:cd+1,phase,fert,len:c.len,avg:c.avg,n:c.n,plen:c.cfg.plen,ovDate:addDays(cycStart,ov),cycStart};
+}
+function cyMark(dk){
+  if(!S.cycleOn)return"";
+  if(S.period[dk])return"cy-reg";
+  const ci=cycleInfo(dk);if(!ci)return"";
+  if(ci.cd<ci.plen&&ci.diff>=ci.len)return"cy-pred";
+  if(ci.phase=="ovu")return"cy-ovu";
+  if(ci.fert)return"cy-fert";
+  return"";
+}
+function renderCycle(){
+  const card=$("cycard"),rut=$("cyc-rut");const today=key(new Date());
+  const ci=S.cycleOn?cycleInfo(today):null;
+  if(card){card.hidden=!S.cycleOn||RO;
+    if(S.cycleOn&&!RO){
+      if(!ci){card.innerHTML='<div class="hoyhead"><b>Ciclo</b><span>sin datos</span></div><p class="sub">Marca los días de tu regla en Semana, en el día en que empiece. Con eso calculo tus fases. Mientras tanto no hago predicciones.</p>'}
+      else{
+        const next=ci.cd==0&&ci.diff>0?"Hoy podría comenzar tu menstruación.":(ci.len-ci.cd==1?"Tu regla está prevista para mañana.":"Faltan "+(ci.len-ci.cd)+" días para tu próxima regla (prevista).");
+        const hist=ci.n>=2?"Media de "+ci.avg+" días con tus "+ci.n+" registros.":"Sin historial suficiente: uso "+ci.len+" días.";
+        const fe=ci.fert?"Ventana fértil estimada.":"Fertilidad baja estimada.";
+        card.innerHTML='<div class="hoyhead"><b>'+esc(CY_LBL[ci.phase])+'</b><span>día '+ci.cycleDay+' de '+ci.len+'</span></div><p class="sub">'+esc(next)+'</p><div class="cyl"><span>Ovulación estimada</span><span>'+esc(fmt(parse(ci.ovDate)))+'</span><span>Estado de fertilidad</span><span>'+esc(fe)+'</span><span>Duración del ciclo</span><span>'+esc(hist)+'</span></div>';
+      }
+    }
+  }
+  if(rut){
+    if(!S.cycleOn||!ci){rut.hidden=true}else{
+      const T={menst:"Estás con la regla: si te cuesta, movilidad suave o un entreno ligero.",fol:"Fase folicular: buen momento para cargas altas y técnica nueva.",fert:"Ventana fértil estimada: entrena normal y cuida la hidratación.",ovu:"Ovulación estimada: suele notarse más energía, buen día para intensidad.",lut:"Fase lútea: si cuesta más, baja un poco la carga y descansa más."};
+      rut.hidden=false;rut.textContent=CY_LBL[ci.phase]+" (día "+ci.cycleDay+"). "+T[ci.phase]+" Es orientativo, tú decides.";
+    }
+  }
+  const lg=$("cylegend");if(lg){lg.hidden=!S.cycleOn||RO;lg.innerHTML='<span><i style="background:#263F72"></i>Regla registrada</span><span><i style="border:2px dashed #263F72;background:transparent"></i>Regla prevista</span><span><i style="background:rgba(130,155,203,.38)"></i>Ventana fértil (estimada)</span><span><i style="background:#D7C6E8"></i>Ovulación (estimada)</span>'}
+}
 function renderMonth(){$("strip").hidden=true;
   const first=new Date(cur.getFullYear(),cur.getMonth(),1);
   $("wk").textContent=first.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
   const start=monday(first);const today=key(new Date());let h=DAYS.map(d=>`<div class="mh">${d.slice(0,3)}</div>`).join("");
-  for(let i=0;i<42;i++){const d=add(start,i);if(i==35&&d.getMonth()!=first.getMonth())break;const k=key(d);
-    h+=`<div class="mc${d.getMonth()!=first.getMonth()?" out":""}${k==today?" today":""}" data-date="${k}" role="button" tabindex="0" aria-label="${esc(d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}))}"><b>${d.getDate()}</b>${on(k).map(s=>`<span class="mi" draggable="true" data-id="${esc(s.id)}" style="background:${color(s.type)};opacity:${s.done?1:.65}">${ico(s.type,13,"ic mic")}${s.done?"✓ ":""}${esc(s.title||TYPES[s.type]?.[0])}</span>`).join("")}${S.cycleOn&&S.period[k]?`<span class="pd" title="Regla"></span>`:""}</div>`}
+  for(let i=0;i<42;i++){const d=add(start,i);if(i==35&&d.getMonth()!=first.getMonth())break;const k=key(d);const cym=cyMark(k);
+    h+=`<div class="mc${d.getMonth()!=first.getMonth()?" out":""}${k==today?" today":""}${cym?" "+cym:""}" data-date="${k}" role="button" tabindex="0" aria-label="${esc(d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}))}"><b>${d.getDate()}</b>${on(k).map(s=>`<span class="mi" draggable="true" data-id="${esc(s.id)}" style="background:${color(s.type)};opacity:${s.done?1:.65}">${ico(s.type,13,"ic mic")}${s.done?"✓ ":""}${esc(s.title||TYPES[s.type]?.[0])}</span>`).join("")}${S.cycleOn&&S.period[k]?`<span class="pd" title="Regla"></span>`:""}</div>`}
   $("month").innerHTML=h;renderMSum(first);
 }
 function summary(){
@@ -1206,6 +1261,7 @@ for(const el of [$("board"),$("month")]){
   el.addEventListener("dragend",()=>{dragId=null;document.querySelectorAll(".drop").forEach(x=>x.classList.remove("drop"))});
 }
 $("cyc").addEventListener("change",()=>{S.cycleOn=$("cyc").checked;save();render()});
+["cyc-len","cyc-plen"].forEach(id=>$(id).addEventListener("change",()=>{const len=Math.min(45,Math.max(20,+$("cyc-len").value||28)),plen=Math.min(10,Math.max(1,+$("cyc-plen").value||5));S.cycCfg=Object.assign({},S.cycCfg,{len,plen,lut:14});$("cyc-len").value=len;$("cyc-plen").value=plen;save();render()}));
 $("tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;
   if(tab=="semana"&&view!="week")$("v-week").click();else if(tab=="mes"&&view!="month")$("v-month").click();else{render()}scrollTo(0,0);if(tab=="progreso")renderProg()});
 $("strip").addEventListener("click",e=>{const b=e.target.closest("[data-sd]");if(b){selDay=+b.dataset.sd;render()}});
@@ -1232,7 +1288,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="83";
+const APP_V="84";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
