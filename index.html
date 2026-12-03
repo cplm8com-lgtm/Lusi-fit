@@ -531,6 +531,19 @@ body.dark #tips li{border-left-color:#B9A6D6}
 body.dark .gl{background:transparent;border:0}
 body.dark #zones .bar i{background:#9DB3DB!important}
 body.dark #types .bar i{filter:brightness(1.05)}
+
+/* Iconos de disciplina (referencia de Lusi): sin círculos ni fondos */
+.dsic{display:block;object-fit:contain;flex:none}
+.dsic.d,.dsic.s{display:none}
+body.dark .dsic.l{display:none}
+body.dark .dsic.d{display:block}
+.strip button.sel .dsic.l,.strip button.sel .dsic.d,.strip button.sel .dsic.s{display:none}
+.strip button.sel .dsic.s{display:block}
+.strip .dots i,.strip .dots .dsi-w{background:none!important;border:0!important;border-radius:0!important;width:auto!important;height:auto!important;display:flex!important;align-items:center;justify-content:center;padding:0;margin:0}
+.strip .dots{gap:3px!important;justify-content:center;align-items:center}
+.legend .lg{display:inline-flex;align-items:center;gap:6px;line-height:1}
+.legend .lg em{font-style:normal}
+#sumtxt .stat b{font-size:clamp(22px,6vw,32px)}
 </style>
 </head>
 <body>
@@ -576,7 +589,7 @@ body.dark #types .bar i{filter:brightness(1.05)}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 89</p>
+    <p class="status" id="updst">Versión 90</p>
   </details>
   </div>
 </div></section>
@@ -652,6 +665,8 @@ body.dark #types .bar i{filter:brightness(1.05)}
 <script>
 {
 const TYPES={pole:["Pole","--pole"],telas:["Telas","--telas"],gym:["Gimnasio","--gym"],run:["Running","--run"],movi:["Movilidad","--movi"],otro:["Otros deportes","--otro"],rest:["Descanso activo","--rest"]};
+const DSI_OK={pole:1,telas:1,gym:1,run:1,movi:1,otro:1,rest:1};
+const dsi=(t,sz=18)=>{if(!DSI_OK[t])return ico(t,sz);const s=`width:${sz}px;height:${sz}px`;return `<img class="dsic l" src="img/ds-${t}-light.png" alt="" style="${s}"><img class="dsic d" src="img/ds-${t}-dark.png" alt="" style="${s}"><img class="dsic s" src="img/ds-${t}-sel.png" alt="" style="${s}">`};
 const ICONS={
  pole:'<path d="M12 2v20"/><circle cx="16.5" cy="5" r="1.6"/><path d="M12 8.5c2 0 3.8-.8 4.5-2M12 12.5c2.6 0 5 1.4 6 4M12 10.5l-4 3.2 2.2 4.3"/>',
  telas:'<path d="M4 3h16"/><path d="M9 3c0 5 3 7 3 11s-3 4-3 7"/><path d="M15 3c0 5-3 7-3 11s3 4 3 7"/>',
@@ -857,7 +872,7 @@ function celebrate(msg,recs=[],nw=[]){if(RO)return;const o=document.createElemen
  document.body.appendChild(o);let gone=0;const end=()=>{if(gone)return;gone=1;clearTimeout(t);o.classList.add("out");setTimeout(()=>o.remove(),400)};const t=setTimeout(end,med.length||recs.length?3400:2000);o.onclick=end;
  try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}}
 function render(){
-  $("legend").innerHTML=Object.entries(TYPES).map(([t,[n,c]])=>`<span class="lg" style="color:var(${c})">${ico(t,18)}<em>${n}</em></span>`).join("");
+  $("legend").innerHTML=Object.entries(TYPES).map(([t,[n,c]])=>`<span class="lg" style="color:var(${c})">${dsi(t,18)}<em>${n}</em></span>`).join("");
   $("v-week").classList.toggle("on",view=="week");$("v-month").classList.toggle("on",view=="month");
   $("board").hidden=view!="week";$("planrow").hidden=view!="week";$("hoycard").hidden=view!="week";$("hoywrap").hidden=view!="week";$("weekinfo").hidden=view!="week";$("month").hidden=view!="month";$("msum").hidden=view!="month";
   if(tab=="semana"||tab=="mes")tab=view=="week"?"semana":"mes";applyTab();
@@ -874,7 +889,7 @@ function renderWeek(){
       <div class="elab" style="display:flex;justify-content:space-between;align-items:center">Energía${e!=null?": "+ENERGY[e]:""}${S.cycleOn?`<button class="reg${S.period[k]?" on":""}" data-p="${k}" aria-pressed="${!!S.period[k]}">Regla</button>`:""}</div>
       <div class="energy">${ENERGY.map((x,j)=>`<button data-e="${k}:${j}" class="${e===j?"on":""}" aria-label="Energía ${x}" title="${x}">${j+1}</button>`).join("")}</div>
     </div>`}).join("");
-  $("strip").innerHTML=DAYS.map((dn,i)=>{const k=key(add(cur,i));return `<button role="tab" aria-selected="${i==selDay}" class="${i==selDay?"sel":""}${k==today?" td":""}" data-sd="${i}">${["L","M","X","J","V","S","D"][i]}<b>${parse(k).getDate()}</b><span class="dots">${[...new Set(on(k).map(s=>s.type))].slice(0,3).map(t=>`<i style="color:${color(t)}">${ico(t,14)}</i>`).join("")}</span></button>`}).join("");
+  $("strip").innerHTML=DAYS.map((dn,i)=>{const k=key(add(cur,i));return `<button role="tab" aria-selected="${i==selDay}" class="${i==selDay?"sel":""}${k==today?" td":""}" data-sd="${i}">${["L","M","X","J","V","S","D"][i]}<b>${parse(k).getDate()}</b><span class="dots">${[...new Set(on(k).map(s=>s.type))].slice(0,3).map(t=>`<i class="dsi-w">${dsi(t,14)}</i>`).join("")}</span></button>`}).join("");
   $("strip").hidden=false;
   [...$("board").children].forEach((d,i)=>d.classList.toggle("sel",i==selDay));
   summary();
@@ -1476,7 +1491,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="89";
+const APP_V="90";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
