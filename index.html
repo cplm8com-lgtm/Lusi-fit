@@ -378,6 +378,126 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 @media(max-width:400px){.f2{grid-template-columns:minmax(0,1fr)}}
 .set{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.set input{width:100%}
 .exh input,.rr input{width:100%}
+/* SEMANA v88: rediseño editorial (solo pestaña Semana) */
+#hello,.hello{margin:4px 0 22px}
+.hello b{font-size:clamp(28px,4vw,36px);font-weight:300;letter-spacing:.005em;line-height:1.1}
+.hello span{font-size:14px;letter-spacing:.02em;text-transform:capitalize;color:var(--mute);margin-top:6px}
+#weekinfo{padding-top:0}
+#weekinfo .grid2{gap:clamp(28px,4vw,48px)}
+#weekinfo .grid2>.panel{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 0;backdrop-filter:none}
+#weekinfo .grid2>.panel:first-child{background:transparent;border-top:0;padding-top:0}
+#weekinfo .panel h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 6px}
+#weekinfo .panel:first-child h2{color:var(--mute)}
+#sumtxt{font-size:15px;color:var(--mute);margin:0 0 18px}
+#sumtxt .big{font-size:clamp(52px,8vw,72px);line-height:.95;font-weight:300;color:var(--ink);-webkit-text-fill-color:var(--ink);background:none;-webkit-background-clip:border-box;background-clip:border-box;margin-right:6px}
+.wkprog{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin:0 0 20px;max-width:360px}
+.wkprog i{display:block;height:100%;background:var(--pole);transition:width .6s ease}
+#types .row,#zones .row{margin:0;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 3.2em;gap:12px;align-items:center}
+#types .row:last-child,#zones .row:last-child{border-bottom:0}
+#types .row>span:first-child,#zones .row>span:first-child{font-size:15px;color:var(--ink)}
+#types .row svg,#types .row>span:first-child>span{color:var(--pole)!important}
+#weekinfo .bar{height:3px;border-radius:2px;background:var(--line)}
+#weekinfo .bar i{transition:width .6s ease}
+#weekinfo .row .n{text-align:right;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+#weekinfo h3{font-size:13px!important;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:22px 0 6px!important}
+#tips{list-style:none;padding:0;margin:18px 0 0;font-size:14px;color:var(--mute)}
+#tips li{padding:8px 0 8px 14px;border-left:2px solid var(--telas)}
+
+/* Próximo entrenamiento */
+.nextc{background:#FFFFFF;border:0;border-left:3px solid var(--pole);border-radius:14px;padding:16px 18px;margin:0 0 26px;box-shadow:none;gap:4px 14px}
+.nextc .k{font-size:11px;letter-spacing:.16em;color:var(--mute)}
+.nextc h3{font-size:24px;font-weight:400}
+.nextc .tag{background:transparent;border:1px solid var(--telas);color:var(--ink);font-size:11px;padding:2px 9px}
+.nextc button{min-height:36px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600}
+
+/* Reto del día: bloque compacto, sin rectángulo azul gigante */
+.cat{background:transparent;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 0;margin:0 0 26px;gap:14px;align-items:center}
+.catl{width:auto}
+.catb{width:64px;min-height:0}
+.catb .fairy{width:60px}
+.catt{display:none}
+.bub{color:var(--ink);padding:0}
+.bub::before{content:"RETO DE HOY";display:block;font-size:11px;letter-spacing:.16em;color:var(--mute);margin-bottom:6px}
+.bub b{font-size:19px;line-height:1.4;font-weight:300;font-style:italic}
+.bub .rt{color:var(--mute);font-size:13px}
+.cat #rt-b.pri{background:var(--ink)!important;color:#F8F7F4!important;border-color:var(--ink)!important;min-height:36px;font-size:14px;border-radius:999px;padding:0 14px}
+.catrest{color:var(--mute)!important;border:0!important;text-decoration:underline;text-underline-offset:3px;padding:0;margin-top:8px;min-height:0;background:none}
+.cat .catrest{border:0!important;color:var(--mute)!important}
+.remind{color:var(--mute)}
+
+/* Planificación: días como calendario horizontal */
+.planrow{margin:0 0 6px}
+.planrow button{min-height:36px;font-size:14px;border-radius:999px}
+.strip{gap:6px;padding:8px 0 10px;background:transparent}
+.strip button{min-height:64px;border:0;background:transparent;border-radius:14px;color:var(--mute);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.strip button b{font-size:19px;font-weight:300;letter-spacing:0;font-family:"Josefin Sans",sans-serif;color:var(--ink)}
+.strip button.sel{background:var(--ink);color:#F8F7F4}
+.strip button.sel b{color:#F8F7F4;font-weight:400}
+.strip button.td:not(.sel){box-shadow:inset 0 0 0 1px var(--telas);border:0}
+.strip .dots i{background:var(--pole)}
+.board{margin-top:4px}
+.board .day{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 0;box-shadow:none}
+.board .day .mi,.board .sess{border-radius:10px}
+
+/* Hábitos: sin contenedor, tres indicadores */
+#hoycard{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 0;box-shadow:none;margin:0 0 26px}
+.hoyhead b{font-size:19px;font-weight:300;font-style:italic;color:var(--ink)}
+.hoyhead span{font-size:12px;letter-spacing:.08em;color:var(--mute)}
+.glasses{gap:6px;margin-top:14px}
+.gl svg{width:18px;height:24px;fill:none;stroke:var(--pole);stroke-width:1.6}
+.gl.on svg{fill:var(--pole)}
+.gl{transition:transform .15s ease}.gl:active{transform:scale(.9)}
+.sleepRow{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.sleepRow label{font-size:13px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.sleepRow select{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;min-height:36px;padding:0 4px;font-size:16px}
+.chips{gap:6px;margin-top:14px}
+.chipH{border:1px solid var(--line);background:transparent;min-height:34px;font-size:13px;color:var(--mute)}
+.chipH.on{background:var(--ink);border-color:var(--ink);color:#F8F7F4}
+
+/* Ciclo: compacto, lila como acento */
+.cycard{background:transparent;border:0;border-top:1px solid var(--line);border-left:0;border-radius:0;padding:22px 0 0;margin:0 0 26px;box-shadow:none}
+.cycard .hoyhead b{color:var(--ink);font-size:19px;font-weight:300;font-style:italic}
+.cycard .hoyhead span{font-size:12px;letter-spacing:.08em;color:var(--mute)}
+.cybar{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin:14px 0 4px}
+.cybar i{display:block;height:100%;background:var(--telas);transition:width .6s ease}
+.cycard .cyl{grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.cycard .cyl span:nth-child(even){color:var(--ink);font-variant-numeric:tabular-nums}
+.cycard .sub{font-size:14px}
+.cylegend{font-size:12px;gap:12px}
+
+/* Notas y bloques de información secundaria */
+#weekinfo .panel:last-child{border-top:1px solid var(--line)}
+
+/* Barra de navegación */
+.tabbar{background:rgba(248,247,244,.94);border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:none;backdrop-filter:blur(10px)}
+.tabbar button{color:var(--mute);font-size:11px;letter-spacing:.02em;min-height:58px}
+.tabbar button svg{stroke-width:1.6}
+.tabbar button.on{color:var(--ink);font-weight:600}
+.tabbar button.on svg{color:var(--pole)}
+
+/* Modo oscuro: sistema propio, azul noche y pizarra */
+body.dark{--bg:#161E33;--card:#1E2945;--ink:#F1F6F7;--mute:#A3AED0;--line:#2F3E63;--pole:#9DB3DB;--telas:#B9A6D6}
+body.dark .cat{border-top-color:var(--line)}
+body.dark .nextc{background:#1E2945;border-left-color:var(--pole)}
+body.dark .nextc .tag{color:#F1F6F7;border-color:#B9A6D6}
+body.dark .cat #rt-b.pri{background:#E9D9C7!important;color:#161E33!important;border-color:#E9D9C7!important}
+body.dark .strip button.sel{background:#E9D9C7;color:#161E33}
+body.dark .strip button.sel b{color:#161E33}
+body.dark .strip button.td:not(.sel){box-shadow:inset 0 0 0 1px #B9A6D6}
+body.dark .chipH.on{background:#B9A6D6;border-color:#B9A6D6;color:#161E33}
+body.dark .sleepRow select{background:transparent;color:#F1F6F7;border-bottom-color:var(--line)}
+body.dark #sumtxt .big{color:#F1F6F7!important;-webkit-text-fill-color:#F1F6F7!important}
+body.dark #weekinfo .panel h2,body.dark #weekinfo h3,body.dark .hoyhead span{color:#A3AED0}
+body.dark #weekinfo .row .n,body.dark #types .row>span:first-child,body.dark #zones .row>span:first-child{color:#F1F6F7}
+body.dark .cybar i{background:#B9A6D6}
+body.dark .tabbar{background:rgba(22,30,51,.96);border-top-color:#2F3E63}
+body.dark .tabbar button.on{color:#F1F6F7}
+body.dark #hoycard,body.dark .cycard,body.dark #weekinfo .grid2>.panel,body.dark .board .day{background:transparent}
+body.dark #weekinfo .grid2>.panel:first-child{background:transparent}
+body.dark .wkprog i,body.dark #weekinfo .bar i{background:#9DB3DB}
+body.dark .nextc button{background:#E9D9C7;color:#161E33;border-color:#E9D9C7}
+body.dark .tabbar button{background:transparent;border:0}
+body.dark .catrest{background:transparent;border:0}
 </style>
 </head>
 <body>
@@ -406,7 +526,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 <section class="band" data-tab="semana" id="hoywrap"><div class="wrap"><section class="hoycard cycard" id="cycard" aria-label="Ciclo" hidden></section><section class="hoycard" id="hoycard" aria-label="Hoy"></section></div></section>
 <section class="band" data-tab="semana" id="weekinfo"><div class="wrap grid2">
   <div class="panel">
-    <h2>Resumen de la semana</h2>
+    <h2>Tu semana</h2>
     <p class="sub" id="sumtxt"></p>
     <div id="types"></div>
     <h3 style="margin-top:22px;font-size:17px">Carga por zona</h3>
@@ -426,7 +546,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 87</p>
+    <p class="status" id="updst">Versión 88</p>
   </div>
 </div></section>
 
@@ -861,7 +981,7 @@ function renderCycle(){
         const next=ci.cd==0&&ci.diff>0?"Hoy podría comenzar tu menstruación.":(ci.len-ci.cd==1?"Tu regla está prevista para mañana.":"Faltan "+(ci.len-ci.cd)+" días para tu próxima regla (prevista).");
         const hist=ci.n>=2?"Media de "+ci.avg+" días con tus "+ci.n+" registros.":"Sin historial suficiente: uso "+ci.len+" días.";
         const fe=ci.fert?"Ventana fértil estimada.":"Fertilidad baja estimada.";
-        card.innerHTML='<div class="hoyhead"><b>'+esc(CY_LBL[ci.phase])+'</b><span>día '+ci.cycleDay+' de '+ci.len+'</span></div><p class="sub">'+esc(next)+'</p><div class="cyl"><span>Ovulación estimada</span><span>'+esc(fmt(parse(ci.ovDate)))+'</span><span>Estado de fertilidad</span><span>'+esc(fe)+'</span><span>Duración del ciclo</span><span>'+esc(hist)+'</span></div>';
+        card.innerHTML='<div class="hoyhead"><b>'+esc(CY_LBL[ci.phase])+'</b><span>día '+ci.cycleDay+' de '+ci.len+'</span></div><div class="cybar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(ci.cd/ci.len*100))+'%"></i></div><p class="sub">'+esc(next)+'</p><div class="cyl"><span>Ovulación estimada</span><span>'+esc(fmt(parse(ci.ovDate)))+'</span><span>Estado de fertilidad</span><span>'+esc(fe)+'</span><span>Duración del ciclo</span><span>'+esc(hist)+'</span></div>';
       }
     }
   }
@@ -886,6 +1006,7 @@ function summary(){
   const all=ws.filter(s=>s.type!="rest");const done=all.filter(s=>s.done);
   const mins=done.reduce((a,s)=>a+(+s.dur||0),0);const kms=Math.round(done.reduce((a,s)=>a+(+s.km||0),0)*10)/10;
   $("sumtxt").innerHTML=`<span class="big">${done.length}</span> de ${all.length} sesiones planificadas${kms?` · ${kms} km corridos`:""}`;
+  {const pc=all.length?Math.round(done.length/all.length*100):0;let w=$("sumtxt").nextElementSibling;if(!w||!w.classList.contains("wkprog")){w=document.createElement("div");w.className="wkprog";$("sumtxt").after(w)}w.innerHTML=`<i style="width:${pc}%"></i>`;w.title=pc+"% de las sesiones hechas"}
   $("types").innerHTML=Object.entries(TYPES).filter(([t])=>t!="rest").map(([t,[n,c]])=>{const p=all.filter(s=>s.type==t).length,d=done.filter(s=>s.type==t).length;
     return `<div class="row"><span style="display:flex;gap:6px;align-items:center"><span style="color:var(${c});display:flex">${ico(t,18)}</span>${n}</span><div class="bar"><i style="width:${p?d/p*100:0}%;background:var(${c})"></i></div><span class="n">${d}/${p}</span></div>`}).join("");
   const load={};for(const z in ZONES)load[z]=0;
@@ -1324,7 +1445,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="87";
+const APP_V="88";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
