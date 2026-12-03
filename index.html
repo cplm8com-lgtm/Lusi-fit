@@ -403,7 +403,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 80</p>
+    <p class="status" id="updst">Versión 81</p>
   </div>
 </div></section>
 
@@ -713,8 +713,9 @@ function restClose(){clearInterval(restTimer);restTimer=null;$("rtimer").hidden=
 $("rtimer-p").onclick=()=>{if(restPaused){restEnd=Date.now()+restLeft*1000;restPaused=false;$("rtimer-p").textContent="Pausar";restTimer=setInterval(restTick,500)}else{restPaused=true;$("rtimer-p").textContent="Seguir";clearInterval(restTimer);restTimer=null;restLeft=Math.max(0,Math.round((restEnd-Date.now())/1000))}restTick()};
 $("rtimer-m").onclick=()=>{if(restPaused)restLeft+=30;else restEnd+=30000;restTick()};
 $("rtimer-x").onclick=restClose;
+function secOf(t){const m=String(t||"").match(/(\d+)\s*s\b/);return m?+m[1]:0}
 function parseRest(str){const m=String(str||"").match(/(\d+)(?:\D+(\d+))?\s*(min|s)/);if(!m)return 90;const n=+(m[2]||m[1]);return m[3]=="min"?n*60:n}
-document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest(".restbtn");if(r){const ex=r.closest(".exb");restStart(parseRest(ex?ex.dataset.rest:""))}});
+document.addEventListener("click",e=>{const st=e.target.closest&&e.target.closest(".sectimer");if(st){restStart(+st.dataset.sec||30);return}const r=e.target.closest&&e.target.closest(".restbtn");if(r){const ex=r.closest(".exb");restStart(parseRest(ex?ex.dataset.rest:""))}});
 
 const CANVAS_FALLBACK={"--pole":"#829BCB","--telas":"#D7C6E8","--gym":"#263F72","--run":"#829BCB","--movi":"#D7C6E8","--otro":"#7C8699","--rest":"#B9B1A6"};
 const RR=(c,a,b,w,h,r)=>{c.beginPath();c.moveTo(a+r,b);c.arcTo(a+w,b,a+w,b+h,r);c.arcTo(a+w,b+h,a,b+h,r);c.arcTo(a,b+h,a,b,r);c.arcTo(a,b,a+w,b,r);c.closePath()};
@@ -870,7 +871,7 @@ function exBlock(e={}){
     ${e.target?`<div class="tgt">Objetivo: ${sets.length} × ${esc(e.target)}${e.rest?" · descanso "+esc(e.rest):""}</div>`:""}
     ${L?`<div class="last">Última vez (${esc(fmt(parse(L.date)))}): ${L.sets.map(x=>esc((x.kg?x.kg+" kg":"")+(x.reps?" × "+x.reps:""))).join(", ")}</div>`:""}
     <div class="sets">${sets.map((x,i)=>setRow(x,i,lastKg)).join("")}</div>
-    <button type="button" class="addset">+ Serie</button> <button type="button" class="restbtn">Descanso</button>
+    <button type="button" class="addset">+ Serie</button> <button type="button" class="restbtn">Descanso</button>${secOf(e.target)?` <button type="button" class="sectimer" data-sec="${secOf(e.target)}">▶ Temporizador ${secOf(e.target)} s</button>`:""}
     <details class="swapx"><summary>Reemplazar</summary><div class="altl">${altsFor(e.n).map(a=>`<button type="button" class="altb" data-alt="${esc(a)}">${esc(a)}</button>`).join("")}</div></details>
     ${(e.tip||glossFor(e.n))?`<details><summary>Técnica</summary>${e.tip?`<p>${esc(e.tip)}</p>`:""}${glossFor(e.n)?`<p><b>Qué es:</b> ${esc(glossFor(e.n))}</p>`:""}</details>`:""}
   </div>`}
@@ -1228,7 +1229,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="80";
+const APP_V="81";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
