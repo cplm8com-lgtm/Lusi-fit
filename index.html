@@ -498,6 +498,39 @@ body.dark .wkprog i,body.dark #weekinfo .bar i{background:#9DB3DB}
 body.dark .nextc button{background:#E9D9C7;color:#161E33;border-color:#E9D9C7}
 body.dark .tabbar button{background:transparent;border:0}
 body.dark .catrest{background:transparent;border:0}
+/* SEMANA v89 (V4): nueva composición */
+.weeksum{margin:0 0 26px}
+.weeksum h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 4px}
+#sumtxt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:8px 0 0}
+#sumtxt .stat{display:flex;flex-direction:column;gap:4px;padding:0 10px;border-left:1px solid var(--line)}
+#sumtxt .stat:first-child{padding-left:0;border-left:0}
+#sumtxt .stat b{font-size:clamp(30px,8vw,44px);font-weight:300;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+#sumtxt .stat b small{font-size:.45em;color:var(--mute);margin-left:2px}
+#sumtxt .stat em{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.wkprog{margin:16px 0 0;max-width:none}
+.actsec{border-top:1px solid var(--line);padding-top:22px}
+.actsec>h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 6px}
+.actsec h3{font-size:13px!important;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:26px 0 4px!important}
+.actsec #types .row,.actsec #zones .row{grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 3.2em}
+#tips{list-style:none;padding:0;margin:20px 0 0;font-size:14px;color:var(--mute)}
+#tips li{padding:8px 0 8px 14px;border-left:2px solid var(--telas)}
+.cybig{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.cybig b{font-size:clamp(44px,10vw,60px);font-weight:300;line-height:1;color:var(--telas);font-variant-numeric:tabular-nums}
+.cybig span{font-size:13px;color:var(--mute)}
+body.dark .cybig b{color:#B9A6D6}
+.sugg .sgi{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 0}
+details.cfgbox{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+details.cfgbox>summary{cursor:pointer;list-style:none;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+details.cfgbox>summary::-webkit-details-marker{display:none}
+details.cfgbox>summary::after{content:"+";font-size:20px;font-weight:300}
+details.cfgbox[open]>summary::after{content:"−"}
+body.dark details.cfgbox,body.dark .actsec{border-top-color:#2F3E63}
+body.dark #sumtxt .stat{border-left-color:#2F3E63}
+body.dark #tips li{border-left-color:#B9A6D6}
+#sumtxt .stat b{white-space:nowrap;font-size:clamp(26px,7.2vw,40px)}
+body.dark .gl{background:transparent;border:0}
+body.dark #zones .bar i{background:#9DB3DB}
+body.dark #types .bar i{filter:brightness(1.05)}
 </style>
 </head>
 <body>
@@ -511,7 +544,7 @@ body.dark .catrest{background:transparent;border:0}
 </div></header>
 <main class="band" data-tab="semana mes"><div class="wrap">
   <p class="robanner">Estás viendo el plan de entreno de Lusi. Solo ella puede editarlo.</p>
-  <div class="hello" id="hello"></div><section class="nextc" id="nextc" hidden aria-label="Próximo entrenamiento"></section><div class="cat" id="cat" data-mood="sleep"><div class="bub"><b id="ph"></b><span class="rt" id="rt"></span><div class="cbtns"><button class="pri rtb" id="rt-b">Lo he hecho</button><button class="catrest" id="str-b" type="button">Estiramientos (1 min)</button></div><p class="remind" id="remind" hidden></p></div></div>
+  <div class="hello" id="hello"></div><section class="weeksum" id="weeksum" aria-label="Tu semana"><h2>Tu semana</h2><p class="sub" id="sumtxt"></p></section><section class="nextc" id="nextc" hidden aria-label="Próximo entrenamiento"></section><div class="cat" id="cat" data-mood="sleep"><div class="bub"><b id="ph"></b><span class="rt" id="rt"></span><div class="cbtns"><button class="pri rtb" id="rt-b">Lo he hecho</button><button class="catrest" id="str-b" type="button">Estiramientos (1 min)</button></div><p class="remind" id="remind" hidden></p></div></div>
 <div class="stretch" id="dayp" hidden role="dialog" aria-label="Sesiones del día"><div class="sbox"><b id="dp-t"></b><div id="dp-l" class="dplist"></div><div class="sacts"><button type="button" id="dp-x">Cerrar</button><button class="pri" type="button" id="dp-add">+ Añadir sesión</button></div></div></div>
 <div class="stretch" id="stretch" hidden role="dialog" aria-label="Estiramientos guiados"><div class="sbox"><b id="s-t"></b><p id="s-d"></p><div class="sbar"><i id="s-bar"></i></div><div class="sacts"><button type="button" id="s-x">Cerrar</button><button class="pri" type="button" id="s-n">Siguiente</button></div></div></div>
 <div class="sugg" id="sugg" hidden></div>
@@ -524,19 +557,16 @@ body.dark .catrest{background:transparent;border:0}
   <div class="panel msum" id="msum" hidden></div>
 </div></main>
 <section class="band" data-tab="semana" id="hoywrap"><div class="wrap"><section class="hoycard cycard" id="cycard" aria-label="Ciclo" hidden></section><section class="hoycard" id="hoycard" aria-label="Hoy"></section></div></section>
+<section class="band" data-tab="semana" id="actband"><div class="wrap"><section class="actsec" aria-label="Actividad"><h2>Actividad de la semana</h2><div id="types"></div><h3>Carga por zona</h3><div id="zones"></div><ul class="tips" id="tips"></ul></section></div></section>
 <section class="band" data-tab="semana" id="weekinfo"><div class="wrap grid2">
   <div class="panel">
-    <h2>Tu semana</h2>
-    <p class="sub" id="sumtxt"></p>
-    <div id="types"></div>
-    <h3 style="margin-top:22px;font-size:17px">Carga por zona</h3>
-    <div id="zones"></div>
-    <ul class="tips" id="tips"></ul>
+    <h2>Notas y ajustes</h2>
   </div>
   <div class="panel">
     <h2>Notas de la semana</h2>
     <p class="sub">Cómo te has sentido, molestias, qué quieres ajustar.</p>
     <textarea id="wnote" aria-label="Notas de la semana"></textarea>
+    <details class="cfgbox"><summary>Ajustes, ciclo y copia de seguridad</summary>
     <label class="chk" style="margin-top:14px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="cyc" style="width:22px;height:22px"> Mostrar seguimiento del ciclo</label><div class="cycfg"><label>Duración del ciclo (días)<input id="cyc-len" type="number" min="20" max="45" inputmode="numeric" value="28"></label><label>Días de regla<input id="cyc-plen" type="number" min="1" max="10" inputmode="numeric" value="5"></label></div><p class="sub" style="font-size:14px">Las fechas de ovulación y ventana fértil son estimaciones, no certezas.</p>
     <div class="nav" style="margin-top:14px"><button id="copyprev">Copiar plan de la semana anterior</button><button id="clearwk">Vaciar semana</button></div>
     <p class="status" id="status"></p>
@@ -546,7 +576,8 @@ body.dark .catrest{background:transparent;border:0}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 88</p>
+    <p class="status" id="updst">Versión 89</p>
+  </details>
   </div>
 </div></section>
 
@@ -981,7 +1012,7 @@ function renderCycle(){
         const next=ci.cd==0&&ci.diff>0?"Hoy podría comenzar tu menstruación.":(ci.len-ci.cd==1?"Tu regla está prevista para mañana.":"Faltan "+(ci.len-ci.cd)+" días para tu próxima regla (prevista).");
         const hist=ci.n>=2?"Media de "+ci.avg+" días con tus "+ci.n+" registros.":"Sin historial suficiente: uso "+ci.len+" días.";
         const fe=ci.fert?"Ventana fértil estimada.":"Fertilidad baja estimada.";
-        card.innerHTML='<div class="hoyhead"><b>'+esc(CY_LBL[ci.phase])+'</b><span>día '+ci.cycleDay+' de '+ci.len+'</span></div><div class="cybar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(ci.cd/ci.len*100))+'%"></i></div><p class="sub">'+esc(next)+'</p><div class="cyl"><span>Ovulación estimada</span><span>'+esc(fmt(parse(ci.ovDate)))+'</span><span>Estado de fertilidad</span><span>'+esc(fe)+'</span><span>Duración del ciclo</span><span>'+esc(hist)+'</span></div>';
+        card.innerHTML='<div class="hoyhead"><b>'+esc(CY_LBL[ci.phase])+'</b><span>día '+ci.cycleDay+' de '+ci.len+'</span></div><div class="cybig"><b>'+Math.max(0,ci.len-ci.cd)+'</b><span>días para la regla (prevista)</span></div><div class="cybar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(ci.cd/ci.len*100))+'%"></i></div><p class="sub">'+esc(next)+'</p><div class="cyl"><span>Ovulación estimada</span><span>'+esc(fmt(parse(ci.ovDate)))+'</span><span>Estado de fertilidad</span><span>'+esc(fe)+'</span><span>Duración del ciclo</span><span>'+esc(hist)+'</span></div>';
       }
     }
   }
@@ -1005,7 +1036,7 @@ function summary(){
   const ks=DAYS.map((_,i)=>key(add(cur,i)));const ws=S.sessions.filter(s=>ks.includes(s.date));
   const all=ws.filter(s=>s.type!="rest");const done=all.filter(s=>s.done);
   const mins=done.reduce((a,s)=>a+(+s.dur||0),0);const kms=Math.round(done.reduce((a,s)=>a+(+s.km||0),0)*10)/10;
-  $("sumtxt").innerHTML=`<span class="big">${done.length}</span> de ${all.length} sesiones planificadas${kms?` · ${kms} km corridos`:""}`;
+  const hm=mins?Math.floor(mins/60)+"h"+(mins%60?" "+String(mins%60).padStart(2,"0")+"m":""):"—";const pcs=all.length?Math.round(done.length/all.length*100)+"%":"—";$("sumtxt").innerHTML=`<span class="stat"><b>${done.length}<small>/${all.length}</small></b><em>sesiones</em></span><span class="stat"><b>${kms||0}</b><em>km</em></span><span class="stat"><b>${hm}</b><em>tiempo</em></span><span class="stat"><b>${pcs}</b><em>cumplido</em></span>`;
   {const pc=all.length?Math.round(done.length/all.length*100):0;let w=$("sumtxt").nextElementSibling;if(!w||!w.classList.contains("wkprog")){w=document.createElement("div");w.className="wkprog";$("sumtxt").after(w)}w.innerHTML=`<i style="width:${pc}%"></i>`;w.title=pc+"% de las sesiones hechas"}
   $("types").innerHTML=Object.entries(TYPES).filter(([t])=>t!="rest").map(([t,[n,c]])=>{const p=all.filter(s=>s.type==t).length,d=done.filter(s=>s.type==t).length;
     return `<div class="row"><span style="display:flex;gap:6px;align-items:center"><span style="color:var(${c});display:flex">${ico(t,18)}</span>${n}</span><div class="bar"><i style="width:${p?d/p*100:0}%;background:var(${c})"></i></div><span class="n">${d}/${p}</span></div>`}).join("");
@@ -1445,7 +1476,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="88";
+const APP_V="89";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
