@@ -547,6 +547,32 @@ body.dark .dsic.d{display:block}
 /* Sin línea alrededor de la semana: ni el día de hoy ni la casilla de hoy en el selector */
 .board .day,.board .day.today,body.dark .board .day.today{border:0!important;box-shadow:none!important;outline:0!important}
 .strip button.td:not(.sel),body.dark .strip button.td:not(.sel){box-shadow:none!important;border:0!important;outline:0!important}
+
+/* Para ti esta semana, planificar y leyenda (V5) */
+.sugg{margin:0 0 22px}
+.sugg .sgh{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);opacity:1;font-weight:600;margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sugg .sgi{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0!important;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.sugg .sgi:last-child{border-bottom:0}
+.sugg .sgi p{margin:0;font-size:18px;line-height:1.5;color:var(--ink);max-width:30ch;flex:none;min-width:0}
+.sugg .sgi .catrest{display:inline-flex;align-items:center;gap:4px;min-height:0;padding:0;margin:0;font-size:14px;color:var(--mute)!important;border:0!important;background:none;text-decoration:underline;text-underline-offset:3px}
+.sugg .sgi .catrest::before{content:"+";font-size:16px;line-height:1;font-weight:300;color:var(--pole)}
+body.dark .sugg .sgi .catrest::before{color:#9DB3DB}
+body.dark .sugg .sgi .catrest{color:var(--mute)!important}
+
+/* Botones de planificación: mismo ancho y alto, principal y secundario */
+#planrow,.planrow{display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 20px}
+#planrow button,.planrow button{width:100%;min-height:56px;height:56px;padding:0 16px;border-radius:16px;font-size:17px;font-weight:600;letter-spacing:.01em;box-shadow:none}
+#planrow button.pri,.planrow button.pri{background:#263F72;color:#FFFFFF;border:1px solid #263F72}
+#planrow button#surp,.planrow button#surp{background:#FFFFFF;color:#263F72;border:1px solid #E9D9C7;font-weight:500}
+body.dark #planrow button.pri{background:#E9D9C7;color:#161E33;border-color:#E9D9C7}
+body.dark #planrow button#surp{background:#1E2945;color:#F1F6F7;border-color:#2F3E63}
+
+/* Leyenda: dos filas, 15 px, gris azulado, sin contenedores */
+.legend{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 8px;font-size:15px;line-height:1.2;color:#5C6B8A;margin:0 0 4px}
+.legend .lg{display:inline-flex;align-items:center;gap:5px;color:#5C6B8A;white-space:nowrap}
+.legend .lg .dsic{width:16px!important;height:16px!important}
+body.dark .legend,body.dark .legend .lg{color:#AEB8D0}
+body.dark .sugg .sgi{background:transparent!important}
 </style>
 </head>
 <body>
@@ -565,7 +591,7 @@ body.dark .dsic.d{display:block}
 <div class="stretch" id="stretch" hidden role="dialog" aria-label="Estiramientos guiados"><div class="sbox"><b id="s-t"></b><p id="s-d"></p><div class="sbar"><i id="s-bar"></i></div><div class="sacts"><button type="button" id="s-x">Cerrar</button><button class="pri" type="button" id="s-n">Siguiente</button></div></div></div>
 <div class="sugg" id="sugg" hidden></div>
 <div class="stretch" id="surp-d" hidden role="dialog" aria-label="Sorpresa"><div class="sbox"><b id="sp-t"></b><p id="sp-d"></p><div class="sacts"><button type="button" id="sp-x">Cerrar</button><span style="display:flex;gap:8px"><button type="button" id="sp-o">Otra</button><button class="pri" type="button" id="sp-a">Añadir a hoy</button></span></div></div></div>
-<div class="planrow" id="planrow"><button class="pri" id="plan-open">Planificar mi semana</button><button id="surp">Sorpréndeme ✨</button></div>
+<div class="planrow" id="planrow"><button class="pri" id="plan-open">Planificar mi semana</button><button id="surp" type="button">Sorpréndeme</button></div>
   <div class="legend" id="legend"></div>
   <div class="strip" id="strip" role="tablist" aria-label="Días de la semana"></div>
   <div class="board" id="board"></div>
@@ -592,7 +618,7 @@ body.dark .dsic.d{display:block}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 90</p>
+    <p class="status" id="updst">Versión 91</p>
   </details>
   </div>
 </div></section>
@@ -1494,7 +1520,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="90";
+const APP_V="91";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
