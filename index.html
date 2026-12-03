@@ -265,6 +265,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .set{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;margin-top:6px}
 .set .sl{display:flex!important;align-items:center;gap:6px;margin:0!important;color:var(--ink)!important;white-space:nowrap}.set .sl input{width:24px;min-height:24px}
 .set input{padding:0 8px}
+.swapx{margin-top:8px}.swapx summary{cursor:pointer;color:var(--mute);font-size:14px}.altl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.altb{min-height:36px;padding:0 12px;border-radius:999px;font-size:14px}
 .exb details{font-size:14px;margin-top:6px}.exb summary{cursor:pointer;color:var(--mute)}
 .addset{min-height:36px;margin-top:6px;font-size:14px}
 .restbtn{min-height:36px;margin-top:6px;font-size:14px}
@@ -402,7 +403,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 73</p>
+    <p class="status" id="updst">Versión 74</p>
   </div>
 </div></section>
 
@@ -857,6 +858,8 @@ const GLOSS=[
  [/zancada/i,"Dar un paso largo y bajar el cuerpo doblando las dos rodillas."],
  [/rodillas/i,"Subir las rodillas hacia el pecho."]
 ];
+const ALTS=[[/sentadilla|squat/i,["Prensa","Sentadilla goblet","Sentadilla en Smith"]],[/peso muerto|rumano/i,["Hip thrust","Puente de glúteo","Buenos días"]],[/zancada|búlgara|bulgara|step/i,["Prensa a una pierna","Step-up","Sentadilla goblet"]],[/press de banca|press.*pecho|pecho|flexion/i,["Flexiones inclinadas","Press de pecho en máquina","Press con mancuernas"]],[/remo|jal[oó]n|dominad/i,["Remo con banda","Jalón al pecho","Remo en polea"]],[/press militar|hombro|elevaci/i,["Elevaciones laterales","Press de hombro con banda","Face pull"]],[/curl femoral|isquio|nórdico|nordico/i,["Puente de glúteo","Nórdicos asistidos","Buenos días"]],[/hip thrust|glúteo|gluteo|puente|abducci/i,["Patada de glúteo en polea","Abducción en máquina","Puente unilateral"]],[/plancha|abdominal|core|crunch|dead bug|bird/i,["Dead bug","Bird dog","Plancha lateral"]],[/gemelo/i,["Gemelos sentada","Gemelos a una pierna"]]];
+function altsFor(n){const m=ALTS.find(([re])=>re.test(String(n||"")));return m?m[1]:["Bici estática 10 min","Caminata rápida","Circuito de cuerpo completo"]}
 function glossFor(n){const m=GLOSS.find(([re])=>re.test(String(n||"")));return m?m[1]:""}
 function exBlock(e={}){
   const sets=e.sets&&e.sets.length?e.sets:Array.from({length:+e.series||3},()=>({}));
@@ -868,6 +871,7 @@ function exBlock(e={}){
     ${L?`<div class="last">Última vez (${esc(fmt(parse(L.date)))}): ${L.sets.map(x=>esc((x.kg?x.kg+" kg":"")+(x.reps?" × "+x.reps:""))).join(", ")}</div>`:""}
     <div class="sets">${sets.map((x,i)=>setRow(x,i,lastKg)).join("")}</div>
     <button type="button" class="addset">+ Serie</button> <button type="button" class="restbtn">Descanso</button>
+    <details class="swapx"><summary>Reemplazar</summary><div class="altl">${altsFor(e.n).map(a=>`<button type="button" class="altb" data-alt="${esc(a)}">${esc(a)}</button>`).join("")}</div></details>
     ${(e.tip||glossFor(e.n))?`<details><summary>Técnica</summary>${e.tip?`<p>${esc(e.tip)}</p>`:""}${glossFor(e.n)?`<p><b>Qué es:</b> ${esc(glossFor(e.n))}</p>`:""}</details>`:""}
   </div>`}
 function setRow(x={},i=0,ph=""){return `<div class="set"><label class="sl"><input type="checkbox"${x.done?" checked":""}> Serie ${i+1}</label><input class="kg" inputmode="decimal" placeholder="${ph?esc(ph)+" kg":"kg"}" aria-label="Peso en kg serie ${i+1}" value="${esc(x.kg)}"><input class="rp" inputmode="numeric" placeholder="reps" aria-label="Repeticiones serie ${i+1}" value="${esc(x.reps)}"></div>`}
@@ -917,7 +921,7 @@ $("f-sport").addEventListener("change",()=>{const k=$("f-sport").value;if(!editi
 $("f-km").addEventListener("input",typeBoxes);
 $("f-rplan").addEventListener("change",()=>{const p=$("f-rplan").value;if(RUN[p]&&!$("f-title").value)$("f-title").value=RUN[p].title;if(p=="larga"&&!$("f-km").value)$("f-km").value=nextLong().km;if(p&&!editing)$("f-int").value=p=="suave"?1:2;runTip()});$("f-dur").addEventListener("input",typeBoxes);
 $("f-addex").onclick=()=>{$("f-ex").insertAdjacentHTML("beforeend",exBlock({}));$("f-ex").lastElementChild.querySelector("input").focus()};
-$("f-ex").addEventListener("click",e=>{if(e.target.closest(".rmex"))e.target.closest(".exb").remove();
+$("f-ex").addEventListener("click",e=>{const alt=e.target.closest(".altb");if(alt){const bb=alt.closest(".exb");bb.querySelector(".exn").value=alt.dataset.alt;bb.dataset.tip="";bb.querySelector(".swapx").open=false;return}if(e.target.closest(".rmex"))e.target.closest(".exb").remove();
   const a=e.target.closest(".addset");if(a){const box=a.previousElementSibling;box.insertAdjacentHTML("beforeend",setRow({},box.children.length))}});
 $("f-rut").addEventListener("change",()=>{const r=S.routines.find(x=>x.id==$("f-rut").value);if(!r)return;
   if(!$("f-title").value)$("f-title").value=r.name;
@@ -1223,7 +1227,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="73";
+const APP_V="74";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
