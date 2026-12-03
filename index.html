@@ -81,7 +81,10 @@ header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 .medal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.55)}
 .medal b{font-weight:400;font-size:14px;line-height:1.2}.medal small{font-size:12px;opacity:.7;line-height:1.3}.medal.off b{opacity:.55}
 .rtimer{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:8px;background:#263F72;color:#F8F7F4;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(38,63,114,.25)}
-.rtimer[hidden]{display:none}.rtimer .rt-l{font-size:13px;opacity:.85}
+.rtimer[hidden]{display:none}
+.minbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 10px;flex-wrap:wrap}.minbar button{min-height:40px;font-size:15px}.minhint{font-size:13px;color:var(--mute)}
+.resume{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:46;display:flex;align-items:center;gap:10px;background:#263F72;color:#F8F7F4;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(38,63,114,.25)}
+.resume[hidden]{display:none}.resume span{flex:1;font-size:15px}.resume button{min-height:38px;padding:0 14px;border-radius:12px;border:0;background:#F8F7F4;color:#263F72;font-weight:600}.rtimer .rt-l{font-size:13px;opacity:.85}
 .rtimer b{font-weight:400;font-size:24px;margin-right:auto;font-variant-numeric:tabular-nums}
 .rtimer button{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(248,247,244,.5);background:transparent;color:#F8F7F4;font-size:14px}
 .rtimer #rtimer-x{padding:0 10px}
@@ -409,7 +412,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 85</p>
+    <p class="status" id="updst">Versión 86</p>
   </div>
 </div></section>
 
@@ -442,6 +445,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
   <div class="figcols" id="figs"></div>
 </div></div></section>
 
+<div class="resume" id="resume" hidden><span>Entreno en pausa</span><button type="button" id="resume-b">Seguir entrenando</button></div>
 <div id="rtimer" class="rtimer" hidden role="timer" aria-live="off"><span class="rt-l">Descanso</span><b id="rtimer-t">1:30</b><button type="button" id="rtimer-p">Pausar</button><button type="button" id="rtimer-m">+30 s</button><button type="button" id="rtimer-x" aria-label="Cerrar temporizador">✕</button></div>
 <nav class="tabbar" id="tabbar" aria-label="Secciones"><button data-t="semana"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M10 15h4"/></svg><span>Semana</span></button><button data-t="mes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span>Mes</span></button><button data-t="progreso"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg><span>Progreso</span></button><button data-t="rutinas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span>Rutinas</span></button><button data-t="figuras"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7c2 2 6 2 8 0M9 21l3-5 3 5"/></svg><span>Figuras</span></button></nav>
 <div id="ov3" class="ovl" role="dialog" aria-modal="true" aria-labelledby="pt"><form class="dlg" id="pform">
@@ -463,7 +467,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
   <div class="acts"><button type="button" id="r-del">Borrar rutina</button><span style="display:flex;gap:8px"><button type="button" id="r-cancel">Cancelar</button><button class="pri" type="submit">Guardar</button></span></div>
 </form></div>
 
-<div id="ov" class="ovl" role="dialog" aria-modal="true" aria-labelledby="dt"><form class="dlg" id="form">
+<div id="ov" class="ovl" role="dialog" aria-modal="true" aria-labelledby="dt"><form class="dlg" id="form"><div class="minbar"><button type="button" id="f-min">← Volver a la app</button><span class="minhint">Tu entreno se queda guardado</span></div>
   <h2 id="dt">Sesión</h2>
   <label for="f-type">Actividad</label><select id="f-type"></select>
   <div id="f-otrobox"><label for="f-sport">Deporte</label><select id="f-sport"></select><input id="f-sport2" placeholder="¿Qué deporte?" aria-label="Otro deporte" style="margin-top:8px"></div>
@@ -962,9 +966,11 @@ function openForm(s,date){
   setFocus(s?s.focus||[]:DEF_Z[$("f-type").value]);typeBoxes();
   $("f-del").hidden=$("f-dup").hidden=!s;
   $("form").querySelectorAll("input,select,textarea").forEach(x=>x.disabled=RO);$("f-cancel").textContent=RO?"Cerrar":"Cancelar";
-  $("ov").classList.add("on");if(!RO)$("f-title").focus();
+  $("resume").hidden=true;$("ov").classList.add("on");if(!RO)$("f-title").focus();
 }
-function close(){$("ov").classList.remove("on");editing=null}
+function close(){$("ov").classList.remove("on");editing=null;$("resume").hidden=true}
+$("f-min").onclick=()=>{if(!editing&&!$("f-title").value.trim()){close();return}$("ov").classList.remove("on");$("resume").hidden=false};
+$("resume-b").onclick=()=>{$("ov").classList.add("on");$("resume").hidden=true;window.scrollTo(0,0)};
 function readForm(){const t=$("f-type").value;return{type:t,title:$("f-title").value.trim(),date:$("f-date").value,time:$("f-time").value,dur:+$("f-dur").value||0,intensity:+$("f-int").value,
   focus:[...$("f-focus").querySelectorAll("input:checked")].map(x=>x.value),km:t=="run"||t=="otro"?+$("f-km").value||0:0,plan:t=="run"?$("f-rplan").value:"",sport:t=="otro"?$("f-sport").value:"",sport2:t=="otro"&&$("f-sport").value=="otro"?$("f-sport2").value.trim():"",
   ex:t=="gym"||t=="movi"?readEx():[],rut:t=="gym"||t=="movi"?$("f-rut").value:"",
@@ -1288,7 +1294,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="85";
+const APP_V="86";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
