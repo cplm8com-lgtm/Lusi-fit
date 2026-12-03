@@ -148,6 +148,7 @@ ul.rlist li.rcard p{margin:6px 0 0;font-size:13px;line-height:1.35}
 ul.rlist li.rcard button{margin-top:8px}
 .rfold{grid-column:1/-1;border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 14px}
 ul.rlist li.rfold{padding:0 18px;border-top:1px solid var(--line)}
+.catimg{display:block;object-fit:contain}.catimg.d{display:none}body.dark .catimg.l{display:none}body.dark .catimg.d{display:block}
 .rfold summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:16px 0;font-size:18px}
 .rfold summary::-webkit-details-marker{display:none}
 .rfold summary i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
@@ -403,7 +404,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 82</p>
+    <p class="status" id="updst">Versión 83</p>
   </div>
 </div></section>
 
@@ -1151,11 +1152,13 @@ function renderSugg(){const el=$("sugg");if(!el)return;if(RO){el.hidden=true;ret
  el.innerHTML=list.length?`<p class="sgh">Para ti esta semana</p>`+list.map(([m,r])=>`<div class="sgi"><p>${esc(m)}</p><button class="catrest" type="button" data-sr="${esc(r.id)}">Añadir a hoy</button></div>`).join(""):"";
 }
 $("sugg").addEventListener("click",e=>{if(RO)return;const b=e.target.closest("[data-sr]");if(!b)return;const r=S.routines.find(x=>x.id==b.dataset.sr)||NEWR.find(x=>x.id==b.dataset.sr);if(!r)return;const k=key(new Date());const light=/^(mv|of)/.test(r.id);const ex=(r.ex||[]).map(e=>({n:e.n,target:e.reps,rest:e.rest,tip:e.tip,sets:Array.from({length:+e.series||3},()=>({done:false,kg:"",reps:""}))}));S.sessions.push({id:uid(),date:k,type:light?"movi":"gym",title:r.name,intensity:light?1:2,focus:PZ[light?"movi":"gym"]?.[0]||[],done:false,note:"",plan:"",rut:r.id,sport:"",sport2:"",ex,km:0,dur:0});save();cur=monday(new Date());selDay=(new Date().getDay()+6)%7;render();celebrate("Sesión añadida a hoy")});
+const CATIMG={"Glúteos":"gluteos","Piernas":"piernas","Tren superior":"tren","Core":"core","Movilidad y flexibilidad":"movilidad","Aéreo y telas":"aereo","Oficina y pausas":"oficina"};
+function catIcon(n,sz){const k=CATIMG[n];return k?`<img class="catimg l" src="img/cat-${k}-light.png" alt="" width="${sz}" height="${sz}"><img class="catimg d" src="img/cat-${k}-dark.png" alt="" width="${sz}" height="${sz}">`:rIco(n,sz)}
 function renderRoutines(){$("prog-txt").textContent=PROG;
  if(!S.routines.length){$("rlist").innerHTML=`<li class="empty">Aún no hay rutinas.</li>`;return}
  const B={};S.routines.forEach(r=>{const [n,c]=rGroup(r);(B[n]=B[n]||{c,list:[]}).list.push(r)});
  const order=[...RGRP.map(x=>x[0]),"Otras"].filter(n=>B[n]);
- $("rlist").innerHTML=order.map(n=>`<li class="rfold"><details><summary style="--c:${B[n].c}"><span class="gic">${rIco(n,22)}</span>${esc(n)} <small>${B[n].list.length}</small></summary><div class="rgrid">${B[n].list.map(r=>`<div class="rcard" style="--c:${B[n].c}"><div class="rch"><span class="gic sm">${rIco(n,16)}</span><b>${esc(r.name)}</b></div>${r.desc?`<p>${esc(r.desc)}</p>`:""}<div class="rex">${(r.ex||[]).slice(0,4).map(e=>`<span>${esc(e.n)}</span>`).join("")}${(r.ex||[]).length>4?`<span>+${r.ex.length-4}</span>`:""}</div><button data-r="${esc(r.id)}">Editar</button></div>`).join("")}</div></details></li>`).join("")}
+ $("rlist").innerHTML=order.map(n=>`<li class="rfold"><details><summary style="--c:${B[n].c}"><span class="gic">${catIcon(n,44)}</span>${esc(n)} <small>${B[n].list.length}</small></summary><div class="rgrid">${B[n].list.map(r=>`<div class="rcard" style="--c:${B[n].c}"><div class="rch"><span class="gic sm">${rIco(n,16)}</span><b>${esc(r.name)}</b></div>${r.desc?`<p>${esc(r.desc)}</p>`:""}<div class="rex">${(r.ex||[]).slice(0,4).map(e=>`<span>${esc(e.n)}</span>`).join("")}${(r.ex||[]).length>4?`<span>+${r.ex.length-4}</span>`:""}</div><button data-r="${esc(r.id)}">Editar</button></div>`).join("")}</div></details></li>`).join("")}
 function openRoutine(r){redit=r?r.id:null;$("rt").textContent=r?"Editar rutina":"Nueva rutina";$("r-name").value=r?.name||"";$("r-desc").value=r?.desc||"";
   $("r-ex").innerHTML=(r?.ex||[{}]).map(rRow).join("");$("r-del").hidden=!r;$("ov2").classList.add("on");$("r-name").focus()}
 $("r-new").onclick=()=>openRoutine(null);
@@ -1229,7 +1232,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="82";
+const APP_V="83";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
