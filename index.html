@@ -403,7 +403,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 79</p>
+    <p class="status" id="updst">Versión 80</p>
   </div>
 </div></section>
 
@@ -1087,7 +1087,7 @@ function renderHabits(){const el=$("hab-res");if(!el)return;const H=habitsOf();c
  cmp("Sueño",k=>(H.sleep[k]||0)>=7,"los días que duermes 7 h o más");
  cmp("Agua",k=>(H.water[k]||0)>=6,"los días que bebes 6 vasos o más");
  H.list.filter(h=>h.id!="agua"&&h.id!="sueno").forEach(h=>cmp(h.name,k=>(H.marks[k]||[]).includes(h.id),"los días que lo cumples"));
- $("hab-txt").textContent=lines.length?"":"Anota tu sueño, tu agua y tus hábitos unos días y, con tu energía, verás cómo influyen.";
+ const hd=days.filter(k=>H.sleep[k]!=null||H.water[k]!=null||(H.marks[k]||[]).length).length;$("hab-txt").textContent=lines.length?"":(days.length?"Llevas "+days.length+" días con energía y "+hd+" con sueño, agua o hábitos anotados. Hacen falta al menos 2 días con y 2 sin cada hábito para ver la comparación.":"Anota tu energía cada día en Semana, y tu sueño, tu agua y tus hábitos. Con unos días verás cómo influyen.");
  el.innerHTML=lines.map(x=>`<p class="sub">${esc(x)}</p>`).join("")}
 document.addEventListener("change",e=>{if(RO||!e.target||e.target.id!="sleep-sel")return;const t=key(new Date());const H=habitsOf(),v=e.target.value;if(v==="")delete H.sleep[t];else H.sleep[t]=+v;save();renderHoy();renderHabits()});
 document.addEventListener("click",e=>{if(RO)return;const t=key(new Date());const g=e.target.closest&&e.target.closest(".gl");
@@ -1228,7 +1228,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="79";
+const APP_V="80";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
