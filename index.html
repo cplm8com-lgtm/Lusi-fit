@@ -310,7 +310,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .views{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.views button{border:0;border-radius:0}.views button.on{background:var(--ink);color:var(--bg)}
 .mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:12px}
 .mh{font-size:13px;color:var(--mute);text-align:center}
-.cycard .sub{margin:4px 0 0}.cycard b{font-weight:400}.cycard .cyl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:10px;font-size:15px}.cycard .cyl span:nth-child(odd){color:var(--mute)}
+.cycard{margin:0 0 clamp(20px,3vw,40px)}.cycard .sub{margin:4px 0 0}.cycard b{font-weight:400}.cycard .cyl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:10px;font-size:15px}.cycard .cyl span:nth-child(odd){color:var(--mute)}
 .cyrut{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 .cylegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:10px 0 0}.cylegend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
 .mc.cy-reg{background:#263F72;color:#F8F7F4}.mc.cy-reg b{color:#F8F7F4}.mc.cy-pred{border:2px dashed #263F72}.mc.cy-fert{background:rgba(130,155,203,.38)}.mc.cy-ovu{background:#D7C6E8}
@@ -409,7 +409,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 84</p>
+    <p class="status" id="updst">Versión 85</p>
   </div>
 </div></section>
 
@@ -1288,7 +1288,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="84";
+const APP_V="85";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
