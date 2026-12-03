@@ -544,6 +544,9 @@ body.dark .dsic.d{display:block}
 .legend .lg{display:inline-flex;align-items:center;gap:6px;line-height:1}
 .legend .lg em{font-style:normal}
 #sumtxt .stat b{font-size:clamp(22px,6vw,32px)}
+/* Sin línea alrededor de la semana: ni el día de hoy ni la casilla de hoy en el selector */
+.board .day,.board .day.today,body.dark .board .day.today{border:0!important;box-shadow:none!important;outline:0!important}
+.strip button.td:not(.sel),body.dark .strip button.td:not(.sel){box-shadow:none!important;border:0!important;outline:0!important}
 </style>
 </head>
 <body>
