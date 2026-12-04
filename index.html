@@ -599,6 +599,40 @@ body.dark .sugg .sgn{color:#AEB8D0;border-color:#2F3E63}
 .chip .cic{width:24px!important;height:24px!important}
 .chip small{line-height:1.3;margin-top:1px}
 @media(max-width:600px){.chip{padding:8px 12px 8px 12px!important}}
+/* Semana V5: menos líneas, más composición */
+.cat,#hoycard,.cycard,.actsec,.sugg .sgi,.sugg .sgh,details.cfgbox,.sleepRow,.board .day,#weekinfo .grid2>.panel,#weekinfo .panel:last-child,.cycard .cyl,#types .row,#zones .row,#tips li,.hoyhead,.legend,.nextc,#weekinfo .grid2>.panel:first-child{border-top:0!important;border-bottom:0!important}
+.sugg .sgh{padding-bottom:0}
+.sugg .sgi{padding:12px 0}
+#types .row,#zones .row{padding:7px 0;border:0}
+#tips li{border-left:0;padding:6px 0}
+.actsec{padding-top:0}
+.board .day{padding-top:0}
+.cat{padding-top:0;margin-bottom:34px}
+#hoycard{padding-top:0;margin-bottom:34px}
+.cycard{padding:18px 18px 16px;margin-bottom:34px;border-radius:20px;background:rgba(215,198,232,.22)}
+body.dark .cycard{background:rgba(185,166,214,.12)}
+#weekinfo .grid2>.panel{padding:0;margin-bottom:0}
+#weekinfo .panel h2,.actsec>h2,#weekinfo h3{margin-top:0}
+#weekinfo h3{margin-top:26px!important}
+details.cfgbox{margin-top:26px;padding-top:0}
+.sleepRow{margin-top:14px;padding-top:0}
+/* Ciclo: el dato principal es los días que faltan, sin el mensaje repetido */
+.cycard>p.sub{display:none}
+.cybig{margin:10px 0 2px}
+.cycard .cyl{margin-top:14px;padding-top:0;gap:8px 16px}
+.cycard .cyl span:nth-child(odd){font-size:13px}
+/* Hidratación: barra segmentada en lugar de gotas */
+.glasses{gap:4px;margin-top:12px}
+.gl{height:10px;min-height:0;padding:0;border-radius:5px;background:var(--line);opacity:1}
+.gl svg{display:none}
+.gl.on{background:var(--pole)}
+body.dark .gl.on{background:#9DB3DB}
+/* Horas de sueño con el estilo de LusiFit */
+.sleepRow select{-webkit-appearance:none;appearance:none;background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:38px;padding:0 34px 0 12px;font-size:15px;color:var(--ink);background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+body.dark .sleepRow select{background-color:#1E2945;border-color:#2F3E63}
+/* Actividad: filas con espacio, sin líneas */
+#types .row,#zones .row{grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 3em;gap:12px}
+#types .bar,#zones .bar{height:4px}
 </style>
 </head>
 <body>
@@ -644,7 +678,7 @@ body.dark .sugg .sgn{color:#AEB8D0;border-color:#2F3E63}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 94</p>
+    <p class="status" id="updst">Versión 95</p>
   </details>
   </div>
 </div></section>
@@ -1546,7 +1580,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="94";
+const APP_V="95";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
