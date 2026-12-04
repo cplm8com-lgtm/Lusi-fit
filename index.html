@@ -263,7 +263,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .focus label{margin:0;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink);cursor:pointer}
 .focus input{width:auto;min-height:0}
 .chk{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important}.chk input{width:22px;min-height:22px}
-.exb{border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0}
+.exb{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 10px;margin:4px 0}
 .exh{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px}.exh button{padding:0}
 .tgt{font-size:14px;color:var(--mute);margin:6px 0 2px}.last{font-size:13px;color:var(--mute)}
 .set{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;margin-top:6px}
@@ -715,10 +715,10 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
 #msum .postal{overflow:visible!important;padding:0 6px!important}
 #msum h2{padding:0 0 0 2px!important;overflow:visible!important}
 .exh{display:flex;align-items:center;gap:10px}
-.exh .exi{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+.exh .exi{flex:none;width:64px;height:64px;display:flex;align-items:center;justify-content:center}
 .exh .exi:empty{display:none}
-.exim{width:52px;height:52px;object-fit:contain;display:block}
-.exh .exn{flex:1 1 auto;min-width:0}
+.exim{width:64px;height:64px;object-fit:contain;display:block}
+.exh .exn{flex:1 1 auto;min-width:0}.exh .exn[readonly]{border:0;background:transparent;box-shadow:none;padding:0 4px;font-size:17px;font-weight:600;color:var(--ink);min-height:0}.exh .rmex{flex:none;align-self:flex-start;width:32px;min-height:32px;height:32px;padding:0;border:0;background:transparent;font-size:22px;line-height:1;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -764,7 +764,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 105</p>
+    <p class="status" id="updst">Versión 106</p>
   </details>
   </div>
 </div></section>
@@ -1678,7 +1678,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="105";
+const APP_V="106";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
