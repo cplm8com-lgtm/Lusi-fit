@@ -589,6 +589,8 @@ body.dark .sugg .sgi{background:transparent!important}
 body.dark .sugg .sgi{background:transparent!important}
 body.dark .sugg .sgt .catrest::before,body.dark .sugg .sgt .catrest{color:#AEB8D0!important}
 body.dark .sugg .sgn{color:#AEB8D0;border-color:#2F3E63}
+.dsic{display:inline-block;vertical-align:middle;flex:none}
+.dsic.on{display:inline-block!important}
 </style>
 </head>
 <body>
@@ -634,7 +636,7 @@ body.dark .sugg .sgn{color:#AEB8D0;border-color:#2F3E63}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 92</p>
+    <p class="status" id="updst">Versión 93</p>
   </details>
   </div>
 </div></section>
@@ -711,7 +713,7 @@ body.dark .sugg .sgn{color:#AEB8D0;border-color:#2F3E63}
 {
 const TYPES={pole:["Pole","--pole"],telas:["Telas","--telas"],gym:["Gimnasio","--gym"],run:["Running","--run"],movi:["Movilidad","--movi"],otro:["Otros deportes","--otro"],rest:["Descanso activo","--rest"]};
 const DSI_OK={pole:1,telas:1,gym:1,run:1,movi:1,otro:1,rest:1};
-const dsi=(t,sz=18)=>{if(!DSI_OK[t])return ico(t,sz);const s=`width:${sz}px;height:${sz}px`;return `<img class="dsic l" src="img/ds-${t}-light.png" alt="" style="${s}"><img class="dsic d" src="img/ds-${t}-dark.png" alt="" style="${s}"><img class="dsic s" src="img/ds-${t}-sel.png" alt="" style="${s}">`};
+const dsi=(t,sz=18,only="")=>{if(!DSI_OK[t])return ico(t,sz);if(only==="s")return `<img class="dsic s on" src="img/ds-${t}-sel.png" alt="" style="width:${sz}px;height:${sz}px">`;const s=`width:${sz}px;height:${sz}px`;return `<img class="dsic l" src="img/ds-${t}-light.png" alt="" style="${s}"><img class="dsic d" src="img/ds-${t}-dark.png" alt="" style="${s}"><img class="dsic s" src="img/ds-${t}-sel.png" alt="" style="${s}">`};
 const ICONS={
  pole:'<path d="M12 2v20"/><circle cx="16.5" cy="5" r="1.6"/><path d="M12 8.5c2 0 3.8-.8 4.5-2M12 12.5c2.6 0 5 1.4 6 4M12 10.5l-4 3.2 2.2 4.3"/>',
  telas:'<path d="M4 3h16"/><path d="M9 3c0 5 3 7 3 11s-3 4-3 7"/><path d="M15 3c0 5-3 7-3 11s3 4 3 7"/>',
@@ -731,7 +733,7 @@ const RICON={
  "Oficina y pausas":'<path d="M8 4v9h8v7"/><path d="M8 13l-2 8"/>',
  "Otras":'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
 const rIco=(n,sz=20)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RICON[n]||RICON.Otras}</svg>`;
-const ico=(t,sz=18,cls="ic")=>`<svg class="${cls}" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]||ICONS.rest}</svg>`;
+const ico=(t,sz=18,cls="ic")=>DSI_OK[t]?dsi(t,sz,/cic|mic|onc/.test(cls)?"s":""):`<svg class="${cls}" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]||ICONS.rest}</svg>`;
 const ZONES={sup:"Tren superior",core:"Core",pier:"Piernas y glúteos",cardio:"Cardio",flex:"Flexibilidad"};
 const DEF_Z={pole:["sup","core"],telas:["sup","core"],gym:[],run:["cardio","pier"],movi:["flex"],otro:["cardio","pier"],rest:[]};
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
@@ -1242,7 +1244,7 @@ function pRender(){
   $("p-off").innerHTML=DAYS.map((d,i)=>`<label><input type="checkbox" value="${i}"${poff.has(i)?" checked":""}>${d}</label>`).join("");
   if(!proposal){$("p-prev").innerHTML="";return}
   $("p-prev").innerHTML=`<div class="pv"><b>Propuesta</b>${proposal.note?`<p class="sub" style="font-size:14px">${esc(proposal.note)}</p>`:""}<ul>${DAYS.map((d,i)=>{const it=proposal.days[i];
-    return `<li><span class="pd2">${d}</span><span class="pi">${it.length?it.map(x=>`<span style="background:var(${TYPES[x.type][1]});opacity:${x.existing?.55:1}">${ico(x.type,14)}${esc(x.label)}</span>`).join(""):`<em class="pd2">Descanso</em>`}</span></li>`}).join("")}</ul></div>`;
+    return `<li><span class="pd2">${d}</span><span class="pi">${it.length?it.map(x=>`<span style="background:var(${TYPES[x.type][1]});opacity:${x.existing?.55:1}">${ico(x.type,14,"ic onc")}${esc(x.label)}</span>`).join(""):`<em class="pd2">Descanso</em>`}</span></li>`}).join("")}</ul></div>`;
 }
 function zonesOf(x){return x.focus&&x.focus.length?x.focus:(PZ[x.type]?.[0]||[])}
 function score(days){let sc=0;
@@ -1461,7 +1463,7 @@ function renderRoutines(){$("prog-txt").textContent=PROG;
  if(!S.routines.length){$("rlist").innerHTML=`<li class="empty">Aún no hay rutinas.</li>`;return}
  const B={};S.routines.forEach(r=>{const [n,c]=rGroup(r);(B[n]=B[n]||{c,list:[]}).list.push(r)});
  const order=[...RGRP.map(x=>x[0]),"Otras"].filter(n=>B[n]);
- $("rlist").innerHTML=order.map(n=>`<li class="rfold"><details><summary style="--c:${B[n].c}"><span class="gic">${catIcon(n,44)}</span>${esc(n)} <small>${B[n].list.length}</small></summary><div class="rgrid">${B[n].list.map(r=>`<div class="rcard" style="--c:${B[n].c}"><div class="rch"><span class="gic sm">${rIco(n,16)}</span><b>${esc(r.name)}</b></div>${r.desc?`<p>${esc(r.desc)}</p>`:""}<div class="rex">${(r.ex||[]).slice(0,4).map(e=>`<span>${esc(e.n)}</span>`).join("")}${(r.ex||[]).length>4?`<span>+${r.ex.length-4}</span>`:""}</div><button data-r="${esc(r.id)}">Editar</button></div>`).join("")}</div></details></li>`).join("")}
+ $("rlist").innerHTML=order.map(n=>`<li class="rfold"><details><summary style="--c:${B[n].c}"><span class="gic">${catIcon(n,44)}</span>${esc(n)} <small>${B[n].list.length}</small></summary><div class="rgrid">${B[n].list.map(r=>`<div class="rcard" style="--c:${B[n].c}"><div class="rch"><span class="gic sm">${dsi(({Running:"run","Aéreo y telas":"telas","Movilidad y flexibilidad":"movi",Otras:"otro","Oficina y pausas":"rest"})[n]||"gym",16)}</span><b>${esc(r.name)}</b></div>${r.desc?`<p>${esc(r.desc)}</p>`:""}<div class="rex">${(r.ex||[]).slice(0,4).map(e=>`<span>${esc(e.n)}</span>`).join("")}${(r.ex||[]).length>4?`<span>+${r.ex.length-4}</span>`:""}</div><button data-r="${esc(r.id)}">Editar</button></div>`).join("")}</div></details></li>`).join("")}
 function openRoutine(r){redit=r?r.id:null;$("rt").textContent=r?"Editar rutina":"Nueva rutina";$("r-name").value=r?.name||"";$("r-desc").value=r?.desc||"";
   $("r-ex").innerHTML=(r?.ex||[{}]).map(rRow).join("");$("r-del").hidden=!r;$("ov2").classList.add("on");$("r-name").focus()}
 $("r-new").onclick=()=>openRoutine(null);
@@ -1495,7 +1497,7 @@ $("board").addEventListener("click",e=>{
 });
 function openDay(k){view="week";cur=monday(parse(k));selDay=(parse(k).getDay()+6)%7;render()}
 let dpKey=null;
-function openDayP(k){dpKey=k;$("dp-t").textContent=parse(k).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});const l=on(k);$("dp-l").innerHTML=l.length?l.map(s=>`<button class="dpi" type="button" data-s="${esc(s.id)}" style="--c:${color(s.type)}">${ico(s.type,18)}<span>${esc(s.title||TYPES[s.type]?.[0])}</span>${s.done?"<small>✓ hecha</small>":""}</button>`).join(""):`<p class="sub">Nada apuntado este día.</p>`;$("dayp").hidden=false}
+function openDayP(k){dpKey=k;$("dp-t").textContent=parse(k).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});const l=on(k);$("dp-l").innerHTML=l.length?l.map(s=>`<button class="dpi" type="button" data-s="${esc(s.id)}" style="--c:${color(s.type)}">${ico(s.type,18,"ic onc")}<span>${esc(s.title||TYPES[s.type]?.[0])}</span>${s.done?"<small>✓ hecha</small>":""}</button>`).join(""):`<p class="sub">Nada apuntado este día.</p>`;$("dayp").hidden=false}
 $("dp-l").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;$("dayp").hidden=true;openForm(S.sessions.find(x=>x.id==b.dataset.s))});
 $("dp-add").onclick=()=>{$("dayp").hidden=true;openForm(null,dpKey)};
 $("dp-x").onclick=()=>{$("dayp").hidden=true};
@@ -1536,7 +1538,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="92";
+const APP_V="93";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
