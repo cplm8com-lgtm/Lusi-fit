@@ -713,6 +713,11 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
 #month{margin-top:10px}
 #msum .postal{overflow:visible!important;padding:0 6px!important}
 #msum h2{padding:0 0 0 2px!important;overflow:visible!important}
+.exh{display:flex;align-items:center;gap:10px}
+.exh .exi{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+.exh .exi:empty{display:none}
+.exim{width:52px;height:52px;object-fit:contain;display:block}
+.exh .exn{flex:1 1 auto;min-width:0}
 </style>
 </head>
 <body>
@@ -758,7 +763,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 101</p>
+    <p class="status" id="updst">Versión 102</p>
   </details>
   </div>
 </div></section>
@@ -1288,12 +1293,15 @@ const GLOSS=[
 const ALTS=[[/sentadilla|squat/i,["Prensa","Sentadilla goblet","Sentadilla en Smith"]],[/peso muerto|rumano/i,["Hip thrust","Puente de glúteo","Buenos días"]],[/zancada|búlgara|bulgara|step/i,["Prensa a una pierna","Step-up","Sentadilla goblet"]],[/press de banca|press.*pecho|pecho|flexion/i,["Flexiones inclinadas","Press de pecho en máquina","Press con mancuernas"]],[/remo|jal[oó]n|dominad/i,["Remo con banda","Jalón al pecho","Remo en polea"]],[/press militar|hombro|elevaci/i,["Elevaciones laterales","Press de hombro con banda","Face pull"]],[/curl femoral|isquio|nórdico|nordico/i,["Puente de glúteo","Nórdicos asistidos","Buenos días"]],[/hip thrust|glúteo|gluteo|puente|abducci/i,["Patada de glúteo en polea","Abducción en máquina","Puente unilateral"]],[/plancha|abdominal|core|crunch|dead bug|bird/i,["Dead bug","Bird dog","Plancha lateral"]],[/gemelo/i,["Gemelos sentada","Gemelos a una pierna"]]];
 function altsFor(n){const m=ALTS.find(([re])=>re.test(String(n||"")));const l=m?m[1]:["Bici estática 10 min","Caminata rápida","Circuito de cuerpo completo"];return l.filter(x=>x.toLowerCase()!==String(n||"").trim().toLowerCase())}
 function glossFor(n){const m=GLOSS.find(([re])=>re.test(String(n||"")));return m?m[1]:""}
+const exSlug=n=>String(n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const exImg=n=>{const s=exSlug(n);return s?`<img class="exim" src="img/ex/${s}.png" alt="" loading="lazy" onerror="this.remove()">`:""};
+document.addEventListener("input",ev=>{const i=ev.target&&ev.target.closest&&ev.target.closest(".exn");if(!i)return;const ph=i.closest(".exh")&&i.closest(".exh").querySelector(".exi");if(ph)ph.innerHTML=exImg(i.value)});
 function exBlock(e={}){
   const sets=e.sets&&e.sets.length?e.sets:Array.from({length:+e.series||3},()=>({}));
   const L=lastOf(e.n||"",$("f-date").value||"9999",editing);
   const lastKg=L?L.sets[L.sets.length-1].kg:"";
   return `<div class="exb" data-target="${esc(e.target)}" data-rest="${esc(e.rest)}" data-tip="${esc(e.tip)}">
-    <div class="exh"><input class="exn" placeholder="Ejercicio" aria-label="Ejercicio" value="${esc(e.n)}"><button type="button" class="rmex" aria-label="Quitar ejercicio">×</button></div>
+    <div class="exh"><span class="exi">${exImg(e.n)}</span><input class="exn" placeholder="Ejercicio" aria-label="Ejercicio" value="${esc(e.n)}"><button type="button" class="rmex" aria-label="Quitar ejercicio">×</button></div>
     ${e.target?`<div class="tgt">Objetivo: ${sets.length} × ${esc(e.target)}${e.rest?" · descanso "+esc(e.rest):""}</div>`:""}
     ${L?`<div class="last">Última vez (${esc(fmt(parse(L.date)))}): ${L.sets.map(x=>esc((x.kg?x.kg+" kg":"")+(x.reps?" × "+x.reps:""))).join(", ")}</div>`:""}
     <div class="sets">${sets.map((x,i)=>setRow(x,i,lastKg)).join("")}</div>
@@ -1660,7 +1668,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="101";
+const APP_V="102";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
