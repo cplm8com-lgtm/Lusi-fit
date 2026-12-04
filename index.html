@@ -573,6 +573,22 @@ body.dark #planrow button#surp{background:#1E2945;color:#F1F6F7;border-color:#2F
 .legend .lg .dsic{width:16px!important;height:16px!important}
 body.dark .legend,body.dark .legend .lg{color:#AEB8D0}
 body.dark .sugg .sgi{background:transparent!important}
+
+/* Para ti esta semana, composición editorial abierta (V6) */
+.sugg{margin:0 0 22px}
+.sugg .sgh{display:flex;align-items:center;gap:10px;font-size:16px;letter-spacing:.02em;text-transform:none;font-weight:400;color:var(--mute);margin:0 0 4px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sugg .sgn{font-size:12px;letter-spacing:.02em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 9px;line-height:1.5}
+.sugg .sgi{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;margin:0!important;border:0;border-bottom:1px solid var(--line);background:transparent;box-shadow:none;border-radius:0}
+.sugg .sgi:last-child{border-bottom:0}
+.sugg .sgic{display:block;padding-top:2px}
+.sugg .sgic .dsic{width:22px!important;height:22px!important}
+.sugg .sgt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.sugg .sgt p{margin:0;font-size:17px;line-height:1.55;color:var(--ink);max-width:none}
+.sugg .sgt .catrest{display:inline-flex;align-items:center;gap:4px;min-height:0;padding:0;margin:0;font-size:14px;color:var(--mute)!important;border:0!important;background:none;text-decoration:underline;text-underline-offset:3px}
+.sugg .sgt .catrest::before{content:"+";font-size:16px;line-height:1;font-weight:300;color:var(--mute)}
+body.dark .sugg .sgi{background:transparent!important}
+body.dark .sugg .sgt .catrest::before,body.dark .sugg .sgt .catrest{color:#AEB8D0!important}
+body.dark .sugg .sgn{color:#AEB8D0;border-color:#2F3E63}
 </style>
 </head>
 <body>
@@ -618,7 +634,7 @@ body.dark .sugg .sgi{background:transparent!important}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 91</p>
+    <p class="status" id="updst">Versión 92</p>
   </details>
   </div>
 </div></section>
@@ -1436,7 +1452,7 @@ function renderSugg(){const el=$("sugg");if(!el)return;if(RO){el.hidden=true;ret
  if(done.length>=3&&!done.some(s=>s.type=="movi"))pick.push(["Llevas varios entrenos esta semana y no has hecho movilidad. Hoy te vendría bien un rato suave.",R("mv1")]);
  const list=pick.filter(x=>x[1]).slice(0,2);
  el.hidden=!list.length;
- el.innerHTML=list.length?`<p class="sgh">Para ti esta semana</p>`+list.map(([m,r])=>`<div class="sgi"><p>${esc(m)}</p><button class="catrest" type="button" data-sr="${esc(r.id)}">Añadir a hoy</button></div>`).join(""):"";
+ el.innerHTML=list.length?`<p class="sgh">Para ti esta semana<span class="sgn">${list.length}</span></p>`+list.map(([m,r])=>`<div class="sgi"><span class="sgic">${dsi({mv1:"movi",gl1:"gym",ts1:"gym",of1:"rest"}[r.id]||"gym",22)}</span><div class="sgt"><p>${esc(m)}</p><button class="catrest" type="button" data-sr="${esc(r.id)}">Añadir a hoy</button></div></div>`).join(""):"";
 }
 $("sugg").addEventListener("click",e=>{if(RO)return;const b=e.target.closest("[data-sr]");if(!b)return;const r=S.routines.find(x=>x.id==b.dataset.sr)||NEWR.find(x=>x.id==b.dataset.sr);if(!r)return;const k=key(new Date());const light=/^(mv|of)/.test(r.id);const ex=(r.ex||[]).map(e=>({n:e.n,target:e.reps,rest:e.rest,tip:e.tip,sets:Array.from({length:+e.series||3},()=>({done:false,kg:"",reps:""}))}));S.sessions.push({id:uid(),date:k,type:light?"movi":"gym",title:r.name,intensity:light?1:2,focus:PZ[light?"movi":"gym"]?.[0]||[],done:false,note:"",plan:"",rut:r.id,sport:"",sport2:"",ex,km:0,dur:0});save();cur=monday(new Date());selDay=(new Date().getDay()+6)%7;render();celebrate("Sesión añadida a hoy")});
 const CATIMG={"Glúteos":"gluteos","Piernas":"piernas","Tren superior":"tren","Core":"core","Movilidad y flexibilidad":"movilidad","Aéreo y telas":"aereo","Oficina y pausas":"oficina"};
@@ -1520,7 +1536,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="91";
+const APP_V="92";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
