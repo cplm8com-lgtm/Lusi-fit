@@ -247,7 +247,7 @@ body.ro .planrow{display:none}
 .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
 .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%}
 .row .n{text-align:right;white-space:nowrap;color:var(--mute)}
-.tips{margin:12px 0 0;padding:0;list-style:none}.tipsh{font-size:18px;font-weight:500;margin:18px 0 6px;color:var(--ink)}.tnone{font-size:15px;color:var(--mute);margin:8px 0}.tlist{display:grid;gap:10px}.tcard{display:flex;gap:12px;align-items:flex-start;background:#F8F7F4;border-radius:18px;padding:14px 14px 12px}.tic{flex:none;width:38px;height:38px;border-radius:12px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center}.tbody{min-width:0}.tbody h4{margin:0 0 4px;font-size:16px;font-weight:500;color:var(--ink)}.tbody p{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}.tbody p.trec{margin-top:6px;color:var(--mute)}.tlab{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.12em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 9px}.tmore{margin-top:10px;min-height:40px;font-size:15px}body.dark .tcard{background:#1F2A47}body.dark .tic{background:#111A30}.tips li{padding:10px 12px;border-radius:12px;background:#F8F7F4;margin:8px 0;font-size:15px}
+.tips{margin:12px 0 0;padding:0;list-style:none}.tipsh{font-size:18px;font-weight:500;margin:18px 0 6px;color:var(--ink)}.tnone{font-size:15px;color:var(--mute);margin:8px 0}.tlist{display:grid;gap:14px}.tcard{background:#F8F7F4;border:1px solid rgba(233,224,210,.7);border-radius:20px;padding:16px 16px 14px}.thead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.tic{flex:none;color:var(--ink);opacity:.85}.ttl{min-width:0;display:flex;flex-direction:column;gap:3px}.ttl h4{margin:0;font-size:15px;font-weight:500;color:var(--ink)}.tlab{align-self:flex-start;font-size:10.5px;letter-spacing:.14em;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:1px}.trec{margin:0;font-size:16px;line-height:1.4;font-weight:500;color:var(--ink)}.texp{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}body.dark .tcard{background:#1F2A47;border-color:rgba(255,255,255,.06)}body.dark .tic{color:#F8F7F4}.tmore{margin-top:14px;min-height:40px;font-size:15px}.tips li{padding:10px 12px;border-radius:12px;background:#F8F7F4;margin:8px 0;font-size:15px}
 textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);font-size:16px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin:0 0 12px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
@@ -764,7 +764,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 122</p>
+    <p class="status" id="updst">Versión 123</p>
   </details>
   </div>
 </div></section>
@@ -1480,15 +1480,17 @@ function summary(){
 }
 
 const TIP_CAT=[
- [/intensidad media o alta dos d[ií]as/i,"Distribución del entrenamiento","RECOMENDACIÓN","dist"],
- [/regla/i,"Tu ciclo","TENLO EN CUENTA","ciclo"],
- [/Energía baja/i,"Tu energía","QUÉ PUEDES HACER","ener"],
- [/molestias/i,"Molestias","TENLO EN CUENTA","rec"],
- [/d[ií]a libre|entrenos en 7 d[ií]as/i,"Recuperación","RECOMENDACIÓN","rec"]];
-const TIP_ICO={dist:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',ener:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',ciclo:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',rec:'<path d="M12 21c-5-3-8-6.5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4.5-3 8-8 11z"/>',eq:'<path d="M12 3v18M5 7h14M7 7l-3 6h6zM17 7l-3 6h6z"/>'};
+ [/regla/i,"Tu ciclo","TENLO EN CUENTA","ciclo",2],
+ [/Energía baja/i,"Tu energía","QUÉ PUEDES HACER","rec",0],
+ [/molestias/i,"Molestias","TENLO EN CUENTA","rec",0],
+ [/d[ií]a libre|entrenos en 7 d[ií]as/i,"Recuperación","RECOMENDACIÓN","rec",0],
+ [/intensidad media o alta dos d[ií]as/i,"Distribución del entrenamiento","RECOMENDACIÓN","dist",1]];
+const TIP_ICO={dist:'<path d="M4 12h16M7 8.5v7M17 8.5v7M4 10v4M20 10v4"/>',rec:'<path d="M3 12c2.5-3 5.5-3 9 0s6.5 3 9 0"/>',ciclo:'<path d="M17.5 7.5A7 7 0 1 0 19 13"/>',eq:'<path d="M12 4v16M6 8h12"/>'};
 function renderTips(tips){const el=$("tips");if(!tips.length){el.innerHTML=`<h3 class="tipsh">Tu semana, en contexto</h3><p class="tnone">Todo va bien esta semana. Sigue así.</p>`;return}
-  const card=t=>{const m=TIP_CAT.find(([re])=>re.test(t))||[0,"Equilibrio semanal","RECOMENDACIÓN","eq"];const parts=t.split(/(?<=\.)\s+/);const expl=parts[0];const rec=parts.slice(1).join(" ");return `<div class="tcard"><span class="tic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TIP_ICO[m[3]]}</svg></span><div class="tbody"><h4>${esc(m[1])}</h4><p>${esc(expl)}</p>${rec?`<p class="trec">${esc(rec)}</p><span class="tlab">${m[2]}</span>`:""}</div></div>`};
-  const show=3;el.innerHTML=`<h3 class="tipsh">Tu semana, en contexto</h3><div class="tlist">${tips.slice(0,show).map(card).join("")}</div>${tips.length>show?`<div class="tlist tmore-l" hidden>${tips.slice(show).map(card).join("")}</div><button type="button" class="tmore" id="tips-more">Ver más (${tips.length-show})</button>`:""}`;
+  const meta=t=>TIP_CAT.find(([re])=>re.test(t))||[0,"Equilibrio semanal","RECOMENDACIÓN","eq",4];
+  const sorted=tips.map((t,i)=>({t,i,m:meta(t)})).sort((a,b)=>a.m[4]-b.m[4]||a.i-b.i);
+  const card=({t,m})=>{const parts=t.split(/(?<=\.)\s+/);const expl=parts[0];const rec=parts.slice(1).join(" ");const main=rec||expl;const sub=rec?expl:"";return `<div class="tcard"><div class="thead"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TIP_ICO[m[3]]}</svg><div class="ttl"><h4>${esc(m[1])}</h4><span class="tlab">${m[2]}</span></div></div><p class="trec">${esc(main)}</p>${sub?`<p class="texp">${esc(sub)}</p>`:""}</div>`};
+  const show=3;el.innerHTML=`<h3 class="tipsh">Tu semana, en contexto</h3><div class="tlist">${sorted.slice(0,show).map(card).join("")}</div>${sorted.length>show?`<div class="tlist tmore-l" hidden>${sorted.slice(show).map(card).join("")}</div><button type="button" class="tmore" id="tips-more">Ver más (${sorted.length-show})</button>`:""}`;
   const b=$("tips-more");if(b)b.onclick=()=>{el.querySelector(".tmore-l").hidden=false;b.remove()}}
 function lastOf(name,beforeDate,exceptId){
   const n=name.trim().toLowerCase();if(!n)return null;
@@ -1921,7 +1923,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="122";
+const APP_V="123";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
