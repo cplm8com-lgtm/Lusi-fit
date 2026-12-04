@@ -764,7 +764,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 111</p>
+    <p class="status" id="updst">Versión 112</p>
   </details>
   </div>
 </div></section>
@@ -1353,6 +1353,7 @@ function setRow(x={},i=0,ph=""){return `<div class="set"><label class="sl"><inpu
 function readEx(){return[...$("f-ex").querySelectorAll(".exb")].map(b=>({n:canonEx(b.querySelector(".exn").value),target:b.dataset.target||"",rest:b.dataset.rest||"",tip:b.dataset.tip||"",
   sets:[...b.querySelectorAll(".set")].map(r=>({done:r.querySelector("input[type=checkbox]").checked,kg:r.querySelector(".kg").value.trim(),reps:r.querySelector(".rp").value.trim()}))})).filter(x=>x.n)}
 function rutType(r){const id=r.id||"",n=r.name||"";if(/^(movi|mv|of\d)/.test(id))return"movi";if(/^(ru\d|ru-|corredora|n2-run)/.test(id))return"run";if(/^n2-pole/.test(id)||/pole/i.test(n))return"pole";if(/^(aereo|coreflex|n2-telas|ae-)/.test(id))return"telas";return"gym"}
+function syncRutTitle(){const r=S.routines.find(x=>x.id==$("f-rut").value);const t=$("f-title");t.readOnly=!!r;if(r)t.value=r.name}
 function rutOptions(sel){const want={gym:"gym",movi:"movi",rest:"movi",run:"run",pole:"pole",telas:"telas"}[$("f-type").value];const list=S.routines.filter(r=>r.id==sel||(want&&rutType(r)==want));$("f-rut").innerHTML=`<option value="">Sin rutina (libre)</option>`+list.map(r=>`<option value="${esc(r.id)}"${r.id==sel?" selected":""}>${esc(r.name)}</option>`).join("")}
 function exRow(e={}){return `<div class="ex"><input placeholder="Ejercicio" aria-label="Ejercicio" value="${esc(e.n)}"><input placeholder="Series" aria-label="Series" inputmode="numeric" value="${esc(e.s)}"><input placeholder="Reps" aria-label="Repeticiones" value="${esc(e.r)}"><input placeholder="kg" aria-label="Peso en kg" inputmode="decimal" value="${esc(e.k)}"><button type="button" class="rmex" aria-label="Quitar ejercicio">×</button></div>`}
 function pace(km,min){if(!km||!min)return"";const p=min/km;let m=Math.floor(p),sec=Math.round((p-m)*60);if(sec==60){m++;sec=0}return m+":"+String(sec).padStart(2,"0")+" min/km"}
@@ -1377,7 +1378,7 @@ function openForm(s,date){
   $("f-time").value=s?.time||"";$("f-dur").value=s?.dur||"";$("f-int").value=s?.intensity||2;
   $("f-note").value=s?.note||"";$("f-done").checked=!!s?.done;$("f-sport").value=s?.sport||"senderismo";$("f-sport2").value=s?.sport2||"";
   $("f-km").value=s?.km||"";$("f-rplan").value=s?.plan||"";
-  rutOptions(s?.rut||"");$("f-ex").innerHTML=(s?.ex||[]).map(exBlock).join("");
+  rutOptions(s?.rut||"");syncRutTitle();$("f-ex").innerHTML=(s?.ex||[]).map(exBlock).join("");
   setFocus(s?s.focus||[]:DEF_Z[$("f-type").value]);typeBoxes();
   $("f-del").hidden=$("f-dup").hidden=!s;
   $("form").querySelectorAll("input,select,textarea").forEach(x=>x.disabled=RO);$("f-cancel").textContent=RO?"Cerrar":"Cancelar";
@@ -1393,7 +1394,7 @@ function readForm(){const t=$("f-type").value;return{type:t,title:$("f-title").v
 function goTo(k){const d=parse(k);cur=view=="week"?monday(d):d}
 
 $("f-type").innerHTML=Object.entries(TYPES).map(([t,[n]])=>`<option value="${t}">${n}</option>`).join("");
-$("f-type").addEventListener("change",()=>{const t=$("f-type").value;if(!editing){setFocus(t=="otro"?SPORTS[$("f-sport").value][1]:DEF_Z[t]);if(t=="movi"||t=="rest")$("f-int").value=1}rutOptions($("f-rut").value);typeBoxes()});
+$("f-type").addEventListener("change",()=>{const t=$("f-type").value;if(!editing){setFocus(t=="otro"?SPORTS[$("f-sport").value][1]:DEF_Z[t]);if(t=="movi"||t=="rest")$("f-int").value=1}rutOptions($("f-rut").value);syncRutTitle();typeBoxes()});
 $("f-sport").innerHTML=Object.entries(SPORTS).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join("");
 $("f-sport").addEventListener("change",()=>{const k=$("f-sport").value;if(!editing)setFocus(SPORTS[k][1]);typeBoxes()});
 $("f-km").addEventListener("input",typeBoxes);
@@ -1401,8 +1402,8 @@ $("f-rplan").addEventListener("change",()=>{const p=$("f-rplan").value;if(RUN[p]
 $("f-addex").onclick=()=>{$("f-ex").insertAdjacentHTML("beforeend",exBlock({}));$("f-ex").lastElementChild.querySelector("input").focus()};
 $("f-ex").addEventListener("click",e=>{const alt=e.target.closest(".altb");if(alt){const bb=alt.closest(".exb");bb.querySelector(".exn").value=alt.dataset.alt;const nt=bb.querySelector(".exnt");if(nt){nt.textContent=alt.dataset.alt;bb.querySelector(".exnw").scrollLeft=0};bb.dataset.tip="";bb.querySelector(".swapx").open=false;return}if(e.target.closest(".rmex"))e.target.closest(".exb").remove();
   const a=e.target.closest(".addset");if(a){const box=a.closest(".exb").querySelector(".sets");box.insertAdjacentHTML("beforeend",setRow({},box.children.length))}});
-$("f-rut").addEventListener("change",()=>{const r=S.routines.find(x=>x.id==$("f-rut").value);if(!r)return;
-  if(!$("f-title").value)$("f-title").value=r.name;
+$("f-rut").addEventListener("change",()=>{syncRutTitle();const r=S.routines.find(x=>x.id==$("f-rut").value);if(!r)return;
+  $("f-title").value=r.name;
   if(!$("f-dur").value){const m=(r.desc||"").match(/(\d+)(?:–\d+)? min/);if(m)$("f-dur").value=m[1]}
   $("f-ex").innerHTML=r.ex.map(e=>exBlock({n:e.n,series:e.series,target:e.reps,rest:e.rest,tip:e.tip})).join("")});
 $("f-date").addEventListener("change",()=>{if($("f-type").value=="gym"||$("f-type").value=="movi"){const ex=readEx();$("f-ex").innerHTML=ex.map(exBlock).join("")}});
@@ -1709,7 +1710,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="111";
+const APP_V="112";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
