@@ -764,7 +764,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 113</p>
+    <p class="status" id="updst">Versión 114</p>
   </details>
   </div>
 </div></section>
@@ -1904,7 +1904,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="113";
+const APP_V="114";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
@@ -1940,6 +1940,14 @@ setTimeout(()=>{const sp=$("splash");if(sp)sp.remove()},4000);
   }catch(e){$("status").textContent="Guardado en tu móvil.";docRef=null}
 })();
 }
+</script>
+<script>
+/* Mantiene la pantalla encendida mientras la app esté abierta y visible */
+(function(){let lock=null;
+async function pedir(){try{if("wakeLock" in navigator&&document.visibilityState==="visible"&&!lock){lock=await navigator.wakeLock.request("screen");lock.addEventListener("release",()=>{lock=null})}}catch(e){lock=null}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pedir()});
+document.addEventListener("click",pedir,{once:false});
+pedir();})();
 </script>
 </body>
 </html>
