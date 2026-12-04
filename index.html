@@ -271,7 +271,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 .set input{padding:0 8px}
 .swapx{margin-top:8px}.swapx summary{cursor:pointer;color:var(--mute);font-size:14px}.altl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.altb{min-height:36px;padding:0 12px;border-radius:999px;font-size:14px}
 .exb details{font-size:14px;margin-top:6px}.exb summary{cursor:pointer;color:var(--mute)}
-.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.ctrls button{min-height:36px;font-size:14px;margin:0}
+.cron{display:flex;align-items:center;gap:10px;margin:0 0 10px}.cron[hidden]{display:none}.cron button{min-height:44px;font-size:16px}.cron span{font-size:16px;color:var(--mute);font-variant-numeric:tabular-nums}.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.ctrls button{min-height:36px;font-size:14px;margin:0}
 .addset{min-height:36px;margin-top:6px;font-size:14px}
 .restbtn{min-height:36px;margin-top:6px;font-size:14px}
 .exb details{margin-top:8px}.exb details summary{font-size:14px;color:var(--mute)}.exb details p{font-size:13px;line-height:1.45;color:var(--mute);margin:6px 0 0}.exb details p b{color:var(--ink);font-weight:500}
@@ -764,7 +764,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 117</p>
+    <p class="status" id="updst">Versión 118</p>
   </details>
   </div>
 </div></section>
@@ -828,7 +828,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
   <label for="f-date">Día</label><input id="f-date" type="date" required><input id="f-time" type="hidden"><input id="f-dur" type="hidden">
   <label for="f-int">Intensidad</label><select id="f-int"><option value="1">Suave</option><option value="2">Media</option><option value="3">Alta</option></select>
   <details id="f-warm" class="warm" hidden><summary>Calentamiento</summary><ul class="tips" id="f-warm-list"></ul></details>
-  <div id="f-gymbox"><label for="f-rut">Rutina</label><select id="f-rut"></select><div id="f-ex"></div><button type="button" id="f-addex" style="margin-top:6px">+ Añadir ejercicio</button></div>
+  <div id="f-gymbox"><div id="f-cron" class="cron" hidden><button type="button" id="f-cron-b">▶ Empezar entreno</button><span id="f-cron-t" aria-live="polite"></span></div><label for="f-rut">Rutina</label><select id="f-rut"></select><div id="f-ex"></div><button type="button" id="f-addex" style="margin-top:6px">+ Añadir ejercicio</button></div>
   <div id="f-runplan"><label for="f-rplan">Tipo de salida</label><select id="f-rplan"><option value="">Libre</option><option value="larga">Salida larga (hacia 10 km)</option><option value="suave">Rodaje suave (opcional)</option><option value="ritmo">Cambios de ritmo suaves</option></select><p class="sub" id="f-rtip" style="font-size:14px"></p></div>
   <div id="f-runbox"><div><label for="f-km">Distancia (km)</label><input id="f-km" type="number" min="0" step="0.1" inputmode="decimal"></div><div id="f-pace" hidden></div></div>
   <label>Zonas que trabaja</label><div class="focus" id="f-focus"></div>
@@ -863,6 +863,11 @@ const RICON={
 const rIco=(n,sz=20)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RICON[n]||RICON.Otras}</svg>`;
 const ico=(t,sz=18,cls="ic")=>DSI_OK[t]?(/cic|mic|onc/.test(cls)?dsi(t,sz,"s").replace("dsic s on","dsic s on "+cls):dsi(t,sz,"")):`<svg class="${cls}" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]||ICONS.rest}</svg>`;
 const ZONES={sup:"Tren superior",core:"Core",pier:"Piernas y glúteos",cardio:"Cardio",flex:"Flexibilidad"};
+const CRON_KEY="cron-start";
+function cronTxt(){const st=+localStorage.getItem(CRON_KEY);if(!st)return "";const sec=Math.floor((Date.now()-st)/1000);return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+let cronIv=null;
+function cronPaint(){const run=!!localStorage.getItem(CRON_KEY);$("f-cron-b").textContent=run?"■ Parar":"▶ Empezar entreno";$("f-cron-t").textContent=run?cronTxt():($("f-dur").value?"Duración: "+$("f-dur").value+" min":"");clearInterval(cronIv);if(run)cronIv=setInterval(()=>{$("f-cron-t").textContent=cronTxt()},1000)}
+document.getElementById("f-cron-b").addEventListener("click",()=>{if(!localStorage.getItem(CRON_KEY)){localStorage.setItem(CRON_KEY,String(Date.now()))}else{const mins=Math.max(1,Math.round((Date.now()-(+localStorage.getItem(CRON_KEY)))/60000));localStorage.removeItem(CRON_KEY);$("f-dur").value=mins}cronPaint()});
 const TDUR={pole:90,telas:90};
 const DEF_Z={pole:["sup","core"],telas:["sup","core"],gym:[],run:["cardio","pier"],movi:["flex"],otro:["cardio","pier"],rest:[]};
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
@@ -1564,13 +1569,13 @@ function nextLong(){const L=S.sessions.filter(s=>s.type=="run"&&s.plan=="larga"&
 function runTip(){const p=$("f-rplan").value;let t=RUN[p]?.tip||"";if(p=="larga"){const n=nextLong();t="Sugerencia: "+String(n.km).replace(".",",")+" km. "+n.why+" "+t}$("f-rtip").textContent=t}
 const SPORTS={senderismo:["Senderismo / montaña",["pier","cardio"]],esqui:["Esquí",["pier","core"]],surf:["Surf",["sup","core","cardio"]],natacion:["Natación",["sup","cardio"]],bici:["Bici",["pier","cardio"]],escalada:["Escalada",["sup","core"]],yoga:["Yoga",["flex","core"]],baile:["Baile",["cardio","flex"]],padel:["Pádel / tenis",["cardio","pier"]],patinaje:["Patinaje",["pier","core"]],otro:["Otro",[]]};
 const WARM={gym:["5 minutos suaves en bici, cinta o elíptica.","Movilidad de caderas y hombros, 1 minuto por lado.","Activa glúteos antes de sentadillas: puente de glúteo, 10 repeticiones.","La primera serie de cada ejercicio, con poco peso y sin llegar al fallo."],pole:["3 minutos de círculos suaves de cuello, hombros y muñecas.","Activación de core: plancha de 20 a 30 segundos.","Sube y baja por la barra despacio, 3 veces.","Calienta el agarre con las manos antes de las figuras."],telas:["Movilidad de hombros con los brazos en cruz, 1 minuto.","Agarre de telas en el suelo: enrolla y desenrolla, 2 minutos.","Subida suave con los pies apoyados en el suelo, 3 veces.","Abdominales activos, dead bug, 8 repeticiones por lado."]};
-function typeBoxes(){const t=$("f-type").value;if($("f-warm")){$("f-warm").hidden=!WARM[t];$("f-warm-list").innerHTML=(WARM[t]||[]).map(x=>`<li>${esc(x)}</li>`).join("")}$("f-otrobox").style.display=t=="otro"?"":"none";$("f-sport2").style.display=$("f-sport").value=="otro"?"":"none";$("f-runplan").style.display=t=="run"?"":"none";runTip();$("f-gymbox").style.display=t=="gym"||t=="movi"?"":"none";$("f-runbox").style.display=t=="run"||t=="otro"?"":"none";$("f-pace").textContent=pace(+$("f-km").value,+$("f-dur").value)||"–"}
+function typeBoxes(){const t=$("f-type").value;$("f-cron").hidden=t!="gym";if(t=="gym")cronPaint();if($("f-warm")){$("f-warm").hidden=!WARM[t];$("f-warm-list").innerHTML=(WARM[t]||[]).map(x=>`<li>${esc(x)}</li>`).join("")}$("f-otrobox").style.display=t=="otro"?"":"none";$("f-sport2").style.display=$("f-sport").value=="otro"?"":"none";$("f-runplan").style.display=t=="run"?"":"none";runTip();$("f-gymbox").style.display=t=="gym"||t=="movi"?"":"none";$("f-runbox").style.display=t=="run"||t=="otro"?"":"none";$("f-pace").textContent=pace(+$("f-km").value,+$("f-dur").value)||"–"}
 function setFocus(arr){$("f-focus").innerHTML=Object.entries(ZONES).map(([z,n])=>`<label><input type="checkbox" value="${z}"${arr.includes(z)?" checked":""}>${n}</label>`).join("")}
 function openForm(s,date){
   editing=s?s.id:null;
   $("dt").textContent=RO?"Sesión":s?"Editar sesión":"Nueva sesión";
   $("f-type").value=s?.type||"pole";$("f-title").value=s?.title||"";$("f-date").value=s?s.date:date;
-  $("f-time").value=s?.time||"";$("f-dur").value=s?.dur||(!s&&(TDUR[$("f-type").value]||""))||"";$("f-int").value=s?.intensity||2;
+  $("f-time").value=s?.time||"";$("f-dur").value=s?.dur||(!s&&(TDUR[$("f-type").value]||""))||"";cronPaint();$("f-int").value=s?.intensity||2;
   $("f-note").value=s?.note||"";$("f-done").checked=!!s?.done;$("f-sport").value=s?.sport||"senderismo";$("f-sport2").value=s?.sport2||"";
   $("f-km").value=s?.km||"";$("f-rplan").value=s?.plan||"";
   rutOptions(s?.rut||"");syncRutTitle();$("f-ex").innerHTML=(s?.ex||[]).map(exBlock).join("");
@@ -1599,7 +1604,6 @@ $("f-ex").addEventListener("click",e=>{const alt=e.target.closest(".altb");if(al
   const a=e.target.closest(".addset");if(a){const box=a.closest(".exb").querySelector(".sets");box.insertAdjacentHTML("beforeend",setRow({},box.children.length))}});
 $("f-rut").addEventListener("change",()=>{syncRutTitle();const r=S.routines.find(x=>x.id==$("f-rut").value);if(!r)return;
   $("f-title").value=r.name;
-  if(!$("f-dur").value){const m=(r.desc||"").match(/(\d+)(?:–\d+)? min/);if(m)$("f-dur").value=m[1]}
   $("f-ex").innerHTML=r.ex.map(e=>exBlock({n:e.n,series:e.series,target:e.reps,rest:e.rest,tip:e.tip})).join("")});
 $("f-date").addEventListener("change",()=>{if($("f-type").value=="gym"||$("f-type").value=="movi"){const ex=readEx();$("f-ex").innerHTML=ex.map(exBlock).join("")}});
 // planificador
@@ -1905,7 +1909,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="117";
+const APP_V="118";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
