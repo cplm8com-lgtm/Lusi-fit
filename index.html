@@ -591,6 +591,14 @@ body.dark .sugg .sgt .catrest::before,body.dark .sugg .sgt .catrest{color:#AEB8D
 body.dark .sugg .sgn{color:#AEB8D0;border-color:#2F3E63}
 .dsic{display:inline-block;vertical-align:middle;flex:none}
 .dsic.on{display:inline-block!important}
+.chip{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;padding:12px 14px!important}
+.chip .cic{grid-column:1;grid-row:1 / span 2;position:static!important;transform:none!important;margin:0!important;align-self:center}
+.chip .t,.chip small{grid-column:2;min-width:0}
+@media(max-width:600px){.chip{padding-left:14px!important}}
+.chip{min-height:0!important;padding:8px 12px!important;row-gap:0!important}
+.chip .cic{width:24px!important;height:24px!important}
+.chip small{line-height:1.3;margin-top:1px}
+@media(max-width:600px){.chip{padding:8px 12px 8px 12px!important}}
 </style>
 </head>
 <body>
@@ -636,7 +644,7 @@ body.dark .sugg .sgn{color:#AEB8D0;border-color:#2F3E63}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 93</p>
+    <p class="status" id="updst">Versión 94</p>
   </details>
   </div>
 </div></section>
@@ -733,7 +741,7 @@ const RICON={
  "Oficina y pausas":'<path d="M8 4v9h8v7"/><path d="M8 13l-2 8"/>',
  "Otras":'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
 const rIco=(n,sz=20)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RICON[n]||RICON.Otras}</svg>`;
-const ico=(t,sz=18,cls="ic")=>DSI_OK[t]?dsi(t,sz,/cic|mic|onc/.test(cls)?"s":""):`<svg class="${cls}" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]||ICONS.rest}</svg>`;
+const ico=(t,sz=18,cls="ic")=>DSI_OK[t]?(/cic|mic|onc/.test(cls)?dsi(t,sz,"s").replace("dsic s on","dsic s on "+cls):dsi(t,sz,"")):`<svg class="${cls}" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]||ICONS.rest}</svg>`;
 const ZONES={sup:"Tren superior",core:"Core",pier:"Piernas y glúteos",cardio:"Cardio",flex:"Flexibilidad"};
 const DEF_Z={pole:["sup","core"],telas:["sup","core"],gym:[],run:["cardio","pier"],movi:["flex"],otro:["cardio","pier"],rest:[]};
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
@@ -1538,7 +1546,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="93";
+const APP_V="94";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
