@@ -764,7 +764,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 123</p>
+    <p class="status" id="updst">Versión 124</p>
   </details>
   </div>
 </div></section>
@@ -1767,9 +1767,10 @@ function renderYear(){const el=$("yrmap");if(!el)return;const y=new Date().getFu
  $("yr-txt").textContent=`Has entrenado ${days} días en ${y}. Cada cuadradito es un día: cuanto más oscuro, más sesiones.`}
 const BODY_D="M52 36 Q44 38 38 46 Q34 52 34 62 L30 96 L36 98 L42 74 Q40 84 42 90 Q40 100 36 116 Q32 128 36 140 L40 186 Q41 200 38 206 L50 206 L56 150 L64 150 L70 206 L82 206 Q79 200 80 186 L84 140 Q88 128 84 116 Q80 100 78 90 Q80 84 78 74 L84 98 L90 96 L86 62 Q86 52 80 46 Q74 38 68 36 Z";
 function habitsOf(){S.habits=S.habits||{list:[],marks:{}};S.habits.water=S.habits.water||{};S.habits.sleep=S.habits.sleep||{};S.habits.marks=S.habits.marks||{};return S.habits}
-function renderHoy(){const el=$("hoycard");if(!el)return;if(RO){el.hidden=true;return}const H=habitsOf(),t=key(new Date());
+function habitDay(){return key(add(cur,selDay))}
+function renderHoy(){const el=$("hoycard");if(!el)return;if(RO){el.hidden=true;return}const H=habitsOf(),t=habitDay(),isToday=t==key(new Date());
  const W=H.water[t]||0,SL=H.sleep[t],M=H.marks[t]||[];const others=H.list.filter(h=>h.id!="agua"&&h.id!="sueno");
- el.innerHTML=`<div class="hoyhead"><b>Hoy, cuidarte también cuenta</b><span>${W} de 8 vasos</span></div>
+ el.innerHTML=`<div class="hoyhead"><b>${isToday?"Hoy":"Ese día"}, cuidarte también cuenta</b><span>${W} de 8 vasos</span></div>
   <div class="glasses" role="group" aria-label="Vasos de agua">${Array.from({length:8},(_,i)=>`<button type="button" class="gl${i<W?" on":""}" data-w="${i+1}" aria-label="Vaso ${i+1}"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2C12 2 4 13 4 20a8 8 0 0 0 16 0C20 13 12 2 12 2Z"/></svg></button>`).join("")}</div>
   <div class="sleepRow"><label for="sleep-sel">Horas de sueño</label><select id="sleep-sel">${["",...Array.from({length:25},(_,i)=>String(i/2))].map(v=>`<option value="${v}"${(v===""?SL==null:+v===SL)?" selected":""}>${v===""?"Elegir":String(+v).replace(".",",")+" h"}</option>`).join("")}</select></div>
   ${others.length?`<div class="chips">${others.map(h=>`<button type="button" class="chipH${M.includes(h.id)?" on":""}" data-hab="${esc(h.id)}">${esc(h.name)}</button>`).join("")}</div>`:""}`}
@@ -1781,8 +1782,8 @@ function renderHabits(){const el=$("hab-res");if(!el)return;const H=habitsOf();c
  H.list.filter(h=>h.id!="agua"&&h.id!="sueno").forEach(h=>cmp(h.name,k=>(H.marks[k]||[]).includes(h.id),"los días que lo cumples"));
  const hd=days.filter(k=>H.sleep[k]!=null||H.water[k]!=null||(H.marks[k]||[]).length).length;$("hab-txt").textContent=lines.length?"":(days.length?"Llevas "+days.length+" días con energía y "+hd+" con sueño, agua o hábitos anotados. Hacen falta al menos 2 días con y 2 sin cada hábito para ver la comparación.":"Anota tu energía cada día en Semana, y tu sueño, tu agua y tus hábitos. Con unos días verás cómo influyen.");
  el.innerHTML=lines.map(x=>`<p class="sub">${esc(x)}</p>`).join("")}
-document.addEventListener("change",e=>{if(RO||!e.target||e.target.id!="sleep-sel")return;const t=key(new Date());const H=habitsOf(),v=e.target.value;if(v==="")delete H.sleep[t];else H.sleep[t]=+v;save();renderHoy();renderHabits()});
-document.addEventListener("click",e=>{if(RO)return;const t=key(new Date());const g=e.target.closest&&e.target.closest(".gl");
+document.addEventListener("change",e=>{if(RO||!e.target||e.target.id!="sleep-sel")return;const t=habitDay();const H=habitsOf(),v=e.target.value;if(v==="")delete H.sleep[t];else H.sleep[t]=+v;save();renderHoy();renderHabits()});
+document.addEventListener("click",e=>{if(RO)return;const t=habitDay();const g=e.target.closest&&e.target.closest(".gl");
  if(g){const H=habitsOf(),n=+g.dataset.w,cur=H.water[t]||0;H.water[t]=cur==n?n-1:n;save();renderHoy();renderHabits();return}
   const c=e.target.closest&&e.target.closest(".chipH[data-hab]");
  if(c){const H=habitsOf(),set=new Set(H.marks[t]||[]);set.has(c.dataset.hab)?set.delete(c.dataset.hab):set.add(c.dataset.hab);H.marks[t]=[...set];save();renderHoy();renderHabits()}});
@@ -1923,7 +1924,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="123";
+const APP_V="124";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
