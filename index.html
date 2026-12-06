@@ -764,7 +764,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 129</p>
+    <p class="status" id="updst">Versión 130</p>
   </details>
   </div>
 </div></section>
@@ -839,7 +839,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
 
 <script>
 {
-const TYPES={pole:["Pole","--pole"],telas:["Telas","--telas"],gym:["Gimnasio","--gym"],run:["Running","--run"],movi:["Movilidad","--movi"],otro:["Otros deportes","--otro"],rest:["Descanso activo","--rest"]};
+const TYPES={pole:["Pole","--pole"],telas:["Telas","--telas"],gym:["Gimnasio","--gym"],run:["Running","--run"],movi:["Movilidad","--movi"],estir:["Estiramientos","--movi"],otro:["Otros deportes","--otro"],rest:["Descanso activo","--rest"]};
 const DSI_OK={pole:1,telas:1,gym:1,run:1,movi:1,otro:1,rest:1};
 const dsi=(t,sz=18,only="")=>{if(!DSI_OK[t])return ico(t,sz);if(only==="s")return `<img class="dsic s on" src="img/ds-${t}-sel.png" alt="" style="width:${sz}px;height:${sz}px">`;const s=`width:${sz}px;height:${sz}px`;return `<img class="dsic l" src="img/ds-${t}-light.png" alt="" style="${s}"><img class="dsic d" src="img/ds-${t}-dark.png" alt="" style="${s}"><img class="dsic s" src="img/ds-${t}-sel.png" alt="" style="${s}">`};
 const ICONS={
@@ -870,7 +870,7 @@ let cronIv=null;
 function cronPaint(){const run=!!localStorage.getItem(CRON_KEY);$("f-cron-b").textContent=run?"■ Parar":"▶ Empezar entreno";$("f-cron-t").textContent=run?cronTxt():($("f-dur").value?"Duración: "+$("f-dur").value+" min":"");clearInterval(cronIv);if(run)cronIv=setInterval(()=>{$("f-cron-t").textContent=cronTxt()},1000)}
 document.getElementById("f-cron-b").addEventListener("click",()=>{if(!localStorage.getItem(CRON_KEY)){localStorage.setItem(CRON_KEY,String(Date.now()))}else{const mins=Math.max(1,Math.round((Date.now()-(+localStorage.getItem(CRON_KEY)))/60000));localStorage.removeItem(CRON_KEY);$("f-dur").value=mins}cronPaint()});
 const TDUR={pole:90,telas:90};
-const DEF_Z={pole:["sup","core"],telas:["sup","core"],gym:[],run:["cardio","pier"],movi:["flex"],otro:["cardio","pier"],rest:[]};
+const DEF_Z={pole:["sup","core"],telas:["sup","core"],gym:[],run:["cardio","pier"],movi:["flex"],estir:["flex"],otro:["cardio","pier"],rest:[]};
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
 const ENERGY=["Muy baja","Baja","Normal","Buena","Genial"];
 const $=id=>document.getElementById(id);
@@ -1575,9 +1575,9 @@ function exBlock(e={}){
 function setRow(x={},i=0,ph=""){return `<div class="set"><label class="sl"><input type="checkbox"${x.done?" checked":""}> Serie ${i+1}</label><input class="kg" inputmode="decimal" placeholder="${ph?esc(ph)+" kg":"kg"}" aria-label="Peso en kg serie ${i+1}" value="${esc(x.kg)}"><input class="rp" inputmode="numeric" placeholder="reps" aria-label="Repeticiones serie ${i+1}" value="${esc(x.reps)}"></div>`}
 function readEx(){return[...$("f-ex").querySelectorAll(".exb")].map(b=>({n:canonEx(b.querySelector(".exn").value),target:b.dataset.target||"",rest:b.dataset.rest||"",tip:b.dataset.tip||"",
   sets:[...b.querySelectorAll(".set")].map(r=>({done:r.querySelector("input[type=checkbox]").checked,kg:r.querySelector(".kg").value.trim(),reps:r.querySelector(".rp").value.trim()}))})).filter(x=>x.n)}
-function rutType(r){const id=r.id||"",n=r.name||"";if(/^(movi|mv|of\d)/.test(id))return"movi";if(/^(ru\d|ru-|corredora|n2-run)/.test(id))return"run";if(/^n2-pole/.test(id)||/pole/i.test(n))return"pole";if(/^(aereo|coreflex|n2-telas|ae-)/.test(id))return"telas";return"gym"}
+function rutType(r){const id=r.id||"",n=r.name||"";if(isStretchR(r))return"estir";if(/^(movi|mv|of\d)/.test(id))return"movi";if(/^(ru\d|ru-|corredora|n2-run)/.test(id))return"run";if(/^n2-pole/.test(id)||/pole/i.test(n))return"pole";if(/^(aereo|coreflex|n2-telas|ae-)/.test(id))return"telas";return"gym"}
 function syncRutTitle(){const r=S.routines.find(x=>x.id==$("f-rut").value);const t=$("f-title");t.readOnly=!!r;if(r)t.value=r.name}
-function rutOptions(sel){const want={gym:"gym",movi:"movi",rest:"movi",run:"run",pole:"pole",telas:"telas"}[$("f-type").value];const list=S.routines.filter(r=>r.id==sel||(want&&rutType(r)==want));$("f-rut").innerHTML=`<option value="">Sin rutina (libre)</option>`+list.map(r=>`<option value="${esc(r.id)}"${r.id==sel?" selected":""}>${esc(r.name)}</option>`).join("")}
+function rutOptions(sel){const want={gym:"gym",movi:"movi",estir:"estir",rest:"movi",run:"run",pole:"pole",telas:"telas"}[$("f-type").value];const list=S.routines.filter(r=>r.id==sel||(want&&rutType(r)==want));$("f-rut").innerHTML=`<option value="">Sin rutina (libre)</option>`+list.map(r=>`<option value="${esc(r.id)}"${r.id==sel?" selected":""}>${esc(r.name)}</option>`).join("")}
 function exRow(e={}){return `<div class="ex"><input placeholder="Ejercicio" aria-label="Ejercicio" value="${esc(e.n)}"><input placeholder="Series" aria-label="Series" inputmode="numeric" value="${esc(e.s)}"><input placeholder="Reps" aria-label="Repeticiones" value="${esc(e.r)}"><input placeholder="kg" aria-label="Peso en kg" inputmode="decimal" value="${esc(e.k)}"><button type="button" class="rmex" aria-label="Quitar ejercicio">×</button></div>`}
 function pace(km,min){if(!km||!min)return"";const p=min/km;let m=Math.floor(p),sec=Math.round((p-m)*60);if(sec==60){m++;sec=0}return m+":"+String(sec).padStart(2,"0")+" min/km"}
 const RUN={larga:{title:"Salida larga",tip:"Ritmo cómodo, tienes que poder hablar. Si te da flato, baja el ritmo y respira más profundo y lento. Si el arco del pie molesta, para ahí: no corras con dolor."},
@@ -1592,7 +1592,7 @@ function nextLong(){const L=S.sessions.filter(s=>s.type=="run"&&s.plan=="larga"&
 function runTip(){const p=$("f-rplan").value;let t=RUN[p]?.tip||"";if(p=="larga"){const n=nextLong();t="Sugerencia: "+String(n.km).replace(".",",")+" km. "+n.why+" "+t}$("f-rtip").textContent=t}
 const SPORTS={senderismo:["Senderismo / montaña",["pier","cardio"]],esqui:["Esquí",["pier","core"]],surf:["Surf",["sup","core","cardio"]],natacion:["Natación",["sup","cardio"]],bici:["Bici",["pier","cardio"]],escalada:["Escalada",["sup","core"]],yoga:["Yoga",["flex","core"]],baile:["Baile",["cardio","flex"]],padel:["Pádel / tenis",["cardio","pier"]],patinaje:["Patinaje",["pier","core"]],otro:["Otro",[]]};
 const WARM={gym:["5 minutos suaves en bici, cinta o elíptica.","Movilidad de caderas y hombros, 1 minuto por lado.","Activa glúteos antes de sentadillas: puente de glúteo, 10 repeticiones.","La primera serie de cada ejercicio, con poco peso y sin llegar al fallo."],pole:["3 minutos de círculos suaves de cuello, hombros y muñecas.","Activación de core: plancha de 20 a 30 segundos.","Sube y baja por la barra despacio, 3 veces.","Calienta el agarre con las manos antes de las figuras."],telas:["Movilidad de hombros con los brazos en cruz, 1 minuto.","Agarre de telas en el suelo: enrolla y desenrolla, 2 minutos.","Subida suave con los pies apoyados en el suelo, 3 veces.","Abdominales activos, dead bug, 8 repeticiones por lado."]};
-function typeBoxes(){const t=$("f-type").value;$("f-cron").hidden=t!="gym";if(t=="gym")cronPaint();if($("f-warm")){$("f-warm").hidden=!WARM[t];$("f-warm-list").innerHTML=(WARM[t]||[]).map(x=>`<li>${esc(x)}</li>`).join("")}$("f-otrobox").style.display=t=="otro"?"":"none";$("f-sport2").style.display=$("f-sport").value=="otro"?"":"none";$("f-runplan").style.display=t=="run"?"":"none";runTip();$("f-gymbox").style.display=t=="gym"||t=="movi"?"":"none";$("f-runbox").style.display=t=="run"||t=="otro"?"":"none";$("f-pace").textContent=pace(+$("f-km").value,+$("f-dur").value)||"–"}
+function typeBoxes(){const t=$("f-type").value;$("f-cron").hidden=t!="gym";if(t=="gym")cronPaint();if($("f-warm")){$("f-warm").hidden=!WARM[t];$("f-warm-list").innerHTML=(WARM[t]||[]).map(x=>`<li>${esc(x)}</li>`).join("")}$("f-otrobox").style.display=t=="otro"?"":"none";$("f-sport2").style.display=$("f-sport").value=="otro"?"":"none";$("f-runplan").style.display=t=="run"?"":"none";runTip();$("f-gymbox").style.display=t=="gym"||t=="movi"||t=="estir"?"":"none";$("f-runbox").style.display=t=="run"||t=="otro"?"":"none";$("f-pace").textContent=pace(+$("f-km").value,+$("f-dur").value)||"–"}
 function setFocus(arr){$("f-focus").innerHTML=Object.entries(ZONES).map(([z,n])=>`<label><input type="checkbox" value="${z}"${arr.includes(z)?" checked":""}>${n}</label>`).join("")}
 function openForm(s,date){
   editing=s?s.id:null;
@@ -1612,12 +1612,12 @@ $("f-min").onclick=()=>{if(!editing&&!$("f-title").value.trim()){close();return}
 $("resume-b").onclick=()=>{$("ov").classList.add("on");$("resume").hidden=true;window.scrollTo(0,0)};
 function readForm(){const t=$("f-type").value;return{type:t,title:$("f-title").value.trim(),date:$("f-date").value,time:$("f-time").value,dur:TDUR[t]||+$("f-dur").value||0,intensity:+$("f-int").value,
   focus:[...$("f-focus").querySelectorAll("input:checked")].map(x=>x.value),km:t=="run"||t=="otro"?+$("f-km").value||0:0,plan:t=="run"?$("f-rplan").value:"",sport:t=="otro"?$("f-sport").value:"",sport2:t=="otro"&&$("f-sport").value=="otro"?$("f-sport2").value.trim():"",
-  ex:t=="gym"||t=="movi"?readEx():[],rut:t=="gym"||t=="movi"?$("f-rut").value:"",
+  ex:t=="gym"||t=="movi"||t=="estir"?readEx():[],rut:t=="gym"||t=="movi"||t=="estir"?$("f-rut").value:"",
   note:$("f-note").value,done:$("f-done").checked}}
 function goTo(k){const d=parse(k);cur=view=="week"?monday(d):d}
 
 $("f-type").innerHTML=Object.entries(TYPES).map(([t,[n]])=>`<option value="${t}">${n}</option>`).join("");
-$("f-type").addEventListener("change",()=>{const t=$("f-type").value;if(!editing){setFocus(t=="otro"?SPORTS[$("f-sport").value][1]:DEF_Z[t]);if(t=="movi"||t=="rest")$("f-int").value=1}rutOptions($("f-rut").value);syncRutTitle();typeBoxes()});
+$("f-type").addEventListener("change",()=>{const t=$("f-type").value;if(!editing){setFocus(t=="otro"?SPORTS[$("f-sport").value][1]:DEF_Z[t]);if(t=="movi"||t=="estir"||t=="rest")$("f-int").value=1}rutOptions($("f-rut").value);syncRutTitle();typeBoxes()});
 $("f-sport").innerHTML=Object.entries(SPORTS).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join("");
 $("f-sport").addEventListener("change",()=>{const k=$("f-sport").value;if(!editing)setFocus(SPORTS[k][1]);typeBoxes()});
 $("f-km").addEventListener("input",typeBoxes);
@@ -1628,11 +1628,11 @@ $("f-ex").addEventListener("click",e=>{const alt=e.target.closest(".altb");if(al
 $("f-rut").addEventListener("change",()=>{syncRutTitle();const r=S.routines.find(x=>x.id==$("f-rut").value);if(!r)return;
   $("f-title").value=r.name;
   $("f-ex").innerHTML=r.ex.map(e=>exBlock({n:e.n,series:e.series,target:e.reps,rest:e.rest,tip:e.tip})).join("")});
-$("f-date").addEventListener("change",()=>{if($("f-type").value=="gym"||$("f-type").value=="movi"){const ex=readEx();$("f-ex").innerHTML=ex.map(exBlock).join("")}});
+$("f-date").addEventListener("change",()=>{if($("f-type").value=="gym"||$("f-type").value=="movi"||$("f-type").value=="estir"){const ex=readEx();$("f-ex").innerHTML=ex.map(exBlock).join("")}});
 // planificador
 const PLAN_T=["pole","telas","gym","run","movi","otro"];
 const PZ={pole:[["sup","core"],2],telas:[["sup","core"],2],gym:[["pier"],2],run:[["cardio","pier"],2],movi:[["flex"],1],otro:[["cardio","pier"],2]};
-let pc={pole:1,telas:1,gym:2,run:1,movi:1,otro:0},poff=new Set(),proposal=null;
+let pc={pole:1,telas:1,gym:2,run:1,movi:1,estir:0,otro:0},poff=new Set(),proposal=null;
 function pRender(){
   $("p-counts").innerHTML=PLAN_T.map(t=>`<div class="pc"><span class="pn" style="color:var(${TYPES[t][1]})">${ico(t,20)}<span style="color:var(--ink)">${TYPES[t][0]}</span></span><button type="button" data-pm="${t}" aria-label="Menos ${TYPES[t][0]}">−</button><b>${pc[t]}</b><button type="button" data-pp="${t}" aria-label="Más ${TYPES[t][0]}">+</button></div>`).join("");
   $("p-off").innerHTML=DAYS.map((d,i)=>`<label><input type="checkbox" value="${i}"${poff.has(i)?" checked":""}>${d}</label>`).join("");
@@ -1935,7 +1935,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="129";
+const APP_V="130";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
