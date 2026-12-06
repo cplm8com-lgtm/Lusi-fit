@@ -764,7 +764,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 130</p>
+    <p class="status" id="updst">Versión 131</p>
   </details>
   </div>
 </div></section>
@@ -1623,7 +1623,7 @@ $("f-sport").addEventListener("change",()=>{const k=$("f-sport").value;if(!editi
 $("f-km").addEventListener("input",typeBoxes);
 $("f-rplan").addEventListener("change",()=>{const p=$("f-rplan").value;if(RUN[p]&&!$("f-title").value)$("f-title").value=RUN[p].title;if(p=="larga"&&!$("f-km").value)$("f-km").value=nextLong().km;if(p&&!editing)$("f-int").value=p=="suave"?1:2;runTip()});$("f-dur").addEventListener("input",typeBoxes);
 $("f-addex").onclick=()=>{$("f-ex").insertAdjacentHTML("beforeend",exBlock({}));$("f-ex").lastElementChild.querySelector("input").focus()};
-$("f-ex").addEventListener("click",e=>{const alt=e.target.closest(".altb");if(alt){const bb=alt.closest(".exb");bb.querySelector(".exn").value=alt.dataset.alt;const nt=bb.querySelector(".exnt");if(nt){nt.textContent=alt.dataset.alt;bb.querySelector(".exnw").scrollLeft=0};bb.dataset.tip="";bb.querySelector(".swapx").open=false;return}if(e.target.closest(".rmex"))e.target.closest(".exb").remove();
+$("f-ex").addEventListener("click",e=>{const alt=e.target.closest(".altb");if(alt){const bb=alt.closest(".exb");bb.querySelector(".exn").value=alt.dataset.alt;const ph=bb.querySelector(".exi");if(ph)ph.innerHTML=exImg(alt.dataset.alt);const nt=bb.querySelector(".exnt");if(nt){nt.textContent=alt.dataset.alt;bb.querySelector(".exnw").scrollLeft=0};bb.dataset.tip="";bb.querySelector(".swapx").open=false;return}if(e.target.closest(".rmex"))e.target.closest(".exb").remove();
   const a=e.target.closest(".addset");if(a){const box=a.closest(".exb").querySelector(".sets");box.insertAdjacentHTML("beforeend",setRow({},box.children.length))}});
 $("f-rut").addEventListener("change",()=>{syncRutTitle();const r=S.routines.find(x=>x.id==$("f-rut").value);if(!r)return;
   $("f-title").value=r.name;
@@ -1935,7 +1935,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="130";
+const APP_V="131";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
