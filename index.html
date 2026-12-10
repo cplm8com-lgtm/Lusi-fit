@@ -786,7 +786,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 138</p>
+    <p class="status" id="updst">Versión 139</p>
   </details>
   </div>
 </div></section>
@@ -1342,16 +1342,19 @@ function renderWeek(){
   $("wnote").value=S.notes[key(cur)]||"";$("cyc").checked=!!S.cycleOn;$("cyc-len").value=cycCfg().len;$("cyc-plen").value=cycCfg().plen;
 }
 let restEnd=0,restLeft=0,restPaused=false,restTimer=null;
+let restSnd=false,restBeepAt=null,ACtx=null;
+function beep(freq,ms){try{ACtx=ACtx||new (window.AudioContext||window.webkitAudioContext)();if(ACtx.state=="suspended")ACtx.resume();const o=ACtx.createOscillator(),g=ACtx.createGain();o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(0.0001,ACtx.currentTime);g.gain.exponentialRampToValueAtTime(0.9,ACtx.currentTime+0.02);g.gain.exponentialRampToValueAtTime(0.0001,ACtx.currentTime+ms/1000);o.connect(g);g.connect(ACtx.destination);o.start();o.stop(ACtx.currentTime+ms/1000+0.02)}catch(e){}}
 function restTick(){if(restPaused)return;restLeft=Math.max(0,Math.round((restEnd-Date.now())/1000));const m=Math.floor(restLeft/60),s=restLeft%60;$("rtimer-t").textContent=m+":"+String(s).padStart(2,"0");
- if(restLeft<=0){clearInterval(restTimer);restTimer=null;$("rtimer-t").textContent="¡Listo!";$("rtimer").classList.add("done");try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}}
-function restStart(sec=90){restEnd=Date.now()+sec*1000;restPaused=false;restLeft=sec;$("rtimer-p").textContent="Pausar";$("rtimer").classList.remove("done");$("rtimer").hidden=false;clearInterval(restTimer);restTimer=setInterval(restTick,500);restTick()}
+ if(restSnd&&!restPaused&&restLeft>0&&restLeft<=3&&restBeepAt!==restLeft){restBeepAt=restLeft;beep(880,160)}
+ if(restLeft<=0){clearInterval(restTimer);restTimer=null;if(restSnd)beep(1320,700);$("rtimer-t").textContent="¡Listo!";$("rtimer").classList.add("done");try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}}
+function restStart(sec=90){restBeepAt=null;restEnd=Date.now()+sec*1000;restPaused=false;restLeft=sec;$("rtimer-p").textContent="Pausar";$("rtimer").classList.remove("done");$("rtimer").hidden=false;clearInterval(restTimer);restTimer=setInterval(restTick,500);restTick()}
 function restClose(){clearInterval(restTimer);restTimer=null;$("rtimer").hidden=true}
 $("rtimer-p").onclick=()=>{if(restPaused){restEnd=Date.now()+restLeft*1000;restPaused=false;$("rtimer-p").textContent="Pausar";restTimer=setInterval(restTick,500)}else{restPaused=true;$("rtimer-p").textContent="Seguir";clearInterval(restTimer);restTimer=null;restLeft=Math.max(0,Math.round((restEnd-Date.now())/1000))}restTick()};
 $("rtimer-m").onclick=()=>{if(restPaused)restLeft+=30;else restEnd+=30000;restTick()};
 $("rtimer-x").onclick=restClose;
 function secOf(t){const m=String(t||"").match(/(\d+)\s*s\b/);return m?+m[1]:0}
 function parseRest(str){const m=String(str||"").match(/(\d+)(?:\D+(\d+))?\s*(min|s)/);if(!m)return 90;const n=+(m[2]||m[1]);return m[3]=="min"?n*60:n}
-document.addEventListener("click",e=>{const st=e.target.closest&&e.target.closest(".sectimer");if(st){restStart(+st.dataset.sec||30);return}const r=e.target.closest&&e.target.closest(".restbtn");if(r){const ex=r.closest(".exb");restStart(parseRest(ex?ex.dataset.rest:""))}});
+document.addEventListener("click",e=>{const st=e.target.closest&&e.target.closest(".sectimer");if(st){restSnd=true;restStart(+st.dataset.sec||30);return}const r=e.target.closest&&e.target.closest(".restbtn");if(r){restSnd=false;const ex=r.closest(".exb");restStart(parseRest(ex?ex.dataset.rest:""))}});
 
 const CANVAS_FALLBACK={"--pole":"#829BCB","--telas":"#D7C6E8","--gym":"#263F72","--run":"#829BCB","--movi":"#D7C6E8","--otro":"#7C8699","--rest":"#B9B1A6"};
 const RR=(c,a,b,w,h,r)=>{c.beginPath();c.moveTo(a+r,b);c.arcTo(a+w,b,a+w,b+h,r);c.arcTo(a+w,b+h,a,b+h,r);c.arcTo(a,b+h,a,b,r);c.arcTo(a,b,a+w,b,r);c.closePath()};
@@ -1969,7 +1972,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="138";
+const APP_V="139";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
