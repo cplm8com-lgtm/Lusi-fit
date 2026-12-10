@@ -628,6 +628,7 @@ body.dark .sugg .sgn{color:#AEB8D0;border-color:#2F3E63}
 #types .row,#zones .row{padding:7px 0;border:0}
 #tips li{border-left:0;padding:6px 0}
 .actsec{padding-top:0}
+.actdet>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}.actdet>summary::-webkit-details-marker{display:none}.actdet>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-right:6px;flex:none;transition:transform .2s}.actdet[open]>summary::after{transform:rotate(-135deg)}.actdet>summary h2{margin:0}
 .board .day{padding-top:0}
 .cat{padding-top:0;margin-bottom:34px}
 #hoycard{padding-top:0;margin-bottom:34px}
@@ -766,7 +767,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
   <div class="panel msum" id="msum" hidden></div>
 </div></main>
 <section class="band" data-tab="semana" id="hoywrap"><div class="wrap"><section class="hoycard cycard" id="cycard" aria-label="Ciclo" hidden></section><section class="hoycard" id="hoycard" aria-label="Hoy"></section></div></section>
-<section class="band" data-tab="semana" id="actband"><div class="wrap"><section class="actsec" aria-label="Actividad"><h2>Actividad de la semana</h2><div id="types"></div><h3>Carga por zona</h3><div id="zones"></div><div class="tips" id="tips"></div></section></div></section>
+<section class="band" data-tab="semana" id="actband"><div class="wrap"><section class="actsec" aria-label="Actividad"><details class="actdet"><summary><h2>Actividad de la semana</h2></summary><div id="types"></div><h3>Carga por zona</h3><div id="zones"></div><div class="tips" id="tips"></div></details></section></div></section>
 <section class="band" data-tab="semana" id="weekinfo"><div class="wrap grid2">
   <div class="panel">
     <h2>Notas y ajustes</h2>
@@ -785,7 +786,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 136</p>
+    <p class="status" id="updst">Versión 137</p>
   </details>
   </div>
 </div></section>
@@ -1968,7 +1969,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="136";
+const APP_V="137";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
