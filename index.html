@@ -61,6 +61,7 @@ body.ro #weekinfo .grid2{grid-template-columns:minmax(0,1fr)}
 .robanner{display:none}body.ro .robanner{display:block;background:#F8F7F4;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15px}
 .impbtn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center}
 header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
+#pg-sum{padding-top:calc(env(safe-area-inset-top) + 16px)}
 .msum{margin-top:18px}.msum h2{margin-bottom:4px}
 .mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 .cele{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(248,247,244,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:cfade .3s ease-out both;cursor:pointer;padding:20px}
@@ -764,7 +765,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 132</p>
+    <p class="status" id="updst">Versión 133</p>
   </details>
   </div>
 </div></section>
@@ -1942,7 +1943,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="132";
+const APP_V="133";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
