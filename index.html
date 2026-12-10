@@ -785,7 +785,7 @@ main:has(#month:not([hidden])) #legend{margin:0 0 12px}
     <p class="status" id="bkst"></p>
     <h3 style="margin-top:18px;font-size:17px">Actualizaciones</h3>
     <div class="nav" style="margin-top:10px"><button id="upd">Buscar actualización</button></div>
-    <p class="status" id="updst">Versión 134</p>
+    <p class="status" id="updst">Versión 135</p>
   </details>
   </div>
 </div></section>
@@ -1284,7 +1284,8 @@ const STAR='<path d="M0-6Q.6-.6 6 0 .6.6 0 6-.6.6-6 0-.6-.6 0-6z"/>';
 const MEDALS=[["primer","Primer paso","Tu primer entreno hecho","star"],["s10","10 entrenos","Diez sesiones hechas","star"],["s25","25 entrenos","Veinticinco sesiones hechas","star"],["s50","50 entrenos","Cincuenta sesiones hechas","star"],["s100","100 entrenos","Cien sesiones hechas","star"],
  ["k5","5 km","Una salida de 5 km","run"],["k6","6 km","Una salida de 6 km","run"],["k7","7 km","Una salida de 7 km","run"],["k8","8 km","Una salida de 8 km","run"],["k9","9 km","Una salida de 9 km","run"],["k10","¡10 km!","Tu gran objetivo conseguido","run"],
  ["f1","Primera figura","Tu primera figura conseguida","pole"],["f5","5 figuras","Cinco figuras conseguidas","telas"],["f10","10 figuras","Diez figuras conseguidas","pole"],
- ["rec","Récord de carga","Subiste el peso en un ejercicio","gym"],["arco","Semana arcoíris","Cuatro disciplinas en una semana","movi"],["aventura","Aventura","Probaste otro deporte","otro"],["reto7","Reto cumplido","Siete días de entreno en un reto","star"]];
+ ["rec","Récord de carga","Subiste el peso en un ejercicio","gym"],["arco","Semana arcoíris","Cuatro disciplinas en una semana","movi"],["aventura","Aventura","Probaste otro deporte","otro"],["reto7","Reto cumplido","Siete días de entreno en un reto","star"],
+ ["s5","5 entrenos","Cinco sesiones hechas","star"],["gym10","10 de gimnasio","Diez sesiones de gimnasio","gym"],["pole10","10 de pole","Diez clases de pole","pole"],["telas10","10 de telas","Diez clases de telas","telas"],["km20","20 km sumados","Sumas 20 km entre tus salidas","run"],["km50","50 km sumados","Sumas 50 km entre tus salidas","run"],["km100","100 km sumados","Sumas 100 km entre tus salidas","run"],["racha3","Tres semanas seguidas","Entrenas al menos una vez en 3 semanas seguidas","star"]];
 const PHR=["¡Hecho! Bien por ti","¡Un entreno más!","Magia hecha ✨","¡Qué bien lo has hecho!","Cuerpo feliz, mente feliz","Paso a paso, con calma","¡Otro más en la semana!"];
 function earned(){const d=S.sessions.filter(s=>s.done&&s.type!="rest"),r=new Set(),n=d.length;
  if(n)r.add("primer");[10,25,50,100].forEach(x=>n>=x&&r.add("s"+x));
@@ -1292,7 +1293,11 @@ function earned(){const d=S.sessions.filter(s=>s.done&&s.type!="rest"),r=new Set
  const nf=(S.figs||[]).filter(f=>f.st=="ok").length;[1,5,10].forEach(x=>nf>=x&&r.add("f"+x));
  const best={};d.filter(s=>s.type=="gym").sort((a,b)=>a.date.localeCompare(b.date)).forEach(s=>(s.ex||[]).forEach(e=>{const k=Math.max(0,...(e.sets||[]).map(x=>num(x.kg)));if(!k)return;if(best[e.n]&&k>best[e.n])r.add("rec");best[e.n]=Math.max(best[e.n]||0,k)}));
  const wk={};d.forEach(s=>{const m=key(monday(parse(s.date)));(wk[m]=wk[m]||new Set()).add(s.type)});if(Object.values(wk).some(x=>x.size>=4))r.add("arco");
- if(d.some(s=>s.type=="otro"))r.add("aventura");if(retoInfo()?.done)r.add("reto7");return r}
+ if(d.some(s=>s.type=="otro"))r.add("aventura");if(retoInfo()?.done)r.add("reto7");
+ if(n>=5)r.add("s5");const cnt=t=>d.filter(s=>s.type==t).length;if(cnt("gym")>=10)r.add("gym10");if(cnt("pole")>=10)r.add("pole10");if(cnt("telas")>=10)r.add("telas10");
+ const tk=d.reduce((a,s)=>a+(+s.km||0),0);if(tk>=20)r.add("km20");if(tk>=50)r.add("km50");if(tk>=100)r.add("km100");
+ const ws=Object.keys(wk).map(k=>parse(k).getTime()).sort((x,y)=>x-y);let run=1,best2=ws.length?1:0;for(let i=1;i<ws.length;i++){run=Math.round((ws[i]-ws[i-1])/864e5)==7?run+1:1;best2=Math.max(best2,run)}if(best2>=3)r.add("racha3");
+ return r}
 function ensureMedals(){if(RO||S.medals)return;S.medals={};const t=key(new Date());earned().forEach(id=>S.medals[id]=t)}
 function checkMedals(){if(RO)return[];ensureMedals();const t=key(new Date()),nw=[...earned()].filter(id=>!S.medals[id]);nw.forEach(id=>S.medals[id]=t);return nw}
 function records(s){if(s.type!="gym")return[];const out=[];(s.ex||[]).forEach(e=>{const k=Math.max(0,...(e.sets||[]).map(x=>num(x.kg)));if(!k)return;
@@ -1963,7 +1968,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=J
 let swReg=null;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-const APP_V="134";
+const APP_V="135";
 function applyTheme(d){document.body.classList.toggle("dark",d);const b=$("theme");if(b){b.textContent=d?"Tema claro":"Tema oscuro";b.setAttribute("aria-pressed",d?"true":"false")}}
 applyTheme(localStorage.getItem("lusi-theme")==="dark");
 $("theme").onclick=()=>{const d=!document.body.classList.contains("dark");try{localStorage.setItem("lusi-theme",d?"dark":"light")}catch(e){}applyTheme(d)};
